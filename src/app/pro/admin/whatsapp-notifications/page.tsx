@@ -33,7 +33,6 @@ import {
     MapPin, 
     Briefcase,
     RefreshCw,
-    TrendingUp,
     Zap,
     Send
 } from 'lucide-react';
@@ -42,13 +41,62 @@ import { useToast } from '@/hooks/use-toast';
 import { normalizePhoneNumber } from '@/lib/utils';
 import { cityExpansionMap } from '@/lib/location-data';
 
+// --- Interfaces ---
+
+interface ProfessionalProfile {
+  id: string;
+  name?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  whatsappEnabled?: boolean;
+  serviceCategory?: string;
+  tags?: string[];
+  location?: string;
+  suburb?: string;
+  serviceAreas?: string[];
+  status?: string;
+  emailNotifications?: boolean;
+  [key: string]: any;
+}
+
+interface LeadPublic {
+  id: string;
+  category: string;
+  description: string;
+  location: string;
+  locationSlug: string;
+  dateNeeded: string;
+  status: string;
+  budget?: string;
+  credits?: number;
+  purchasers?: string[];
+}
+
+interface WhatsAppNotification {
+  id: string;
+  leadId: string;
+  proId: string;
+  proName: string;
+  proPhone: string;
+  serviceName: string;
+  location: string;
+  urgency: string;
+  budget: string;
+  status: 'pending' | 'opened' | 'sent';
+  createdAt: any;
+  openedAt?: any;
+  sentAt?: any;
+}
+
 export default function WhatsAppNotificationsPage() {
   const firestore = useFirestore();
   const { isUserLoading } = useUser();
   const { toast } = useToast();
 
-  const [notifications, setNotifications] = useState<any[]>([]);
-  const [leads, setLeads] = useState<any[]>([]);
+  const [notifications, setNotifications] = useState<WhatsAppNotification[]>([]);
+  const [leads, setLeads] = useState<LeadPublic[]>([]);
   const [loading, setLoading] = useState(true);
   const [isSyncing, setIsSyncing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -64,7 +112,7 @@ export default function WhatsAppNotificationsPage() {
     );
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
-      setNotifications(snapshot.docs.map(d => ({ id: d.id, ...d.data() })));
+      setNotifications(snapshot.docs.map(d => ({ id: d.id, ...d.data() } as WhatsAppNotification)));
       setLoading(false);
     });
 
@@ -76,7 +124,7 @@ export default function WhatsAppNotificationsPage() {
     if (!firestore || isUserLoading) return;
     const q = query(collection(firestore, 'leads_public'), where('status', '==', 'approved'), limit(100));
     const unsubscribe = onSnapshot(q, (snap) => {
-      setLeads(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      setLeads(snap.docs.map(d => ({ id: d.id, ...d.data() } as LeadPublic)));
     });
     return () => unsubscribe();
   }, [firestore, isUserLoading]);
@@ -89,7 +137,8 @@ export default function WhatsAppNotificationsPage() {
     try {
       // Fetch Pros
       const prosSnap = await getDocs(collection(firestore, 'professionalProfiles'));
-      const activePros = prosSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter((p: any) => p.whatsappEnabled && p.phone);
+      const activePros = prosSnap.docs.map(d => ({ id: d.id, ...d.data() } as ProfessionalProfile))
+        .filter((p) => p.whatsappEnabled && p.phone);
 
       const batch = writeBatch(firestore);
       let newMatchCount = 0;
@@ -100,7 +149,7 @@ export default function WhatsAppNotificationsPage() {
 
         for (const pro of activePros) {
           const proId = pro.id;
-          const proServices = [...(pro.tags || []), pro.serviceCategory].filter(Boolean).map(s => s.toLowerCase());
+          const proServices = [...(pro.tags || []), pro.serviceCategory].filter(Boolean).map(s => (s as string).toLowerCase());
           const proCity = (pro.location || '').toLowerCase();
           const proSuburb = (pro.suburb || '').toLowerCase();
           const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
@@ -163,7 +212,7 @@ export default function WhatsAppNotificationsPage() {
     opened: notifications.filter(n => n.status === 'opened').length,
   }), [leads, notifications]);
 
-  const generateWhatsAppUrl = (n: any) => {
+  const generateWhatsAppUrl = (n: WhatsAppNotification) => {
     const normalizedPhone = normalizePhoneNumber(n.proPhone);
     if (!normalizedPhone) return null;
 
@@ -172,7 +221,7 @@ export default function WhatsAppNotificationsPage() {
     return `https://wa.me/${normalizedPhone.replace('+', '')}?text=${encodeURIComponent(message)}`;
   };
 
-  const handleOpenWhatsApp = async (n: any) => {
+  const handleOpenWhatsApp = async (n: WhatsAppNotification) => {
     const url = generateWhatsAppUrl(n);
     if (!url) {
       toast({ variant: 'destructive', title: 'Invalid Phone', description: 'Professional phone number is missing or invalid.' });
@@ -192,7 +241,7 @@ export default function WhatsAppNotificationsPage() {
     }
   };
 
-  const markAsSent = async (n: any) => {
+  const markAsSent = async (n: WhatsAppNotification) => {
     try {
       await updateDoc(doc(firestore!, 'whatsapp_notifications', n.id), {
         status: 'sent',
@@ -237,7 +286,7 @@ export default function WhatsAppNotificationsPage() {
                 Select <strong>Send WhatsApp</strong> to notify each matched professional.
             </p>
           </div>
-          <div className="flex gap-3 w-full md:w-auto">
+          <div className="flex gap-3 w-full md:auto">
               <Button 
                 variant="outline" 
                 className="bg-white font-bold flex-1 md:flex-none" 
