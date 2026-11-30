@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
@@ -154,14 +153,12 @@ export default function LeadOversightPage() {
     const suburbLower = (lead.suburb || '').toLowerCase().replace(/\s+/g, '-');
     const provincesLower = provinces.map(p => p.toLowerCase().replace(/\s+/g, '-'));
 
-    // 1. Check if Suburb is actually a different Province name (wi5hpe7k detection)
     if (suburbLower && provinceLower && provincesLower.includes(suburbLower)) {
         if (suburbLower !== provinceLower) {
             return `Consistency Warning: Suburb contains "${lead.suburb}" but Province is "${lead.province}"`;
         }
     }
 
-    // 2. Check if City matches Province (using cityExpansionMap + metro mapping)
     const metroToProvince: Record<string, string> = {
         johannesburg: 'gauteng',
         pretoria: 'gauteng',
@@ -265,21 +262,19 @@ export default function LeadOversightPage() {
                 for (const proDoc of prosSnap.docs) {
                     const pro = proDoc.data() as any;
                     const proId = proDoc.id;
-                    const proUid = pro.userId || pro.uid || proId; // Handle seeded pros without userId
+                    const proUid = pro.userId || pro.uid;
 
-                    const proCity = pro.location?.toLowerCase();
-                    const proSuburb = pro.suburb?.toLowerCase();
+                    const proCity = (pro.location || '').toLowerCase();
+                    const proSuburb = (pro.suburb || '').toLowerCase();
                     const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
-                    const leadLocSlug = currentLead.locationSlug?.toLowerCase() || '';
+                    const leadLocSlug = (currentLead.locationSlug || '').toLowerCase();
 
                     const isCityLevelMatch = proCity && leadLocSlug && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
                     const isSuburbLevelMatch = leadLocSlug && (proSuburb === leadLocSlug || proAreas.includes(leadLocSlug));
 
                     if (isCityLevelMatch || isSuburbLevelMatch) {
-                        // Create in-app notification only if pro has a user account (not unclaimed)
-                        if (pro.userId || pro.uid) {
-                          const targetUid = pro.userId || pro.uid;
-                          const notifRef = doc(collection(firestore, 'users', targetUid, 'notifications'));
+                        if (proUid) {
+                          const notifRef = doc(collection(firestore, 'users', proUid, 'notifications'));
                           batch.set(notifRef, {
                               title: 'New Lead Match',
                               message: `A new ${currentLead.category} job is available in ${formatLocation(currentLead)}. View details to quote.`,
@@ -291,7 +286,6 @@ export default function LeadOversightPage() {
                         }
                         count++;
 
-                        // WhatsApp Notification Queue (Include unclaimed pros if they have enabled flag in seeder)
                         if (pro.whatsappEnabled && pro.phone) {
                             const waNotifId = `wa_${leadId}_${proId}`;
                             const waNotifRef = doc(firestore, 'whatsapp_notifications', waNotifId);
@@ -310,7 +304,6 @@ export default function LeadOversightPage() {
                             whatsappCount++;
                         }
 
-                        // Email Notifications
                         if (pro.email && pro.emailNotifications !== false) {
                             const logId = `${leadId}_${proId}`;
                             const logRef = doc(firestore, 'lead_notifications', logId);

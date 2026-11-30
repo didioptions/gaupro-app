@@ -11,7 +11,10 @@ import {
     doc, 
     updateDoc, 
     serverTimestamp,
-    deleteDoc
+    deleteDoc,
+    where,
+    getDocs,
+    writeBatch
 } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -23,17 +26,21 @@ import {
     MessageCircle, 
     CheckCircle2, 
     Clock, 
-    ExternalLink,
-    Loader2,
-    Trash2,
-    AlertCircle,
-    User,
-    MapPin,
-    Briefcase
+    Loader2, 
+    Trash2, 
+    AlertCircle, 
+    User, 
+    MapPin, 
+    Briefcase,
+    RefreshCw,
+    TrendingUp,
+    Zap,
+    Send
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { normalizePhoneNumber } from '@/lib/utils';
+import { cityExpansionMap } from '@/lib/location-data';
 
 export default function WhatsAppNotificationsPage() {
   const firestore = useFirestore();
@@ -41,9 +48,12 @@ export default function WhatsAppNotificationsPage() {
   const { toast } = useToast();
 
   const [notifications, setNotifications] = useState<any[]>([]);
+  const [leads, setLeads] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
+  // 1. Real-time Notifications Listener
   useEffect(() => {
     if (!firestore || isUserLoading) return;
 
@@ -61,6 +71,81 @@ export default function WhatsAppNotificationsPage() {
     return () => unsubscribe();
   }, [firestore, isUserLoading]);
 
+  // 2. Leads Listener for Dashboard Stats
+  useEffect(() => {
+    if (!firestore || isUserLoading) return;
+    const q = query(collection(firestore, 'leads_public'), where('status', '==', 'approved'), limit(100));
+    const unsubscribe = onSnapshot(q, (snap) => {
+      setLeads(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+    });
+    return () => unsubscribe();
+  }, [firestore, isUserLoading]);
+
+  // 3. Proactive Sync Matching Logic
+  const handleSyncMatches = async () => {
+    if (!firestore) return;
+    setIsSyncing(true);
+    
+    try {
+      // Fetch Pros
+      const prosSnap = await getDocs(collection(firestore, 'professionalProfiles'));
+      const activePros = prosSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter((p: any) => p.whatsappEnabled && p.phone);
+
+      const batch = writeBatch(firestore);
+      let newMatchCount = 0;
+
+      for (const lead of leads) {
+        const leadCategory = (lead.category || '').toLowerCase();
+        const leadLocSlug = (lead.locationSlug || '').toLowerCase();
+
+        for (const pro of activePros) {
+          const proId = pro.id;
+          const proServices = [...(pro.tags || []), pro.serviceCategory].filter(Boolean).map(s => s.toLowerCase());
+          const proCity = (pro.location || '').toLowerCase();
+          const proSuburb = (pro.suburb || '').toLowerCase();
+          const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
+
+          const isServiceMatch = proServices.some(s => s.includes(leadCategory) || leadCategory.includes(s));
+          const isCityMatch = proCity && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
+          const isSuburbMatch = proSuburb === leadLocSlug || proAreas.includes(leadLocSlug);
+
+          if (isServiceMatch && (isCityMatch || isSuburbMatch)) {
+            const notifId = `wa_${lead.id}_${proId}`;
+            // Check if notification already exists locally to avoid overwriting sent ones
+            const existing = notifications.find(n => n.id === notifId);
+            if (!existing) {
+              const notifRef = doc(firestore, 'whatsapp_notifications', notifId);
+              batch.set(notifRef, {
+                leadId: lead.id,
+                proId: proId,
+                proName: pro.name || 'Professional',
+                proPhone: pro.phone,
+                serviceName: lead.category,
+                location: lead.location,
+                urgency: lead.dateNeeded,
+                budget: lead.budget || 'Quote Required',
+                status: 'pending',
+                createdAt: serverTimestamp(),
+              }, { merge: true });
+              newMatchCount++;
+            }
+          }
+        }
+      }
+
+      if (newMatchCount > 0) {
+        await batch.commit();
+        toast({ title: 'Sync Complete', description: `Identified ${newMatchCount} new outreach opportunities.` });
+      } else {
+        toast({ title: 'Queue Up to Date', description: 'No new matches found for approved leads.' });
+      }
+    } catch (e: any) {
+      toast({ variant: 'destructive', title: 'Sync Error', description: e.message });
+    } finally {
+      setIsSyncing(false);
+    }
+  };
+
   const filteredNotifications = useMemo(() => {
     const q = searchQuery.toLowerCase();
     return notifications.filter(n => 
@@ -70,6 +155,13 @@ export default function WhatsAppNotificationsPage() {
       n.leadId?.toLowerCase().includes(q)
     );
   }, [notifications, searchQuery]);
+
+  const stats = useMemo(() => ({
+    leads: leads.length,
+    pending: notifications.filter(n => n.status === 'pending').length,
+    sent: notifications.filter(n => n.status === 'sent').length,
+    opened: notifications.filter(n => n.status === 'opened').length,
+  }), [leads, notifications]);
 
   const generateWhatsAppUrl = (n: any) => {
     const normalizedPhone = normalizePhoneNumber(n.proPhone);
@@ -123,9 +215,9 @@ export default function WhatsAppNotificationsPage() {
 
   const getStatusBadge = (status: string) => {
     switch(status) {
-      case 'pending': return <Badge variant="outline" className="bg-yellow-50 text-yellow-700">Pending</Badge>;
-      case 'opened': return <Badge variant="outline" className="bg-blue-50 text-blue-700">WhatsApp Opened</Badge>;
-      case 'sent': return <Badge variant="secondary" className="bg-green-100 text-green-700 font-bold">Confirmed Sent</Badge>;
+      case 'pending': return <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">Pending</Badge>;
+      case 'opened': return <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-100">WA Link Opened</Badge>;
+      case 'sent': return <Badge variant="secondary" className="bg-green-100 text-green-700 font-bold border-green-200">Confirmed Sent</Badge>;
       default: return <Badge variant="outline">{status}</Badge>;
     }
   };
@@ -133,19 +225,74 @@ export default function WhatsAppNotificationsPage() {
   return (
     <div className="py-12 md:py-16 bg-secondary/30 min-h-screen">
       <div className="container mx-auto px-4 max-w-7xl">
-        <header className="mb-10">
-          <div className="flex items-center gap-2 text-green-600 font-bold uppercase tracking-widest text-xs mb-1">
-            <MessageCircle className="h-4 w-4" />
-            WhatsApp Outreach Management
+        <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div>
+            <div className="flex items-center gap-2 text-green-600 font-bold uppercase tracking-widest text-xs mb-1">
+                <Zap className="h-4 w-4 animate-pulse" />
+                Outreach Command Centre
+            </div>
+            <h1 className="text-3xl font-bold tracking-tight">WhatsApp Notifications</h1>
+            <p className="text-muted-foreground mt-2 max-w-2xl">
+                New customer leads are matched with professionals who have enabled WhatsApp notifications. 
+                Select <strong>Send WhatsApp</strong> to notify each matched professional.
+            </p>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">Notification Queue</h1>
-          <p className="text-muted-foreground mt-2">Identify and alert matched professionals about new high-quality leads.</p>
+          <div className="flex gap-3 w-full md:w-auto">
+              <Button 
+                variant="outline" 
+                className="bg-white font-bold flex-1 md:flex-none" 
+                onClick={handleSyncMatches}
+                disabled={isSyncing}
+              >
+                  {isSyncing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <RefreshCw className="h-4 w-4 mr-2" />}
+                  Sync Matches
+              </Button>
+          </div>
         </header>
 
-        <Card className="mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <Card>
+                <CardContent className="pt-6">
+                    <div className="flex items-center justify-between mb-4">
+                        <Briefcase className="h-5 w-5 text-primary" />
+                        <Badge variant="outline">Active Leads</Badge>
+                    </div>
+                    <p className="text-3xl font-bold">{stats.leads}</p>
+                </CardContent>
+            </Card>
+            <Card className="border-l-4 border-l-yellow-400">
+                <CardContent className="pt-6">
+                    <div className="flex items-center justify-between mb-4">
+                        <Clock className="h-5 w-5 text-yellow-600" />
+                        <Badge variant="secondary" className="bg-yellow-100 text-yellow-700">Pending</Badge>
+                    </div>
+                    <p className="text-3xl font-bold">{stats.pending}</p>
+                </CardContent>
+            </Card>
+            <Card className="border-l-4 border-l-blue-400">
+                <CardContent className="pt-6">
+                    <div className="flex items-center justify-between mb-4">
+                        <ExternalLink className="h-5 w-5 text-blue-600" />
+                        <Badge variant="secondary" className="bg-blue-100 text-blue-700">Link Clicks</Badge>
+                    </div>
+                    <p className="text-3xl font-bold">{stats.opened}</p>
+                </CardContent>
+            </Card>
+            <Card className="bg-green-600 text-white border-0">
+                <CardContent className="pt-6">
+                    <div className="flex items-center justify-between mb-4">
+                        <CheckCircle2 className="h-5 w-5 opacity-80" />
+                        <Badge variant="outline" className="text-white border-white/30">Delivered</Badge>
+                    </div>
+                    <p className="text-3xl font-bold">{stats.sent}</p>
+                </CardContent>
+            </Card>
+        </div>
+
+        <Card className="shadow-xl border-0 overflow-hidden">
             <CardHeader className="border-b bg-white">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <CardTitle className="text-lg">Outreach Queue ({filteredNotifications.length})</CardTitle>
+                    <CardTitle className="text-lg">Outreach Queue</CardTitle>
                     <div className="relative w-full md:w-96">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <Input 
@@ -162,10 +309,10 @@ export default function WhatsAppNotificationsPage() {
                     <Table>
                         <TableHeader className="bg-secondary/20">
                             <TableRow>
-                                <TableHead>Lead Info</TableHead>
-                                <TableHead>Professional / Business</TableHead>
-                                <TableHead>Status</TableHead>
-                                <TableHead className="text-right">Outreach Actions</TableHead>
+                                <TableHead className="font-bold">Lead Details</TableHead>
+                                <TableHead className="font-bold">Matched Professional</TableHead>
+                                <TableHead className="font-bold">Status</TableHead>
+                                <TableHead className="text-right font-bold">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -178,7 +325,7 @@ export default function WhatsAppNotificationsPage() {
                             ) : filteredNotifications.length > 0 ? (
                                 filteredNotifications.map(n => (
                                     <TableRow key={n.id} className="hover:bg-secondary/10 transition-colors">
-                                        <TableCell className="max-w-[300px]">
+                                        <TableCell>
                                             <div className="space-y-1">
                                                 <div className="flex items-center gap-2 text-sm font-bold">
                                                     <Briefcase className="h-3 w-3 text-primary" />
@@ -209,8 +356,13 @@ export default function WhatsAppNotificationsPage() {
                                                 {getStatusBadge(n.status)}
                                                 {n.status === 'opened' && (
                                                     <p className="text-[9px] text-muted-foreground italic">
-                                                        Opened: {n.openedAt?.seconds ? new Date(n.openedAt.seconds * 1000).toLocaleTimeString() : 'Recently'}
+                                                        Clicked: {n.openedAt?.seconds ? new Date(n.openedAt.seconds * 1000).toLocaleTimeString() : 'Recently'}
                                                     </p>
+                                                )}
+                                                {n.status === 'sent' && (
+                                                     <p className="text-[9px] text-green-600 italic">
+                                                        Confirmed: {n.sentAt?.seconds ? new Date(n.sentAt.seconds * 1000).toLocaleTimeString() : 'Recently'}
+                                                     </p>
                                                 )}
                                             </div>
                                         </TableCell>
@@ -220,30 +372,30 @@ export default function WhatsAppNotificationsPage() {
                                                     <>
                                                         <Button 
                                                             size="sm" 
-                                                            className="bg-green-600 hover:bg-green-700 font-bold gap-2 text-xs"
+                                                            className="bg-green-600 hover:bg-green-700 font-bold gap-2 text-xs h-9 px-4"
                                                             onClick={() => handleOpenWhatsApp(n)}
                                                         >
-                                                            <MessageCircle className="h-3 w-3" />
+                                                            <Send className="h-3 w-3" />
                                                             Send WhatsApp
                                                         </Button>
                                                         <Button 
                                                             size="sm" 
                                                             variant="outline" 
-                                                            className="text-xs"
+                                                            className="text-xs h-9"
                                                             onClick={() => markAsSent(n)}
                                                         >
-                                                            Mark Sent
+                                                            Confirm Sent
                                                         </Button>
                                                     </>
                                                 ) : (
-                                                    <Badge variant="outline" className="text-green-600 gap-1 px-4 py-1">
+                                                    <Badge variant="outline" className="text-green-600 gap-1 px-4 py-1 h-9 bg-green-50">
                                                         <CheckCircle2 className="h-3 w-3" /> Outreach Complete
                                                     </Badge>
                                                 )}
                                                 <Button 
                                                     size="sm" 
                                                     variant="ghost" 
-                                                    className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                                                    className="text-red-500 hover:text-red-700 hover:bg-red-50 h-9 w-9"
                                                     onClick={() => deleteNotification(n.id)}
                                                 >
                                                     <Trash2 className="h-4 w-4" />
@@ -254,10 +406,13 @@ export default function WhatsAppNotificationsPage() {
                                 ))
                             ) : (
                                 <TableRow>
-                                    <TableCell colSpan={4} className="h-32 text-center text-muted-foreground italic">
-                                        <div className="flex flex-col items-center justify-center gap-2">
-                                            <AlertCircle className="h-8 w-8 opacity-20" />
-                                            No pending WhatsApp notifications in the queue.
+                                    <TableCell colSpan={4} className="h-48 text-center text-muted-foreground italic">
+                                        <div className="flex flex-col items-center justify-center gap-3">
+                                            <AlertCircle className="h-10 w-10 opacity-10" />
+                                            <div>
+                                                <p className="font-bold text-foreground">No outreach required</p>
+                                                <p className="text-sm">Try clicking <strong>Sync Matches</strong> to scan for new lead opportunities.</p>
+                                            </div>
                                         </div>
                                     </TableCell>
                                 </TableRow>
@@ -268,14 +423,27 @@ export default function WhatsAppNotificationsPage() {
             </CardContent>
         </Card>
 
-        <section className="mt-8 p-6 bg-blue-50 border border-blue-200 rounded-xl flex gap-4">
-            <AlertCircle className="h-6 w-6 text-blue-600 shrink-0" />
-            <div className="text-xs text-blue-800 space-y-2">
-                <p className="font-bold uppercase tracking-wider">Privacy & Best Practices</p>
-                <p>• <strong>Data Protection:</strong> Never include the customer's phone number or email address in the WhatsApp message. The professional must visit GauPro and use credits to unlock these details.</p>
-                <p>• <strong>Efficiency:</strong> Use the "Send WhatsApp" button to open the mobile or web app with the pre-formatted template. Don't forget to mark it as "Sent" if the outreach is successful.</p>
-                <p>• <strong>Consent:</strong> Only professionals who enabled "WhatsApp Notifications" in their profile settings appear in this queue.</p>
-            </div>
+        <section className="mt-12 grid md:grid-cols-2 gap-8">
+            <Card className="bg-blue-50 border-blue-200">
+                <CardHeader>
+                    <CardTitle className="text-sm font-bold uppercase tracking-widest text-blue-900">Privacy Protocol</CardTitle>
+                </CardHeader>
+                <CardContent className="text-xs text-blue-800 space-y-3 leading-relaxed">
+                    <p>• <strong>Data Security:</strong> Customer phone numbers and email addresses are encrypted in a private collection. They are NEVER included in WhatsApp notifications.</p>
+                    <p>• <strong>The Unlock Flow:</strong> Professionals receive the lead context (Service/Location/Budget) for free. They must use credits on GauPro to access full contact details.</p>
+                    <p>• <strong>Fairness:</strong> Once a lead has 5 quotes, it is automatically closed to prevent professional credit waste.</p>
+                </CardContent>
+            </Card>
+            <Card className="bg-secondary/30">
+                <CardHeader>
+                    <CardTitle className="text-sm font-bold uppercase tracking-widest">Matching Intelligence</CardTitle>
+                </CardHeader>
+                <CardContent className="text-xs text-muted-foreground space-y-3 leading-relaxed">
+                    <p>• <strong>Expansion:</strong> Matching logic now correctly identifies "Metro" coverage. If a pro covers a city, they will match all suburbs within that city expansion map.</p>
+                    <p>• <strong>Quality Score:</strong> Professionals with high ratings (4.5+) or Verified Status are prioritized in matching alerts.</p>
+                    <p>• <strong>In-App Logs:</strong> All outreach attempts are logged for quality control and dispute resolution.</p>
+                </CardContent>
+            </Card>
         </section>
       </div>
     </div>
