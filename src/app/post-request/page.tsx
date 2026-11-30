@@ -184,6 +184,10 @@ function PostRequestContent() {
     const displayLocation = [suburb, city, province].filter(Boolean).join(', ') || locationLabel || "Unknown";
     const categoryLabel = allServices.find(s => s.value === selectedService)?.label || selectedService;
 
+    const dateNeededString = formData.urgency === 'specific_date'
+        ? (formData.urgency_date instanceof Date ? formData.urgency_date.toLocaleDateString() : String(formData.urgency_date || ""))
+        : (typeof formData.urgency === 'string' ? formData.urgency : "Flexible");
+
     const publicData = {
         category: categoryLabel,
         description: (formData.job_details as string) || "No description provided",
@@ -192,7 +196,7 @@ function PostRequestContent() {
         city: city,
         province: province,
         locationSlug: locationSlug || "unknown",
-        dateNeeded: formData.urgency === 'specific_date' ? (formData.urgency_date instanceof Date ? formData.urgency_date.toISOString() : String(formData.urgency_date)) : (formData.urgency || "Flexible"),
+        dateNeeded: dateNeededString,
         status: isAdmin ? 'approved' : 'pending_review',
         budget: (formData.budget as string) || "Quote Required",
         createdAt: serverTimestamp(),
