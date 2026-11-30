@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
@@ -263,6 +264,9 @@ export default function LeadOversightPage() {
                 
                 for (const proDoc of prosSnap.docs) {
                     const pro = proDoc.data() as any;
+                    const proId = proDoc.id;
+                    const proUid = pro.userId || pro.uid || proId; // Handle seeded pros without userId
+
                     const proCity = pro.location?.toLowerCase();
                     const proSuburb = pro.suburb?.toLowerCase();
                     const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
@@ -272,24 +276,28 @@ export default function LeadOversightPage() {
                     const isSuburbLevelMatch = leadLocSlug && (proSuburb === leadLocSlug || proAreas.includes(leadLocSlug));
 
                     if (isCityLevelMatch || isSuburbLevelMatch) {
-                        const notifRef = doc(collection(firestore, 'users', pro.userId, 'notifications'));
-                        batch.set(notifRef, {
-                            title: 'New Lead Match',
-                            message: `A new ${currentLead.category} job is available in ${formatLocation(currentLead)}. View details to quote.`,
-                            type: 'lead',
-                            status: 'unread',
-                            createdAt: serverTimestamp(),
-                            targetId: leadId
-                        });
+                        // Create in-app notification only if pro has a user account (not unclaimed)
+                        if (pro.userId || pro.uid) {
+                          const targetUid = pro.userId || pro.uid;
+                          const notifRef = doc(collection(firestore, 'users', targetUid, 'notifications'));
+                          batch.set(notifRef, {
+                              title: 'New Lead Match',
+                              message: `A new ${currentLead.category} job is available in ${formatLocation(currentLead)}. View details to quote.`,
+                              type: 'lead',
+                              status: 'unread',
+                              createdAt: serverTimestamp(),
+                              targetId: leadId
+                          });
+                        }
                         count++;
 
-                        // WhatsApp Notification Queue
+                        // WhatsApp Notification Queue (Include unclaimed pros if they have enabled flag in seeder)
                         if (pro.whatsappEnabled && pro.phone) {
-                            const waNotifId = `wa_${leadId}_${pro.userId}`;
+                            const waNotifId = `wa_${leadId}_${proId}`;
                             const waNotifRef = doc(firestore, 'whatsapp_notifications', waNotifId);
                             batch.set(waNotifRef, {
                                 leadId,
-                                proId: pro.userId,
+                                proId: proId,
                                 proName: pro.name || 'Professional',
                                 proPhone: pro.phone,
                                 serviceName: currentLead.category,
@@ -304,7 +312,7 @@ export default function LeadOversightPage() {
 
                         // Email Notifications
                         if (pro.email && pro.emailNotifications !== false) {
-                            const logId = `${leadId}_${pro.userId}`;
+                            const logId = `${leadId}_${proId}`;
                             const logRef = doc(firestore, 'lead_notifications', logId);
                             const logSnap = await getDoc(logRef);
 
@@ -322,7 +330,7 @@ export default function LeadOversightPage() {
 
                                 await setDoc(logRef, {
                                     leadId,
-                                    proId: pro.userId,
+                                    proId: proId,
                                     proEmail: pro.email,
                                     sentAt: serverTimestamp(),
                                     status: emailResult.success ? 'success' : 'failed',

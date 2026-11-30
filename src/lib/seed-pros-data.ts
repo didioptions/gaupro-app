@@ -19,6 +19,7 @@ export interface SeedProfile {
   rating: number | null;
   reviews: number;
   priorityRank: number;
+  whatsappEnabled?: boolean;
 }
 
 /**
@@ -30,7 +31,7 @@ export const seedPros: SeedProfile[] = [
     id: "jet-demolition-johannesburg",
     name: "Jet Demolition",
     category: "demolition",
-    serviceCategory: "Demolition Contractors",
+    serviceCategory: "Demolition",
     description: "Jet Demolition is South Africa's leading heavy industrial demolition specialist. With over 30 years of experience, they provide safe and controlled demolition solutions for high-risk projects, including mining infrastructure, power stations, and large industrial plants. They are internationally recognized for their advanced mechanical dismantling techniques and rigorous hazardous material management protocols.",
     locations: ["johannesburg", "sandton", "kempton-park"],
     location: "johannesburg",
@@ -45,13 +46,14 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 10
+    priorityRank: 10,
+    whatsappEnabled: true
   },
   {
     id: "phoenician-group-sandton",
     name: "Phoenician Group",
     category: "demolition",
-    serviceCategory: "Demolition Contractors",
+    serviceCategory: "Demolition",
     description: "Phoenician Group is a multi-disciplinary company based in Sandton, specializing in structural demolition, bulk earthworks, and specialized environmental services. They serve the construction and mining sectors with a strong emphasis on Health and Safety Executive (HSE) standards. Their team is equipped to handle complex urban demolition projects and is committed to the sustainable recycling of construction debris.",
     locations: ["johannesburg", "sandton", "midrand"],
     location: "sandton",
@@ -66,13 +68,14 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 8
+    priorityRank: 8,
+    whatsappEnabled: true
   },
   {
     id: "wreckers-demolition-germiston",
     name: "Wreckers Demolition",
     category: "demolition",
-    serviceCategory: "Demolition Contractors",
+    serviceCategory: "Demolition",
     description: "Wreckers Demolition is a long-standing authority in the Gauteng demolition market. Based in Germiston, they offer comprehensive demolition services for residential, commercial, and industrial structures. Wreckers is experienced in precision urban demolition, ensuring minimal disruption to surrounding infrastructure while maintaining strict safety compliance.",
     locations: ["germiston", "alberton", "boksburg"],
     location: "germiston",
@@ -87,7 +90,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 7
+    priorityRank: 7,
+    whatsappEnabled: true
   },
   {
     id: "goscor-plant-hire-kempton-park",
@@ -108,7 +112,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 10
+    priorityRank: 10,
+    whatsappEnabled: true
   },
   {
     id: "coastal-hire-benoni",
@@ -129,7 +134,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 9
+    priorityRank: 9,
+    whatsappEnabled: true
   },
   {
     id: "ash-rubble-removal-randburg",
@@ -150,7 +156,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 7
+    priorityRank: 7,
+    whatsappEnabled: true
   },
   {
     id: "skipgo-benoni-east-rand",
@@ -171,7 +178,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 8
+    priorityRank: 8,
+    whatsappEnabled: true
   },
   {
     id: "super-rubble-johannesburg-north",
@@ -192,7 +200,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 6
+    priorityRank: 6,
+    whatsappEnabled: true
   },
   {
     id: "kwik-skips-east-rand",
@@ -213,7 +222,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 7
+    priorityRank: 7,
+    whatsappEnabled: true
   },
   {
     id: "dig-it-plant-hire-midrand",
@@ -234,7 +244,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 6
+    priorityRank: 6,
+    whatsappEnabled: true
   },
   {
     id: "renttech-south-africa-johannesburg",
@@ -255,7 +266,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 9
+    priorityRank: 9,
+    whatsappEnabled: true
   },
   {
     id: "zero-waste-waste-management-jhb",
@@ -276,13 +288,14 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 7
+    priorityRank: 7,
+    whatsappEnabled: true
   },
   {
     id: "specialized-demolition-pretoria",
     name: "Specialized Demolition & Earthworks",
     category: "demolition",
-    serviceCategory: "Demolition Contractors",
+    serviceCategory: "Demolition",
     description: "Specialized Demolition & Earthworks provides tailored demolition and site preparation solutions for the Pretoria and Tshwane region. They are experts in tight-access demolition and bulk excavations, serving both private developers and public infrastructure projects. Their team prioritizes safety, efficiency, and accurate site leveling.",
     locations: ["pretoria", "centurion", "silver-lakes"],
     location: "pretoria",
@@ -297,7 +310,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 6
+    priorityRank: 6,
+    whatsappEnabled: true
   },
   {
     id: "hire-it-roodepoort-west-rand",
@@ -318,7 +332,8 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 8
+    priorityRank: 8,
+    whatsappEnabled: true
   },
   {
     id: "dirt-busters-boksburg-waste",
@@ -339,6 +354,7 @@ export const seedPros: SeedProfile[] = [
     featured: false,
     rating: null,
     reviews: 0,
-    priorityRank: 7
+    priorityRank: 7,
+    whatsappEnabled: true
   }
 ];

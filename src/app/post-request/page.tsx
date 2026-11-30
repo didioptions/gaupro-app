@@ -28,10 +28,11 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp, collection, query, where, or, getDocs, writeBatch, getDoc } from 'firebase/firestore';
 import { useUser, useFirestore } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { cityExpansionMap } from '@/lib/location-data';
+import { sendLeadNotificationEmail } from '@/lib/email-service';
 
 type FormData = {
   [key: string]: string | string[] | File[] | boolean | Date | undefined;
@@ -181,9 +182,10 @@ function PostRequestContent() {
     const province = (formData.province as string) || ''; 
     
     const displayLocation = [suburb, city, province].filter(Boolean).join(', ') || locationLabel || "Unknown";
+    const categoryLabel = allServices.find(s => s.value === selectedService)?.label || selectedService;
 
     const publicData = {
-        category: allServices.find(s => s.value === selectedService)?.label || selectedService,
+        category: categoryLabel,
         description: (formData.job_details as string) || "No description provided",
         location: displayLocation,
         suburb: suburb,
@@ -215,6 +217,83 @@ function PostRequestContent() {
     try {
         await setDoc(doc(db, 'leads_public', submissionId), publicData);
         await setDoc(doc(db, 'leads_private', submissionId), privateData);
+        
+        // Distribution Logic for Auto-Approved Leads
+        if (isAdmin) {
+          const prosRef = collection(db, 'professionalProfiles');
+          const qPros = query(
+            prosRef, 
+            or(
+              where('serviceCategory', '==', categoryLabel),
+              where('tags', 'array-contains', categoryLabel)
+            )
+          );
+          const prosSnap = await getDocs(qPros);
+          if (!prosSnap.empty) {
+            const batch = writeBatch(db);
+            const leadLocSlug = (locationSlug || '').toLowerCase();
+
+            for (const proDoc of prosSnap.docs) {
+              const pro = proDoc.data() as any;
+              const proId = proDoc.id;
+              const proCity = pro.location?.toLowerCase();
+              const proSuburb = pro.suburb?.toLowerCase();
+              const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
+
+              const isCityLevelMatch = proCity && leadLocSlug && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
+              const isSuburbLevelMatch = leadLocSlug && (proSuburb === leadLocSlug || proAreas.includes(leadLocSlug));
+
+              if (isCityLevelMatch || isSuburbLevelMatch) {
+                // WhatsApp Queue Record
+                if (pro.whatsappEnabled && pro.phone) {
+                  const waNotifRef = doc(db, 'whatsapp_notifications', `wa_${submissionId}_${proId}`);
+                  batch.set(waNotifRef, {
+                    leadId: submissionId,
+                    proId: proId,
+                    proName: pro.name || 'Professional',
+                    proPhone: pro.phone,
+                    serviceName: categoryLabel,
+                    location: displayLocation,
+                    urgency: publicData.dateNeeded,
+                    budget: publicData.budget,
+                    status: 'pending',
+                    createdAt: serverTimestamp(),
+                  }, { merge: true });
+                }
+
+                // Internal Notification if registered
+                const proUid = pro.userId || pro.uid;
+                if (proUid) {
+                  const notifRef = doc(collection(db, 'users', proUid, 'notifications'));
+                  batch.set(notifRef, {
+                    title: 'New Lead Match',
+                    message: `A new ${categoryLabel} job is available in ${displayLocation}. View details to quote.`,
+                    type: 'lead',
+                    status: 'unread',
+                    createdAt: serverTimestamp(),
+                    targetId: submissionId
+                  });
+                }
+
+                // Email distribution
+                if (pro.email && pro.emailNotifications !== false) {
+                   sendLeadNotificationEmail({
+                    proBusinessName: pro.name || 'Gaupro Professional',
+                    proEmail: pro.email,
+                    leadId: submissionId,
+                    serviceName: categoryLabel,
+                    location: displayLocation,
+                    when: publicData.dateNeeded,
+                    creditCost: publicData.credits,
+                    leadRequirements: publicData.description
+                   }).catch(console.error);
+                }
+              }
+            }
+            await batch.commit();
+          }
+        }
+
         setIsSubmitted(true);
     } catch (error: any) {
         toast({
