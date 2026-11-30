@@ -12,7 +12,7 @@ import { allServices } from '@/lib/services-list';
 import { Textarea } from '@/components/ui/textarea';
 import { Autocomplete } from '@/components/ui/autocomplete';
 import { Badge } from '@/components/ui/badge';
-import { X, Loader2, ShieldAlert, MapPin, Building2 } from 'lucide-react';
+import { X, Loader2, ShieldAlert, MapPin, Building2, MessageCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { allLocations } from '@/lib/locations';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -24,6 +24,7 @@ import { doc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cityExpansionMap } from '@/lib/location-data';
+import { Checkbox } from '@/components/ui/checkbox';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -53,6 +54,7 @@ interface ProfileData {
   radius?: string;
   avatarSeed?: string;
   photos?: string[];
+  whatsappEnabled?: boolean;
 }
 
 const provinces = [
@@ -280,6 +282,27 @@ export default function EditProfilePage() {
                     </div>
                   </div>
                 </div>
+
+                <Separator />
+
+                <div className="space-y-6">
+                    <h2 className="text-xl font-normal">Messaging & Notifications</h2>
+                    <div className="flex items-center space-x-3 p-4 bg-secondary/30 rounded-lg">
+                        <Checkbox 
+                            id="whatsappEnabled" 
+                            checked={formData.whatsappEnabled || false} 
+                            onCheckedChange={(val) => setFormData(prev => ({ ...prev, whatsappEnabled: !!val }))} 
+                        />
+                        <div className="space-y-1">
+                            <Label htmlFor="whatsappEnabled" className="flex items-center gap-2 font-bold">
+                                <MessageCircle className="h-4 w-4 text-green-600" />
+                                Enable WhatsApp Notifications
+                            </Label>
+                            <p className="text-sm text-muted-foreground">Receive instant job alerts via WhatsApp to your contact number. Standard messaging rates may apply.</p>
+                        </div>
+                    </div>
+                </div>
+
                 <Separator />
                 <div>
                   <h2 className="text-xl font-normal mb-6">Physical Address (Not Publicly Visible)</h2>

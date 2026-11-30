@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
@@ -260,6 +259,7 @@ export default function LeadOversightPage() {
                 const batch = writeBatch(firestore);
                 let count = 0;
                 let emailCount = 0;
+                let whatsappCount = 0;
                 
                 for (const proDoc of prosSnap.docs) {
                     const pro = proDoc.data() as any;
@@ -283,6 +283,26 @@ export default function LeadOversightPage() {
                         });
                         count++;
 
+                        // WhatsApp Notification Queue
+                        if (pro.whatsappEnabled && pro.phone) {
+                            const waNotifId = `wa_${leadId}_${pro.userId}`;
+                            const waNotifRef = doc(firestore, 'whatsapp_notifications', waNotifId);
+                            batch.set(waNotifRef, {
+                                leadId,
+                                proId: pro.userId,
+                                proName: pro.name || 'Professional',
+                                proPhone: pro.phone,
+                                serviceName: currentLead.category,
+                                location: formatLocation(currentLead),
+                                urgency: currentLead.dateNeeded,
+                                budget: currentLead.budget || 'Quote Required',
+                                status: 'pending',
+                                createdAt: serverTimestamp(),
+                            }, { merge: true });
+                            whatsappCount++;
+                        }
+
+                        // Email Notifications
                         if (pro.email && pro.emailNotifications !== false) {
                             const logId = `${leadId}_${pro.userId}`;
                             const logRef = doc(firestore, 'lead_notifications', logId);
@@ -320,7 +340,7 @@ export default function LeadOversightPage() {
                     await batch.commit();
                     toast({ 
                         title: 'Lead Distributed', 
-                        description: `Notified ${count} Pros (${emailCount} via email).` 
+                        description: `Notified ${count} Pros (${emailCount} Email, ${whatsappCount} WhatsApp queue).` 
                     });
                 }
             }

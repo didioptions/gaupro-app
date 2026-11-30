@@ -15,7 +15,8 @@ import {
   ShieldCheck,
   Search,
   Scale,
-  Contact2
+  Contact2,
+  MessageCircle
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -28,6 +29,13 @@ const adminTools = [
     icon: <Contact2 className="h-6 w-6 text-indigo-600" />,
     href: '/pro/admin/pros',
     color: 'bg-indigo-50'
+  },
+  {
+    title: 'WhatsApp Notifications',
+    desc: 'Manage and send manual WhatsApp alerts for new leads.',
+    icon: <MessageCircle className="h-6 w-6 text-green-600" />,
+    href: '/pro/admin/whatsapp-notifications',
+    color: 'bg-green-50'
   },
   {
     title: 'Customer Management',
