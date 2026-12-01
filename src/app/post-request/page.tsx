@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, Suspense, useMemo } from 'react';
@@ -30,7 +29,7 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { doc, setDoc, serverTimestamp, collection, query, where, or, getDocs, writeBatch, getDoc } from 'firebase/firestore';
 import { useUser, useFirestore } from '@/firebase';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/toast';
 import { cityExpansionMap } from '@/lib/location-data';
 import { sendLeadNotificationEmail } from '@/lib/email-service';
 
@@ -222,7 +221,7 @@ function PostRequestContent() {
         await setDoc(doc(db, 'leads_public', submissionId), publicData);
         await setDoc(doc(db, 'leads_private', submissionId), privateData);
         
-        // Distribution Logic for Auto-Approved Leads
+        // Distribution Logic for Auto-Approved Leads (Admin path)
         if (isAdmin) {
           const prosRef = collection(db, 'professionalProfiles');
           const qPros = query(
@@ -240,8 +239,8 @@ function PostRequestContent() {
             for (const proDoc of prosSnap.docs) {
               const pro = proDoc.data() as any;
               const proId = proDoc.id;
-              const proCity = pro.location?.toLowerCase();
-              const proSuburb = pro.suburb?.toLowerCase();
+              const proCity = (pro.location || '').toLowerCase();
+              const proSuburb = (pro.suburb || '').toLowerCase();
               const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
 
               const isCityLevelMatch = proCity && leadLocSlug && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
@@ -250,7 +249,8 @@ function PostRequestContent() {
               if (isCityLevelMatch || isSuburbLevelMatch) {
                 // WhatsApp Queue Record
                 if (pro.whatsappEnabled && pro.phone) {
-                  const waNotifRef = doc(db, 'whatsapp_notifications', `wa_${submissionId}_${proId}`);
+                  const waNotifId = `wa_${submissionId}_${proId}`;
+                  const waNotifRef = doc(db, 'whatsapp_notifications', waNotifId);
                   batch.set(waNotifRef, {
                     leadId: submissionId,
                     proId: proId,
@@ -258,7 +258,7 @@ function PostRequestContent() {
                     proPhone: pro.phone,
                     serviceName: categoryLabel,
                     location: displayLocation,
-                    urgency: publicData.dateNeeded,
+                    urgency: dateNeededString,
                     budget: publicData.budget,
                     status: 'pending',
                     createdAt: serverTimestamp(),
@@ -287,7 +287,7 @@ function PostRequestContent() {
                     leadId: submissionId,
                     serviceName: categoryLabel,
                     location: displayLocation,
-                    when: publicData.dateNeeded,
+                    when: dateNeededString,
                     creditCost: publicData.credits,
                     leadRequirements: publicData.description
                    }).catch(console.error);

@@ -155,13 +155,16 @@ export default function WhatsAppNotificationsPage() {
           const proSuburb = (pro.suburb || '').toLowerCase();
           const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
 
+          // Robust Service Match: Checks for inclusions in both directions
           const isServiceMatch = proServices.some(s => s.includes(leadCategory) || leadCategory.includes(s));
+          
+          // Robust Location Match: Handles direct suburb match, area coverage, and city-level expansion
           const isCityMatch = proCity && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
           const isSuburbMatch = proSuburb === leadLocSlug || proAreas.includes(leadLocSlug);
 
           if (isServiceMatch && (isCityMatch || isSuburbMatch)) {
             const notifId = `wa_${lead.id}_${proId}`;
-            // Check if notification already exists locally to avoid overwriting sent ones
+            // Check if notification already exists locally to avoid overwriting existing records
             const existing = notifications.find(n => n.id === notifId);
             if (!existing) {
               const notifRef = doc(firestore, 'whatsapp_notifications', notifId);
@@ -403,7 +406,7 @@ export default function WhatsAppNotificationsPage() {
                                         </TableCell>
                                         <TableCell>
                                             <div className="space-y-1">
-                                                {getStatusBadge(n.status)}
+                                                {getStatusBadge(status)}
                                                 {n.status === 'opened' && (
                                                     <p className="text-[9px] text-muted-foreground italic">
                                                         Clicked: {n.openedAt?.seconds ? new Date(n.openedAt.seconds * 1000).toLocaleTimeString() : 'Recently'}
