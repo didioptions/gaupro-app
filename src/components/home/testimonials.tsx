@@ -1,3 +1,4 @@
+
 'use client';
 import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
@@ -7,10 +8,10 @@ import { Star } from 'lucide-react';
 const testimonials = [
   {
     quote: "Gaupro made it so easy to find a reliable plumber. I got three quotes within an hour and the job was done the next day. Highly recommend!",
-    author: "Sarah L.",
+    author: "Xolile",
     location: "Johannesburg",
-    avatarUrl: "https://firebasestorage.googleapis.com/v0/b/studio-5618869838-18486.firebasestorage.app/o/real_sara_with_bgc.png?alt=media&token=3d7ed5c8-ec42-4695-9540-6b3f2e2c490b",
-    avatarSeed: "sarah-l",
+    avatarUrl: "https://firebasestorage.googleapis.com/v0/b/metro-pool-demolition.firebasestorage.app/o/gaupro%2Fgaupro%20users.png?alt=media&token=93134bbb-6ab5-4ee6-98f5-1d62afc93c5f",
+    avatarSeed: "xolile",
   },
   {
     quote: "The quality of professionals on this platform is outstanding. We found an amazing photographer for our wedding and couldn't be happier with the results.",
