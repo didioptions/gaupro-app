@@ -113,6 +113,7 @@ export default function ProRegisterPage() {
           creditBalance: 0,
           leadCount: 0,
           isProVerified: false,
+          whatsappEnabled: false, // Default is OFF
           priorityRank: 0,
           createdAt: now,
           updatedAt: now,
@@ -184,6 +185,7 @@ export default function ProRegisterPage() {
         creditBalance: 0,
         leadCount: 0,
         isProVerified: false,
+        whatsappEnabled: false, // Default is OFF
         priorityRank: 0,
         createdAt: now,
         updatedAt: now,
