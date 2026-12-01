@@ -1,15 +1,12 @@
 import Link from 'next/link';
-import Image from 'next/image';
 
 export const Logo = () => (
-  <Link href="/" aria-label="Gaupro Home" className="flex items-center bg-transparent group overflow-visible">
-    <Image
-      src="https://firebasestorage.googleapis.com/v0/b/joburgrubbleremoval.firebasestorage.app/o/gaupro.png?alt=media&token=1fdc1b7f-9f12-4cb4-b000-83d450a2a0ea"
-      alt="Gaupro South Africa Logo"
-      width={600}
-      height={180}
-      className="object-contain w-auto h-16 md:h-20 transition-all duration-300 group-hover:scale-105 filter saturate-[1.8] brightness-[1.05] drop-shadow-[0_0_1px_rgba(255,0,0,0.5)]"
-      priority
-    />
+  <Link href="/" aria-label="Gaupro Home" className="flex items-center gap-2 group">
+    <div className="bg-primary text-primary-foreground p-1.5 rounded-lg shadow-sm">
+      <span className="font-bold text-xl leading-none">GP</span>
+    </div>
+    <span className="text-2xl font-bold tracking-tighter text-foreground group-hover:text-primary transition-colors">
+      Gaupro
+    </span>
   </Link>
 );

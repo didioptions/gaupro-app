@@ -23,10 +23,10 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: 'https://firebasestorage.googleapis.com/v0/b/joburgrubbleremoval.firebasestorage.app/o/gaupro.png?alt=media&token=1fdc1b7f-9f12-4cb4-b000-83d450a2a0ea', type: 'image/png', sizes: '512x512' },
+      { url: '/icon.png', type: 'image/png', sizes: '512x512' },
     ],
     apple: [
-      { url: 'https://firebasestorage.googleapis.com/v0/b/joburgrubbleremoval.firebasestorage.app/o/gaupro.png?alt=media&token=1fdc1b7f-9f12-4cb4-b000-83d450a2a0ea', sizes: '180x180', type: 'image/png' },
+      { url: '/icon.png', sizes: '180x180', type: 'image/png' },
     ],
   },
   openGraph: {
