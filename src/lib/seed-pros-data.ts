@@ -1,4 +1,3 @@
-
 export interface SeedProfile {
   id: string; // The SEO-friendly slug
   name: string;
@@ -47,7 +46,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 10,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "phoenician-group-sandton",
@@ -69,7 +68,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 8,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "wreckers-demolition-germiston",
@@ -91,7 +90,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 7,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "goscor-plant-hire-kempton-park",
@@ -113,7 +112,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 10,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "coastal-hire-benoni",
@@ -135,7 +134,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 9,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "ash-rubble-removal-randburg",
@@ -157,7 +156,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 7,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "skipgo-benoni-east-rand",
@@ -179,7 +178,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 8,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "super-rubble-johannesburg-north",
@@ -201,7 +200,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 6,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "kwik-skips-east-rand",
@@ -223,7 +222,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 7,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "dig-it-plant-hire-midrand",
@@ -245,7 +244,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 6,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "renttech-south-africa-johannesburg",
@@ -267,7 +266,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 9,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "zero-waste-waste-management-jhb",
@@ -289,7 +288,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 7,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "specialized-demolition-pretoria",
@@ -311,7 +310,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 6,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "hire-it-roodepoort-west-rand",
@@ -333,7 +332,7 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 8,
-    whatsappEnabled: true
+    whatsappEnabled: false
   },
   {
     id: "dirt-busters-boksburg-waste",
@@ -355,6 +354,6 @@ export const seedPros: SeedProfile[] = [
     rating: null,
     reviews: 0,
     priorityRank: 7,
-    whatsappEnabled: true
+    whatsappEnabled: false
   }
 ];

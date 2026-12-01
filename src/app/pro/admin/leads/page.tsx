@@ -292,8 +292,8 @@ export default function LeadOversightPage() {
                         }
 
                         // 2. WhatsApp Outreach Queue
-                        // Note: For the admin outreach queue, we include pros who haven't explicitly opted out
-                        if (pro.phone && pro.whatsappEnabled !== false) {
+                        // REQUIREMENT: Use explicit opt-in only (whatsappEnabled === true)
+                        if (pro.phone && pro.whatsappEnabled === true) {
                             const waNotifId = `wa_${leadId}_${proId}`;
                             const waNotifRef = doc(firestore, 'whatsapp_notifications', waNotifId);
                             batch.set(waNotifRef, {

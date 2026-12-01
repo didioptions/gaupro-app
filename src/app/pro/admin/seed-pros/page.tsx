@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useMemo } from 'react';
@@ -74,7 +73,8 @@ export default function SeedProsPage() {
           totalReviews: 0,
           leadCount: 0,
           creditBalance: 0,
-          isProVerified: false
+          isProVerified: false,
+          whatsappEnabled: false // REQUIREMENT: Explicit opt-in only
         }, { merge: true });
         
         successCount++;

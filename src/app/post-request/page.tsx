@@ -249,8 +249,8 @@ function PostRequestContent() {
 
               if (isCityLevelMatch || isSuburbLevelMatch) {
                 // WhatsApp Queue Record
-                // Robust Outreach: Include pros who haven't explicitly opted out
-                if (pro.phone && pro.whatsappEnabled !== false) {
+                // REQUIREMENT: Use explicit opt-in only (whatsappEnabled === true)
+                if (pro.phone && pro.whatsappEnabled === true) {
                   const waNotifId = `wa_${submissionId}_${proId}`;
                   const waNotifRef = doc(db, 'whatsapp_notifications', waNotifId);
                   batch.set(waNotifRef, {

@@ -16,7 +16,8 @@ import {
     Calendar,
     Star,
     CircleCheck,
-    AlertCircle
+    AlertCircle,
+    MessageCircle
 } from 'lucide-react';
 import Link from 'next/link';
 import { allServices } from '@/lib/services-list';
@@ -131,6 +132,7 @@ export default function AdminProsManagementPage() {
                   <TableRow>
                     <TableHead className="w-[250px]">Business / Contact</TableHead>
                     <TableHead>Location</TableHead>
+                    <TableHead>WA Opt-in</TableHead>
                     <TableHead>Completeness</TableHead>
                     <TableHead>Performance</TableHead>
                     <TableHead>Status</TableHead>
@@ -141,7 +143,7 @@ export default function AdminProsManagementPage() {
                   {loading ? (
                     Array.from({ length: 5 }).map((_, i) => (
                       <TableRow key={i}>
-                        <TableCell colSpan={6}><Skeleton className="h-10 w-full" /></TableCell>
+                        <TableCell colSpan={7}><Skeleton className="h-10 w-full" /></TableCell>
                       </TableRow>
                     ))
                   ) : filteredPros.map((pro) => {
@@ -161,6 +163,15 @@ export default function AdminProsManagementPage() {
                              </div>
                              <p className="text-[10px] text-muted-foreground capitalize pl-4">{pro.suburb || 'No Suburb'}</p>
                           </div>
+                        </TableCell>
+                        <TableCell>
+                           {pro.whatsappEnabled ? (
+                             <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 gap-1 text-[10px] py-0">
+                               <MessageCircle className="h-2 w-2" /> Active
+                             </Badge>
+                           ) : (
+                             <Badge variant="outline" className="bg-secondary/50 text-muted-foreground text-[10px] py-0">No Consent</Badge>
+                           )}
                         </TableCell>
                         <TableCell>
                             <div className="w-24 space-y-1">

@@ -138,9 +138,9 @@ export default function WhatsAppNotificationsPage() {
     try {
       // Fetch Pros
       const prosSnap = await getDocs(collection(firestore, 'professionalProfiles'));
-      // Include pros who have not explicitly opted out
+      // REQUIREMENT: Use explicit opt-in only (whatsappEnabled === true)
       const activePros = prosSnap.docs.map(d => ({ id: d.id, ...d.data() } as ProfessionalProfile))
-        .filter((p) => p.phone && p.whatsappEnabled !== false);
+        .filter((p) => p.phone && p.whatsappEnabled === true);
 
       const batch = writeBatch(firestore);
       let newMatchCount = 0;
