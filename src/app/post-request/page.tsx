@@ -243,12 +243,14 @@ function PostRequestContent() {
               const proSuburb = (pro.suburb || '').toLowerCase();
               const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
 
+              // Robust Expansion Matching
               const isCityLevelMatch = proCity && leadLocSlug && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
               const isSuburbLevelMatch = leadLocSlug && (proSuburb === leadLocSlug || proAreas.includes(leadLocSlug));
 
               if (isCityLevelMatch || isSuburbLevelMatch) {
                 // WhatsApp Queue Record
-                if (pro.whatsappEnabled && pro.phone) {
+                // Robust Outreach: Include pros who haven't explicitly opted out
+                if (pro.phone && pro.whatsappEnabled !== false) {
                   const waNotifId = `wa_${submissionId}_${proId}`;
                   const waNotifRef = doc(db, 'whatsapp_notifications', waNotifId);
                   batch.set(waNotifRef, {

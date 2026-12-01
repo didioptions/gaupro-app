@@ -255,10 +255,13 @@ export default function LeadOversightPage() {
 
             if (!prosSnap.empty) {
                 const batch = writeBatch(firestore);
-                let count = 0;
+                let matchedCount = 0;
                 let emailCount = 0;
                 let whatsappCount = 0;
                 
+                const leadDisplayLocation = formatLocation(currentLead);
+                const leadLocSlug = (currentLead.locationSlug || '').toLowerCase();
+
                 for (const proDoc of prosSnap.docs) {
                     const pro = proDoc.data() as any;
                     const proId = proDoc.id;
@@ -267,26 +270,30 @@ export default function LeadOversightPage() {
                     const proCity = (pro.location || '').toLowerCase();
                     const proSuburb = (pro.suburb || '').toLowerCase();
                     const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
-                    const leadLocSlug = (currentLead.locationSlug || '').toLowerCase();
 
+                    // Use robust expansion matching
                     const isCityLevelMatch = proCity && leadLocSlug && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
                     const isSuburbLevelMatch = leadLocSlug && (proSuburb === leadLocSlug || proAreas.includes(leadLocSlug));
 
                     if (isCityLevelMatch || isSuburbLevelMatch) {
+                        matchedCount++;
+
+                        // 1. Internal Notification
                         if (proUid) {
                           const notifRef = doc(collection(firestore, 'users', proUid, 'notifications'));
                           batch.set(notifRef, {
                               title: 'New Lead Match',
-                              message: `A new ${currentLead.category} job is available in ${formatLocation(currentLead)}. View details to quote.`,
+                              message: `A new ${currentLead.category} job is available in ${leadDisplayLocation}. View details to quote.`,
                               type: 'lead',
                               status: 'unread',
                               createdAt: serverTimestamp(),
                               targetId: leadId
                           });
                         }
-                        count++;
 
-                        if (pro.whatsappEnabled && pro.phone) {
+                        // 2. WhatsApp Outreach Queue
+                        // Note: For the admin outreach queue, we include pros who haven't explicitly opted out
+                        if (pro.phone && pro.whatsappEnabled !== false) {
                             const waNotifId = `wa_${leadId}_${proId}`;
                             const waNotifRef = doc(firestore, 'whatsapp_notifications', waNotifId);
                             batch.set(waNotifRef, {
@@ -295,7 +302,7 @@ export default function LeadOversightPage() {
                                 proName: pro.name || 'Professional',
                                 proPhone: pro.phone,
                                 serviceName: currentLead.category,
-                                location: formatLocation(currentLead),
+                                location: leadDisplayLocation,
                                 urgency: currentLead.dateNeeded,
                                 budget: currentLead.budget || 'Quote Required',
                                 status: 'pending',
@@ -304,6 +311,7 @@ export default function LeadOversightPage() {
                             whatsappCount++;
                         }
 
+                        // 3. Email Notification (Immediate)
                         if (pro.email && pro.emailNotifications !== false) {
                             const logId = `${leadId}_${proId}`;
                             const logRef = doc(firestore, 'lead_notifications', logId);
@@ -315,7 +323,7 @@ export default function LeadOversightPage() {
                                     proEmail: pro.email,
                                     leadId: leadId,
                                     serviceName: currentLead.category,
-                                    location: formatLocation(currentLead),
+                                    location: leadDisplayLocation,
                                     when: currentLead.dateNeeded,
                                     creditCost: currentLead.credits || 3,
                                     leadRequirements: currentLead.description,
@@ -332,16 +340,24 @@ export default function LeadOversightPage() {
                                 });
 
                                 if (emailResult.success) emailCount++;
+                            } else {
+                                // Already logged as sent previously
+                                emailCount++;
                             }
                         }
                     }
                 }
 
-                if (count > 0) {
+                if (matchedCount > 0) {
                     await batch.commit();
                     toast({ 
                         title: 'Lead Distributed', 
-                        description: `Notified ${count} Pros (${emailCount} Email, ${whatsappCount} WhatsApp queue).` 
+                        description: `Identified ${matchedCount} matching Pros (${emailCount} notified via email, ${whatsappCount} queued for WhatsApp).` 
+                    });
+                } else {
+                    toast({ 
+                        title: 'No Matches Found', 
+                        description: 'No professionals found matching this category and area.' 
                     });
                 }
             }

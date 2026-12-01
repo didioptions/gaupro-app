@@ -138,8 +138,9 @@ export default function WhatsAppNotificationsPage() {
     try {
       // Fetch Pros
       const prosSnap = await getDocs(collection(firestore, 'professionalProfiles'));
+      // Include pros who have not explicitly opted out
       const activePros = prosSnap.docs.map(d => ({ id: d.id, ...d.data() } as ProfessionalProfile))
-        .filter((p) => p.whatsappEnabled && p.phone);
+        .filter((p) => p.phone && p.whatsappEnabled !== false);
 
       const batch = writeBatch(firestore);
       let newMatchCount = 0;
@@ -155,18 +156,18 @@ export default function WhatsAppNotificationsPage() {
           const proSuburb = (pro.suburb || '').toLowerCase();
           const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
 
-          // Robust Service Match: Checks for inclusions in both directions
+          // Robust Service Match
           const isServiceMatch = proServices.some(s => s.includes(leadCategory) || leadCategory.includes(s));
           
-          // Robust Location Match: Handles direct suburb match, area coverage, and city-level expansion
+          // Robust Location Match
           const isCityMatch = proCity && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
           const isSuburbMatch = proSuburb === leadLocSlug || proAreas.includes(leadLocSlug);
 
           if (isServiceMatch && (isCityMatch || isSuburbMatch)) {
             const notifId = `wa_${lead.id}_${proId}`;
-            // Check if notification already exists locally to avoid overwriting existing records
-            const existing = notifications.find(n => n.id === notifId);
-            if (!existing) {
+            // Check if notification already exists locally
+            const existsLocally = notifications.some(n => n.id === notifId);
+            if (!existsLocally) {
               const notifRef = doc(firestore, 'whatsapp_notifications', notifId);
               batch.set(notifRef, {
                 leadId: lead.id,
@@ -406,7 +407,7 @@ export default function WhatsAppNotificationsPage() {
                                         </TableCell>
                                         <TableCell>
                                             <div className="space-y-1">
-                                                {getStatusBadge(status)}
+                                                {getStatusBadge(n.status)}
                                                 {n.status === 'opened' && (
                                                     <p className="text-[9px] text-muted-foreground italic">
                                                         Clicked: {n.openedAt?.seconds ? new Date(n.openedAt.seconds * 1000).toLocaleTimeString() : 'Recently'}
