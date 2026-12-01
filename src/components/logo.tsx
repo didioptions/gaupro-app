@@ -4,7 +4,7 @@ import Image from 'next/image';
 export const Logo = () => (
   <Link href="/" aria-label="Gaupro Home" className="flex items-center bg-transparent group overflow-visible">
     <Image
-      src="https://firebasestorage.googleapis.com/v0/b/metro-pool-demolition.firebasestorage.app/o/gaupro%2Fgaupro-south-africa.png?alt=media&token=57d12ee2-00a8-453c-9790-2b5f865dfa05"
+      src="https://firebasestorage.googleapis.com/v0/b/joburgrubbleremoval.firebasestorage.app/o/gaupro.png?alt=media&token=1fdc1b7f-9f12-4cb4-b000-83d450a2a0ea"
       alt="Gaupro South Africa Logo"
       width={600}
       height={180}
