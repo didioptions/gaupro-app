@@ -22,7 +22,13 @@ Firebase App Hosting requires the **Blaze (Pay-as-you-go) Plan** to enable Cloud
 ### 3. Vercel / Environment
 - **Node.js Runtime**: Ensure the project is set to Node.js 24.x in `package.json`.
 
-### 4. Estimated Monthly Costs (ZAR)
+### 4. Favicon & Logo for Google Search
+To ensure your logo appears in Google Search results:
+1. Create a square logo image, ideally **512x512 pixels**.
+2. Save it as `icon.png` and place it in the `public/` folder.
+3. Google will automatically discover this and display it next to your URL in search results (this can take a few days for Google to crawl).
+
+### 5. Estimated Monthly Costs (ZAR)
 | Traffic | Cost Estimate |
 | :--- | :--- |
 | 100 - 1,000 visitors | R0.00 |

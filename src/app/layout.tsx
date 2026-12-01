@@ -20,6 +20,15 @@ export const metadata: Metadata = {
   },
   description:
     'Gaupro connects you with verified local service professionals across South Africa. Get free quotes for plumbing, electrical, building, and more.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: [
+      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
   openGraph: {
     type: 'website',
     locale: 'en_ZA',
