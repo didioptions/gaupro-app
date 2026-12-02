@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
@@ -13,7 +12,10 @@ import {
   MapPin, 
   Clock,
   CheckCircle2,
-  Wallet
+  Wallet,
+  MessageCircle,
+  Zap,
+  ArrowRight
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -49,6 +51,7 @@ interface ProfessionalProfile {
   leadCount?: number;
   userId?: string;
   serviceAreas?: string[];
+  whatsappEnabled?: boolean;
 }
 
 export default function ProDashboardPage() {
@@ -168,15 +171,49 @@ export default function ProDashboardPage() {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-3xl md:text-4xl font-normal text-foreground">Dashboard</h1>
-          {profileData?.isProVerified && (
-             <Badge className="bg-green-100 text-green-800 hover:bg-green-100 px-3 py-1 flex items-center gap-1.5 border-green-200">
-                <ShieldCheck className="h-4 w-4" />
-                GauPro Verified
-             </Badge>
-          )}
+          <div className="flex items-center gap-3">
+              {profileData?.whatsappEnabled ? (
+                 <Badge className="bg-green-100 text-green-800 hover:bg-green-100 border-green-200 gap-1.5 px-3 py-1">
+                    <MessageCircle className="h-3 w-3" /> WhatsApp Alerts: Active
+                 </Badge>
+              ) : (
+                <Badge variant="outline" className="text-muted-foreground gap-1.5 px-3 py-1">
+                    <MessageCircle className="h-3 w-3 opacity-50" /> WhatsApp Alerts: Inactive
+                </Badge>
+              )}
+              {profileData?.isProVerified && (
+                 <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 px-3 py-1 flex items-center gap-1.5 border-blue-200">
+                    <ShieldCheck className="h-4 w-4" />
+                    Verified Pro
+                 </Badge>
+              )}
+          </div>
         </div>
 
         <div className="space-y-8">
+          {/* WhatsApp Activation Banner */}
+          {!profileData?.whatsappEnabled && (
+            <Card className="bg-[#25D366] text-white border-0 shadow-xl overflow-hidden relative group">
+                <div className="absolute top-0 right-0 p-8 opacity-10 transition-transform group-hover:scale-120 duration-700">
+                    <MessageCircle className="h-24 w-24" />
+                </div>
+                <CardContent className="p-8 relative z-10">
+                    <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+                        <div className="space-y-2 text-center md:text-left">
+                            <div className="flex items-center justify-center md:justify-start gap-2">
+                                <Badge className="bg-white text-[#25D366] font-black uppercase tracking-widest text-[10px]">NEW</Badge>
+                                <h2 className="text-2xl font-bold">WhatsApp Job Alerts</h2>
+                            </div>
+                            <p className="text-white/90 max-w-xl text-lg">Never miss a matching job again. Get real-time customer requests delivered directly to your phone.</p>
+                        </div>
+                        <Button asChild size="lg" className="bg-white text-[#25D366] hover:bg-gray-100 font-bold px-8 h-14 rounded-full shadow-lg">
+                            <Link href="/pro/profile/edit">Activate WhatsApp Alerts <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                        </Button>
+                    </div>
+                </CardContent>
+            </Card>
+          )}
+
           {!profileData?.isProVerified && (
             <Alert variant="destructive" className="bg-red-100 border-red-500 text-red-800">
               <AlertCircle className="h-4 w-4 !text-red-800" />

@@ -12,7 +12,7 @@ import { allServices } from '@/lib/services-list';
 import { Textarea } from '@/components/ui/textarea';
 import { Autocomplete } from '@/components/ui/autocomplete';
 import { Badge } from '@/components/ui/badge';
-import { X, Loader2, ShieldAlert, MapPin, Building2, MessageCircle } from 'lucide-react';
+import { X, Loader2, ShieldAlert, MapPin, Building2, MessageCircle, Zap, Globe, CheckCircle2, Info } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { allLocations } from '@/lib/locations';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -239,10 +239,10 @@ export default function EditProfilePage() {
         <Tabs defaultValue="info">
           <div className="flex justify-between items-center border-b">
             <TabsList className="bg-transparent p-0 h-auto">
-              <TabsTrigger value="info" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">Business Info</TabsTrigger>
-              <TabsTrigger value="services" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">Services</TabsTrigger>
-              <TabsTrigger value="location" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">Location</TabsTrigger>
-              <TabsTrigger value="media" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">Media</TabsTrigger>
+              <TabsTrigger value="info" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none font-bold uppercase tracking-widest text-[10px]">Business Info</TabsTrigger>
+              <TabsTrigger value="services" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none font-bold uppercase tracking-widest text-[10px]">Services & Alerts</TabsTrigger>
+              <TabsTrigger value="location" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none font-bold uppercase tracking-widest text-[10px]">Location</TabsTrigger>
+              <TabsTrigger value="media" className="data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none font-bold uppercase tracking-widest text-[10px]">Media</TabsTrigger>
             </TabsList>
             <Button className="bg-red-500 hover:bg-red-600" onClick={handleSave} disabled={isSaving}>
                 {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
@@ -277,7 +277,7 @@ export default function EditProfilePage() {
                       <Input id="businessPhone" name="businessPhone" value={formData.businessPhone || ''} onChange={handleInputChange} />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="cellphone">Contact Cellphone</Label>
+                      <Label htmlFor="cellphone">Contact Cellphone (Primary)</Label>
                       <Input id="cellphone" name="phone" value={formData.phone || ''} onChange={handleInputChange} />
                     </div>
                   </div>
@@ -285,25 +285,6 @@ export default function EditProfilePage() {
 
                 <Separator />
 
-                <div className="space-y-6">
-                    <h2 className="text-xl font-normal">Messaging & Notifications</h2>
-                    <div className="flex items-center space-x-3 p-4 bg-secondary/30 rounded-lg">
-                        <Checkbox 
-                            id="whatsappEnabled" 
-                            checked={formData.whatsappEnabled || false} 
-                            onCheckedChange={(val) => setFormData(prev => ({ ...prev, whatsappEnabled: !!val }))} 
-                        />
-                        <div className="space-y-1">
-                            <Label htmlFor="whatsappEnabled" className="flex items-center gap-2 font-bold">
-                                <MessageCircle className="h-4 w-4 text-green-600" />
-                                Enable WhatsApp Notifications
-                            </Label>
-                            <p className="text-sm text-muted-foreground">Receive instant job alerts via WhatsApp to your contact number. Standard messaging rates may apply.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <Separator />
                 <div>
                   <h2 className="text-xl font-normal mb-6">Physical Address (Not Publicly Visible)</h2>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -322,8 +303,68 @@ export default function EditProfilePage() {
           </TabsContent>
 
           <TabsContent value="services" className="mt-6">
-            <Card>
-                <CardContent className="p-8 space-y-8">
+            <Card className="border-l-4 border-l-[#25D366]">
+                <CardContent className="p-8 space-y-10">
+                    <div className="space-y-6">
+                        <div className="flex items-center gap-3">
+                            <div className="p-2 bg-[#25D366]/10 rounded-lg">
+                                <MessageCircle className="h-6 w-6 text-[#25D366]" />
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-bold">WhatsApp Job Alerts</h2>
+                                <p className="text-sm text-muted-foreground">Receive real-time customer requests directly to your phone.</p>
+                            </div>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-8 items-center bg-secondary/20 p-6 rounded-2xl border border-dashed">
+                             <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                    <Checkbox 
+                                        id="whatsappEnabled" 
+                                        checked={formData.whatsappEnabled || false} 
+                                        onCheckedChange={(val) => setFormData(prev => ({ ...prev, whatsappEnabled: !!val }))} 
+                                        className="h-6 w-6 border-2 border-[#25D366] data-[state=checked]:bg-[#25D366]"
+                                    />
+                                    <Label htmlFor="whatsappEnabled" className="text-lg font-bold cursor-pointer">
+                                        Enable WhatsApp Alerts
+                                    </Label>
+                                </div>
+                                <p className="text-sm text-muted-foreground leading-relaxed">By enabling this, you agree to receive job notifications from GauPro via WhatsApp to <strong>{formData.phone || 'your registered number'}</strong>.</p>
+                             </div>
+                             <div className="space-y-2">
+                                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Your Status</p>
+                                {formData.whatsappEnabled ? (
+                                    <Badge className="bg-green-100 text-green-800 border-green-200 px-4 py-2 w-full justify-center gap-2">
+                                        <CheckCircle2 className="h-4 w-4" /> Active & Online
+                                    </Badge>
+                                ) : (
+                                    <Badge variant="outline" className="text-muted-foreground border-muted px-4 py-2 w-full justify-center gap-2 bg-white">
+                                        <Zap className="h-4 w-4 opacity-50" /> Alerts Disabled
+                                    </Badge>
+                                )}
+                             </div>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="p-4 border rounded-xl bg-white shadow-sm flex items-start gap-3">
+                                <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                                <div>
+                                    <p className="text-sm font-bold">Triggered by Keywords</p>
+                                    <p className="text-xs text-muted-foreground mt-1">Alerts are sent when a job matches your <strong>Service Keywords</strong> listed below.</p>
+                                </div>
+                            </div>
+                            <div className="p-4 border rounded-xl bg-white shadow-sm flex items-start gap-3">
+                                <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                                <div>
+                                    <p className="text-sm font-bold">Triggered by Area</p>
+                                    <p className="text-xs text-muted-foreground mt-1">You will only receive alerts for jobs within your <strong>Service Areas</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <Separator />
+
                     <div>
                         <h2 className="text-xl font-normal">Service Keywords</h2>
                         <p className="text-sm text-muted-foreground mt-1">Select keywords that trigger lead notifications for your business.</p>

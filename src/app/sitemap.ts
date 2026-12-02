@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/privacy',
     '/terms',
     '/cookie-policy',
+    '/whatsapp-job-alerts',
   ];
 
   const staticRoutes = staticPaths.map((route) => ({

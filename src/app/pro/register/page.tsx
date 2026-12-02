@@ -23,9 +23,9 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
-import { Loader2 } from 'lucide-react';
+import { Loader2, MessageCircle, Zap } from 'lucide-react';
 
 const formSchema = z.object({
   phoneNumber: z.string().min(10, {
@@ -225,15 +225,34 @@ export default function ProRegisterPage() {
     <main className="flex-grow">
       <div className="min-h-screen flex items-center justify-center bg-secondary/50 py-12 px-4">
         <div className="w-full max-w-4xl">
-          <Card className="grid md:grid-cols-2 overflow-hidden shadow-lg">
+          <Card className="grid md:grid-cols-2 overflow-hidden shadow-lg border-0">
             <div className="hidden md:flex flex-col items-center justify-center bg-card p-10 text-center border-r">
               <div className="mb-6"><Logo /></div>
-              <p className="text-muted-foreground">You want new customers fast. So we made it easy and it's free.</p>
+              <p className="text-muted-foreground text-lg mb-8">You want new customers fast. So we made it easy and it's free.</p>
+              
+              <div className="w-full space-y-4">
+                  <div className="bg-[#25D366]/5 border border-[#25D366]/20 p-6 rounded-2xl text-left">
+                      <div className="flex items-center gap-2 text-[#25D366] font-black uppercase tracking-widest text-[10px] mb-2">
+                        <Zap className="h-3 w-3" /> Real-Time Alerts
+                      </div>
+                      <h3 className="font-bold text-foreground text-lg flex items-center gap-2">
+                        Never Miss a Job Again!
+                      </h3>
+                      <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+                        Receive matching customer job opportunities directly on WhatsApp with GauPro.
+                      </p>
+                      <div className="mt-4 flex items-center gap-2 text-[#25D366]">
+                          <MessageCircle className="h-5 w-5" />
+                          <span className="text-xs font-bold">Fastest Lead Alerts in SA</span>
+                      </div>
+                  </div>
+              </div>
             </div>
             
             <div className="p-8">
               <div className="text-left mb-8">
-                <h1 className="text-2xl font-normal text-foreground">Create your Free Pro Account</h1>
+                <h1 className="text-2xl font-bold text-foreground">Create your Free Pro Account</h1>
+                <p className="text-sm text-muted-foreground mt-1">Start connecting with real customers in minutes.</p>
               </div>
 
               <div className="space-y-4 mb-6">
@@ -347,8 +366,8 @@ export default function ProRegisterPage() {
                     )}
                   />
 
-                  <Button type="submit" className="w-full h-12 text-base" size="lg" disabled={isLoading || isGoogleLoading}>
-                    {isLoading ? 'Creating Account...' : 'Next'}
+                  <Button type="submit" className="w-full h-12 text-base font-bold shadow-lg" size="lg" disabled={isLoading || isGoogleLoading}>
+                    {isLoading ? 'Creating Account...' : 'Create Account'}
                   </Button>
                 </form>
               </Form>
