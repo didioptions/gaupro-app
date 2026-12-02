@@ -8,7 +8,13 @@ Gaupro now supports real-time job notifications via WhatsApp for verified profes
 *   **Public Landing Page**: [/whatsapp-job-alerts](https://www.gaupro.co.za/whatsapp-job-alerts)
 *   **Activation**: Pros must explicitly opt-in via their profile settings.
 *   **Admin Management**: Access the outreach queue at `/pro/admin/whatsapp-notifications`.
-*   **Outreach Model**: Currently utilizes a **Manual Admin Queue**. Admins review approved leads and trigger pre-filled WhatsApp messages to matched professionals. This ensures high quality and zero automated spam.
+*   **Outreach Model**: Currently utilizes a **Manual Admin Queue**. This ensures high quality and zero automated spam while keeping platform costs at R0.
+
+### 📊 Outreach Status Definitions
+Since Gaupro uses a manual outreach model via `wa.me` links, please note the following regarding the status queue:
+*   **Opened**: Indicates an administrator has clicked the "Send WhatsApp" button, opening the conversation with the professional.
+*   **Sent**: Indicates an administrator has manually confirmed the message was dispatched by clicking "Confirm Sent".
+*   **Delivered / Read**: These receipts are **not available** in this integration. Real-time delivery tracking is a feature of the paid WhatsApp Business API, which is currently bypassed to minimize operating overhead.
 
 ## 🛠️ Deployment Checklist
 
