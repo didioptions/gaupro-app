@@ -1,11 +1,11 @@
 'use client';
 
-import { Metadata } from 'next';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { MessageCircle, Zap, Bell, CheckCircle2, ShieldCheck, MapPin, Search, ArrowRight, TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Badge } from '@/components/ui/badge';
 
 const alertFaqs = [
     {
@@ -31,8 +31,26 @@ const alertFaqs = [
 ];
 
 export default function WhatsAppJobAlertsPage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": alertFaqs.map(f => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": f.a
+      }
+    }))
+  };
+
   return (
     <main className="flex-grow bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      
       {/* Hero Section */}
       <section className="bg-[#25D366] text-white py-20 md:py-28 relative overflow-hidden">
         <div className="absolute top-0 right-0 p-20 opacity-10 hidden lg:block">

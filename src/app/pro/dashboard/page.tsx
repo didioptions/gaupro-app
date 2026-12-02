@@ -173,9 +173,15 @@ export default function ProDashboardPage() {
           <h1 className="text-3xl md:text-4xl font-normal text-foreground">Dashboard</h1>
           <div className="flex items-center gap-3">
               {profileData?.whatsappEnabled ? (
-                 <Badge className="bg-green-100 text-green-800 hover:bg-green-100 border-green-200 gap-1.5 px-3 py-1">
-                    <MessageCircle className="h-3 w-3" /> WhatsApp Alerts: Active
-                 </Badge>
+                 profileData.isProVerified ? (
+                    <Badge className="bg-green-100 text-green-800 hover:bg-green-100 border-green-200 gap-1.5 px-3 py-1">
+                        <MessageCircle className="h-3 w-3" /> WhatsApp Alerts: Active
+                    </Badge>
+                 ) : (
+                    <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-100 border-yellow-200 gap-1.5 px-3 py-1">
+                        <Clock className="h-3 w-3" /> WhatsApp: Awaiting Verification
+                    </Badge>
+                 )
               ) : (
                 <Badge variant="outline" className="text-muted-foreground gap-1.5 px-3 py-1">
                     <MessageCircle className="h-3 w-3 opacity-50" /> WhatsApp Alerts: Inactive
