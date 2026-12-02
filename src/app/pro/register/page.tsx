@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -26,6 +27,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
 import { Loader2, MessageCircle, Zap } from 'lucide-react';
+import { notifyAdmins } from '@/app/actions/admin-notifications';
 
 const formSchema = z.object({
   phoneNumber: z.string().min(10, {
@@ -118,6 +120,13 @@ export default function ProRegisterPage() {
           createdAt: now,
           updatedAt: now,
         });
+
+        // --- NEW: Admin Push Notification ---
+        notifyAdmins(loggedUser.uid, {
+          title: '🆕 New Pro Registered (Google)',
+          body: `${loggedUser.displayName} has joined the platform.`,
+          clickAction: `https://www.gaupro.co.za/pro/admin/pros/${loggedUser.uid}`
+        });
       }
 
       router.push('/pro/dashboard');
@@ -189,6 +198,13 @@ export default function ProRegisterPage() {
         priorityRank: 0,
         createdAt: now,
         updatedAt: now,
+      });
+
+      // --- NEW: Admin Push Notification ---
+      notifyAdmins(registeredUser.uid, {
+        title: '🆕 New Pro Registered',
+        body: `${values.fullName} has joined as a ${values.phoneNumber}.`,
+        clickAction: `https://www.gaupro.co.za/pro/admin/pros/${registeredUser.uid}`
       });
 
       await sendEmailVerification(registeredUser);

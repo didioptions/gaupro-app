@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -19,6 +20,7 @@ import { getFirestore, doc, getDoc, setDoc, serverTimestamp, runTransaction, arr
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Input } from '@/components/ui/input';
 import { useUser } from '@/firebase';
+import { notifyAdmins } from '@/app/actions/admin-notifications';
 
 interface QuoteDialogProps {
   job: any | null;
@@ -147,6 +149,13 @@ export function QuoteDialog({ job, isOpen, onClose }: QuoteDialogProps) {
           creditsSpent: cost,
           timestamp: serverTimestamp()
         });
+      });
+
+      // --- NEW: Admin Push Notification ---
+      notifyAdmins(user.uid, {
+        title: '🔑 Lead Unlocked',
+        body: `${user.displayName || user.email} unlocked "${job.category}" lead.`,
+        clickAction: `https://www.gaupro.co.za/pro/admin/leads?id=${job.id}`
       });
 
       toast({

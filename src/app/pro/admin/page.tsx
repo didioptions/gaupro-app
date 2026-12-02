@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -10,17 +11,18 @@ import {
   FileCheck, 
   Wallet, 
   TrendingUp, 
-  Image as ImageIcon,
   LayoutDashboard,
   ShieldCheck,
   Search,
   Scale,
   Contact2,
-  MessageCircle
+  MessageCircle,
+  Settings
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { NotificationRegistrar } from '@/components/admin/notification-registrar';
 
 const adminTools = [
   {
@@ -114,6 +116,10 @@ export default function AdminHubPage() {
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">Admin Hub</h1>
           <p className="text-muted-foreground mt-2 text-lg">Central oversight for GauPro South Africa.</p>
         </header>
+
+        <section className="mb-10">
+          <NotificationRegistrar />
+        </section>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {adminTools.map((tool) => (

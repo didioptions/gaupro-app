@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, Suspense, useMemo } from 'react';
@@ -32,6 +33,7 @@ import { useUser, useFirestore } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { cityExpansionMap } from '@/lib/location-data';
 import { sendLeadNotificationEmail } from '@/lib/email-service';
+import { notifyAdmins } from '@/app/actions/admin-notifications';
 
 type FormData = {
   [key: string]: string | string[] | File[] | boolean | Date | undefined;
@@ -220,6 +222,13 @@ function PostRequestContent() {
     try {
         await setDoc(doc(db, 'leads_public', submissionId), publicData);
         await setDoc(doc(db, 'leads_private', submissionId), privateData);
+
+        // --- NEW: Admin Push Notification ---
+        notifyAdmins(user?.uid || null, {
+          title: '🚨 New Lead Posted',
+          body: `${categoryLabel} needed in ${displayLocation}.`,
+          clickAction: `https://www.gaupro.co.za/pro/admin/leads?id=${submissionId}`
+        });
         
         // Distribution Logic for Auto-Approved Leads (Admin path)
         if (isAdmin) {

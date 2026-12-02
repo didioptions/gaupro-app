@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -18,6 +19,7 @@ import { useUser, useFirestore } from '@/firebase';
 import { doc, onSnapshot, runTransaction, collection, serverTimestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { notifyAdmins } from '@/app/actions/admin-notifications';
 
 const creditPacks = [
   { id: '10', credits: 10, price: 300, pricePerCredit: 30, discount: null, save: null },
@@ -115,6 +117,13 @@ export default function BuyCreditsPage() {
                 status: 'unread',
                 createdAt: serverTimestamp()
             });
+        });
+
+        // --- NEW: Admin Push Notification ---
+        notifyAdmins(user.uid, {
+          title: '💰 Credit Purchase',
+          body: `${user.displayName || user.email} bought ${creditsToAdd} credits (R${transactionTotal}).`,
+          clickAction: `https://www.gaupro.co.za/pro/admin/credits?proId=${user.uid}`
         });
 
         toast({
