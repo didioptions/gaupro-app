@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -47,7 +46,6 @@ export function QuoteDialog({ job, isOpen, onClose }: QuoteDialogProps) {
   const { toast } = useToast();
   const db = getFirestore();
 
-  // Listen for credit balance
   useEffect(() => {
     if (!user || !db) return;
     const unsubscribe = onSnapshot(doc(db, 'professionalProfiles', user.uid), (docSnap) => {
@@ -77,7 +75,6 @@ export function QuoteDialog({ job, isOpen, onClose }: QuoteDialogProps) {
             setQuotePrice(data.price || '');
           }
         } catch (error) {
-          // Failure to fetch private data is expected if not yet purchased
           setPrivateData(null);
         } finally {
           setLoading(false);
@@ -151,11 +148,10 @@ export function QuoteDialog({ job, isOpen, onClose }: QuoteDialogProps) {
         });
       });
 
-      // --- NEW: Admin Push Notification ---
-      notifyAdmins(user.uid, {
-        title: '🔑 Lead Unlocked',
-        body: `${user.displayName || user.email} unlocked "${job.category}" lead.`,
-        clickAction: `https://www.gaupro.co.za/pro/admin/leads?id=${job.id}`
+      // Trigger Admin Push Notification (Hardened)
+      notifyAdmins('LEAD_UNLOCKED', {
+        name: user.displayName || user.email || 'A pro',
+        category: job.category
       });
 
       toast({
@@ -163,7 +159,6 @@ export function QuoteDialog({ job, isOpen, onClose }: QuoteDialogProps) {
         description: 'Customer contact details are now available.',
       });
       
-      // Refresh local private data
       const privateSnap = await getDoc(doc(db, 'leads_private', job.id));
       if (privateSnap.exists()) {
         setPrivateData(privateSnap.data());

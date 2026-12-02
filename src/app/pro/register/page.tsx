@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -91,7 +90,6 @@ export default function ProRegisterPage() {
       const userRef = doc(firestore, 'users', loggedUser.uid);
       const userSnap = await getDoc(userRef);
 
-      // Provision account documents if this is a first-time sign-in for this Google account
       if (!userSnap.exists()) {
         const now = serverTimestamp();
         await setDoc(userRef, {
@@ -115,17 +113,15 @@ export default function ProRegisterPage() {
           creditBalance: 0,
           leadCount: 0,
           isProVerified: false,
-          whatsappEnabled: false, // Default is OFF
+          whatsappEnabled: false,
           priorityRank: 0,
           createdAt: now,
           updatedAt: now,
         });
 
-        // --- NEW: Admin Push Notification ---
-        notifyAdmins(loggedUser.uid, {
-          title: '🆕 New Pro Registered (Google)',
-          body: `${loggedUser.displayName} has joined the platform.`,
-          clickAction: `https://www.gaupro.co.za/pro/admin/pros/${loggedUser.uid}`
+        // Trigger Admin Push Notification
+        notifyAdmins('PRO_REGISTERED', {
+          name: loggedUser.displayName || loggedUser.email || 'A pro'
         });
       }
 
@@ -135,9 +131,9 @@ export default function ProRegisterPage() {
       let message = 'Could not sign in with Google.';
       
       if (error.code === 'auth/unauthorized-domain') {
-        message = 'The domain is not authorized. Please ensure you have clicked "Save" in the Firebase Google Provider settings after selecting a support email.';
+        message = 'The domain is not authorized.';
       } else if (error.code === 'auth/popup-blocked') {
-        message = 'The sign-in popup was blocked by your browser. Please allow popups for this site.';
+        message = 'The sign-in popup was blocked.';
       } else if (error.message) {
         message = error.message;
       }
@@ -194,17 +190,15 @@ export default function ProRegisterPage() {
         creditBalance: 0,
         leadCount: 0,
         isProVerified: false,
-        whatsappEnabled: false, // Default is OFF
+        whatsappEnabled: false,
         priorityRank: 0,
         createdAt: now,
         updatedAt: now,
       });
 
-      // --- NEW: Admin Push Notification ---
-      notifyAdmins(registeredUser.uid, {
-        title: '🆕 New Pro Registered',
-        body: `${values.fullName} has joined as a ${values.phoneNumber}.`,
-        clickAction: `https://www.gaupro.co.za/pro/admin/pros/${registeredUser.uid}`
+      // Trigger Admin Push Notification
+      notifyAdmins('PRO_REGISTERED', {
+        name: values.fullName
       });
 
       await sendEmailVerification(registeredUser);

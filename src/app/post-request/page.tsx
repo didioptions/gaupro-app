@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, Suspense, useMemo } from 'react';
@@ -28,7 +27,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { doc, setDoc, serverTimestamp, collection, query, where, or, getDocs, writeBatch, getDoc } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp, collection, query, where, or, getDocs, writeBatch } from 'firebase/firestore';
 import { useUser, useFirestore } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { cityExpansionMap } from '@/lib/location-data';
@@ -223,14 +222,12 @@ function PostRequestContent() {
         await setDoc(doc(db, 'leads_public', submissionId), publicData);
         await setDoc(doc(db, 'leads_private', submissionId), privateData);
 
-        // --- NEW: Admin Push Notification ---
-        notifyAdmins(user?.uid || null, {
-          title: '🚨 New Lead Posted',
-          body: `${categoryLabel} needed in ${displayLocation}.`,
-          clickAction: `https://www.gaupro.co.za/pro/admin/leads?id=${submissionId}`
+        // --- Trigger Admin Push Notification (Hardened) ---
+        notifyAdmins('LEAD_CREATED', {
+          category: categoryLabel,
+          location: displayLocation
         });
         
-        // Distribution Logic for Auto-Approved Leads (Admin path)
         if (isAdmin) {
           const prosRef = collection(db, 'professionalProfiles');
           const qPros = query(
@@ -252,13 +249,10 @@ function PostRequestContent() {
               const proSuburb = (pro.suburb || '').toLowerCase();
               const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
 
-              // Robust Expansion Matching
               const isCityLevelMatch = proCity && leadLocSlug && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
               const isSuburbLevelMatch = leadLocSlug && (proSuburb === leadLocSlug || proAreas.includes(leadLocSlug));
 
               if (isCityLevelMatch || isSuburbLevelMatch) {
-                // WhatsApp Queue Record
-                // REQUIREMENT: Use explicit opt-in only (whatsappEnabled === true)
                 if (pro.phone && pro.whatsappEnabled === true) {
                   const waNotifId = `wa_${submissionId}_${proId}`;
                   const waNotifRef = doc(db, 'whatsapp_notifications', waNotifId);
@@ -276,7 +270,6 @@ function PostRequestContent() {
                   }, { merge: true });
                 }
 
-                // Internal Notification if registered
                 const proUid = pro.userId || pro.uid;
                 if (proUid) {
                   const notifRef = doc(collection(db, 'users', proUid, 'notifications'));
@@ -290,7 +283,6 @@ function PostRequestContent() {
                   });
                 }
 
-                // Email distribution
                 if (pro.email && pro.emailNotifications !== false) {
                    sendLeadNotificationEmail({
                     proBusinessName: pro.name || 'Gaupro Professional',

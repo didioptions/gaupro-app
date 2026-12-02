@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -94,12 +93,10 @@ export default function BuyCreditsPage() {
 
             const currentBalance = proDoc.data().creditBalance || 0;
 
-            // 1. Update Balance
             transaction.update(proRef, {
                 creditBalance: currentBalance + creditsToAdd
             });
 
-            // 2. Log Transaction
             transaction.set(txRef, {
                 proUid: user.uid,
                 type: 'purchase',
@@ -109,7 +106,6 @@ export default function BuyCreditsPage() {
                 timestamp: new Date().toISOString()
             });
 
-            // 3. Queue Notification
             transaction.set(notifRef, {
                 title: 'Credits Added',
                 message: `Successfully added ${creditsToAdd} credits to your account.`,
@@ -119,11 +115,11 @@ export default function BuyCreditsPage() {
             });
         });
 
-        // --- NEW: Admin Push Notification ---
-        notifyAdmins(user.uid, {
-          title: '💰 Credit Purchase',
-          body: `${user.displayName || user.email} bought ${creditsToAdd} credits (R${transactionTotal}).`,
-          clickAction: `https://www.gaupro.co.za/pro/admin/credits?proId=${user.uid}`
+        // Trigger Admin Push Notification (Hardened)
+        notifyAdmins('CREDIT_PURCHASE', {
+          name: user.displayName || user.email || 'A pro',
+          amount: creditsToAdd,
+          zar: transactionTotal
         });
 
         toast({

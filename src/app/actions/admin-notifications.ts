@@ -1,45 +1,72 @@
-
 'use server';
 
 import { adminMessaging, adminDb } from '@/firebase/admin-config';
 
 /**
- * @fileOverview Secure server action to broadcast push notifications to admins.
- * Hardened to prevent abuse and ensure role-based delivery.
+ * @fileOverview Hardened server action to broadcast push notifications to admins.
+ * Uses event-based messaging to prevent arbitrary spamming.
  */
 
-interface NotificationPayload {
-  title: string;
-  body: string;
-  icon?: string;
-  clickAction?: string;
+type NotificationEvent = 
+  | 'LEAD_CREATED' 
+  | 'PRO_REGISTERED' 
+  | 'CREDIT_PURCHASE' 
+  | 'LEAD_UNLOCKED';
+
+interface EventMetadata {
+  category?: string;
+  location?: string;
+  name?: string;
+  amount?: number;
+  zar?: number;
 }
 
 /**
- * Broadcasts a notification to all authorized administrators.
- * This function can be called by guests (for leads) or pros (for transactions).
+ * Broadcasts a notification to all authorized administrators based on a trusted event.
  */
-export async function notifyAdmins(senderUid: string | null, payload: NotificationPayload) {
-  // Security check: Basic payload validation to prevent arbitrary message spamming
-  if (!payload.title || !payload.body || payload.body.length > 500) {
-    console.error('Notification rejected: Invalid or too large payload.');
-    return { success: false, error: 'Invalid payload' };
+export async function notifyAdmins(event: NotificationEvent, metadata: EventMetadata) {
+  // 1. Generate secure, server-side content based on event type
+  let title = '';
+  let body = '';
+  let clickAction = 'https://www.gaupro.co.za/pro/admin';
+
+  switch (event) {
+    case 'LEAD_CREATED':
+      title = '🚨 New Lead Posted';
+      body = `${metadata.category || 'Service'} needed in ${metadata.location || 'South Africa'}.`;
+      clickAction = 'https://www.gaupro.co.za/pro/admin/leads';
+      break;
+    case 'PRO_REGISTERED':
+      title = '🆕 New Pro Registered';
+      body = `${metadata.name || 'A new professional'} has joined GauPro.`;
+      clickAction = 'https://www.gaupro.co.za/pro/admin/pros';
+      break;
+    case 'CREDIT_PURCHASE':
+      title = '💰 Credit Purchase';
+      body = `${metadata.name || 'A pro'} bought ${metadata.amount} credits (R${metadata.zar}).`;
+      clickAction = 'https://www.gaupro.co.za/pro/admin/credits';
+      break;
+    case 'LEAD_UNLOCKED':
+      title = '🔑 Lead Unlocked';
+      body = `${metadata.name || 'A pro'} unlocked a ${metadata.category || 'job'} lead.`;
+      clickAction = 'https://www.gaupro.co.za/pro/admin/leads';
+      break;
+    default:
+      return { success: false, error: 'Invalid event' };
   }
 
   try {
-    // 1. Fetch all users with administrative roles
+    // 2. Fetch all users with administrative roles
     const adminsSnap = await adminDb
       .collection('users')
       .where('role', 'in', ['admin', 'super_admin'])
       .get();
 
-    if (adminsSnap.empty) {
-      return { success: true, sentCount: 0 };
-    }
+    if (adminsSnap.empty) return { success: true, sentCount: 0 };
 
     const tokens: string[] = [];
 
-    // 2. Aggregate all registered device tokens for these admins
+    // 3. Aggregate all registered device tokens
     for (const adminDoc of adminsSnap.docs) {
       const tokensSnap = await adminDoc.ref.collection('fcm_tokens').get();
       tokensSnap.forEach(tDoc => {
@@ -47,32 +74,25 @@ export async function notifyAdmins(senderUid: string | null, payload: Notificati
       });
     }
 
-    if (tokens.length === 0) {
-      return { success: true, sentCount: 0 };
-    }
+    if (tokens.length === 0) return { success: true, sentCount: 0 };
 
-    // 3. Send multicast message via Admin SDK
+    // 4. Send multicast message
     const message = {
-      notification: {
-        title: payload.title,
-        body: payload.body,
-      },
+      notification: { title, body },
       webpush: {
         notification: {
-          icon: payload.icon || '/icon.png',
-          click_action: payload.clickAction || 'https://www.gaupro.co.za/pro/admin',
-          requireInteraction: true // Keeps the notification visible until user interacts
+          icon: '/icon.png',
+          click_action: clickAction,
+          requireInteraction: true
         },
       },
-      tokens: Array.from(new Set(tokens)), // De-duplicate tokens
+      tokens: Array.from(new Set(tokens)),
     };
 
     const response = await adminMessaging.sendEachForMulticast(message);
-    
-    console.log(`FCM: Successfully sent ${response.successCount} admin notifications. Errors: ${response.failureCount}`);
     return { success: true, sentCount: response.successCount };
   } catch (error: any) {
-    console.error('FCM: Failed to send admin notifications:', error.message);
+    console.error('FCM Error:', error.message);
     return { success: false, error: error.message };
   }
 }
