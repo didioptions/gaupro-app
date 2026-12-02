@@ -57,7 +57,9 @@ export default function WhatsAppJobAlertsPage() {
            <MessageCircle className="h-96 w-96" />
         </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
-          <BadgeCheck className="h-16 w-16 mx-auto mb-6 text-white animate-bounce" />
+          <div className="h-16 w-16 mx-auto mb-6 flex items-center justify-center bg-white rounded-full text-[#25D366] animate-bounce">
+             <CheckCircle2 className="h-10 w-10" />
+          </div>
           <h1 className="text-4xl md:text-6xl font-black mb-6 max-w-4xl mx-auto leading-tight">
             Never Miss Your Next Job Opportunity!
           </h1>
@@ -180,12 +182,4 @@ export default function WhatsAppJobAlertsPage() {
       </section>
     </main>
   );
-}
-
-function BadgeCheck({ className }: { className?: string }) {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-            <path d="m9 11 3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-        </svg>
-    )
 }
