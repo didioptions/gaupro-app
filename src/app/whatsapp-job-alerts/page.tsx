@@ -116,7 +116,7 @@ export default function WhatsAppJobAlertsPage() {
                   {[
                       { step: "01", title: "Create Your Free Profile", desc: "Sign up and list the services you offer and the areas you cover." },
                       { step: "02", title: "Enable WhatsApp Alerts", desc: "Go to your profile settings and opt-in to WhatsApp job notifications." },
-                      { step: "03", title: "Wait for Approval", desc: "Our admin team reviews new jobs; when a match is approved, it enters the outreach queue." },
+                      { step: "03", title: "Wait for Approval", desc: "Our admin team reviews new jobs; when a match is approved, it enters the manual outreach queue." },
                       { step: "04", title: "Receive Notification", desc: "Receive a WhatsApp message with the job summary and a link to view full details." }
                   ].map((item, i) => (
                       <div key={i} className="flex gap-6 items-start">

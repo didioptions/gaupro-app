@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -41,12 +42,12 @@ const tradeSolutions = [
     { 
         icon: <Droplets className="h-6 w-6" />, 
         title: "Plumbers", 
-        description: "Connect with homeowners in Johannesburg and Pretoria needing urgent geyser repairs, leak detection, and new installations. Gaupro delivers high-intent leads directly to your phone." 
+        description: "Connect with homeowners in Johannesburg and Pretoria needing urgent geyser repairs, leak detection, and new installations. Gaupro delivers approved leads directly to you." 
     },
     { 
         icon: <Zap className="h-6 w-6" />, 
         title: "Electricians", 
-        description: "From CoC inspections in Sandton to solar installations in Cape Town, we help qualified electricians find steady work and build a trusted local brand." 
+        description: "From CoC inspections in Sandton to solar installations in Cape Town, we help qualified electricians find work and build a trusted local brand." 
     },
     { 
         icon: <Hammer className="h-6 w-6" />, 
@@ -83,15 +84,15 @@ const tradeSolutions = [
 const proFaqs = [
     {
         q: "How does Gaupro help South African professionals get more customers?",
-        a: "Gaupro acts as a dedicated marketing engine for your service business. We invest heavily in search engine optimization (SEO) and digital advertising to attract thousands of customers every day who are searching for services like plumbing, building, and cleaning in cities like Johannesburg and Cape Town. When a customer posts a job request, we match it to your specific trade and location. This allows you to stop 'chasing' work and instead receive high-quality leads directly, enabling you to grow your client base efficiently and affordably."
+        a: "Gaupro acts as a dedicated marketing engine for your service business. We invest in search engine optimization (SEO) and digital advertising to attract customers every day who are searching for services like plumbing, building, and cleaning in cities like Johannesburg and Cape Town. When a customer posts a job request, we review and match it to your specific trade and location. This allows you to stop 'chasing' work and instead receive notification of opportunities directly, enabling you to grow your client base efficiently."
     },
     {
         q: "Is Gaupro effective for finding leads in Sandton and Midrand?",
-        a: "Yes, Sandton and Midrand are among our most active service hubs in Gauteng. Due to the high density of residential estates and commercial offices in these areas, there is a constant demand for trusted professionals. By setting your service area to include these regions, you will receive real-time notifications for everything from emergency repairs to large-scale corporate maintenance projects. Our platform is designed to help you dominate local search results in these high-value markets."
+        a: "Yes, Sandton and Midrand are among our most active service hubs in Gauteng. Due to the high density of residential estates and commercial offices in these areas, there is a constant demand for trusted professionals. By setting your service area to include these regions, you will receive notifications for approved job requests from emergency repairs to corporate maintenance projects. Our platform is designed to help you reach local customers in these high-value markets."
     },
     {
         q: "How can I improve my business ranking in the Gaupro directory?",
-        a: "Your ranking in the Gaupro professional directory is determined by a combination of factors designed to reward excellence. The most critical elements are your average star rating, the number of verified customer reviews you've collected, and the completeness of your business profile. Professionals who respond to leads quickly (ideally under 30 minutes) and maintain a 'Pro Verified' status consistently rank higher. High-ranking pros receive significantly more profile views and direct inquiries from potential clients."
+        a: "Your ranking in the Gaupro professional directory is determined by a combination of factors designed to reward excellence. The most critical elements are your average star rating, the number of verified customer reviews you've collected, and the completeness of your business profile. Professionals who respond to leads quickly and maintain a 'Pro Verified' status consistently rank higher. High-ranking pros receive significantly more profile views and direct inquiries from potential clients."
     },
     {
         q: "What is the cost of generating leads through Gaupro?",
@@ -99,7 +100,7 @@ const proFaqs = [
     },
     {
         q: "How do customer reviews help me win more jobs?",
-        a: "In the South African service industry, trust is the most important currency. 92% of customers read online reviews before hiring a contractor. Verified reviews on your Gaupro profile act as social proof of your reliability and quality of work. When a potential client in Pretoria or Durban compares multiple quotes, they are statistically much more likely to choose the professional with a history of glowing 5-star feedback from their neighbors. Gaupro provides tools to help you easily request reviews from happy clients after every job."
+        a: "In the South African service industry, trust is the most important currency. Most customers read online reviews before hiring a contractor. Verified reviews on your Gaupro profile act as social proof of your reliability and quality of work. When a potential client in Pretoria or Durban compares multiple quotes, they are much more likely to choose the professional with a history of glowing 5-star feedback from their neighbors. Gaupro provides tools to help you easily request reviews from happy clients after every job."
     },
     {
         q: "Can I target specific suburbs or just entire cities?",
@@ -107,11 +108,11 @@ const proFaqs = [
     },
     {
         q: "Is there a monthly subscription fee to stay on the platform?",
-        a: "No, Gaupro does not charge any monthly or annual subscription fees. We believe in empowering local entrepreneurs and small businesses without the burden of fixed overheads. You only pay for performance. This flexible model allows you to scale your lead acquisition up when you need more work and pause it when you are fully booked, ensuring Gaupro remains a profitable partner for your business growth at every stage."
+        a: "No, Gaupro does not charge any monthly or annual subscription fees. We believe in empowering local entrepreneurs and small businesses without the burden of fixed overheads. You only pay for performance. This flexible model allows you to scale your lead acquisition up when you need more work and pause it when you are fully booked, ensuring Gaupro remains a profitable partner for your business growth."
     },
     {
         q: "How does the 'Pro Verified' badge benefit my business?",
-        a: "The 'Pro Verified' badge is a seal of trust that tells customers you are a legitimate, vetted professional. To earn this, we verify your identity and, where applicable, your business registration and professional certifications. Profiles with the verified badge receive up to 3x more clicks and quote acceptances. In a competitive market like Johannesburg, being verified is often the deciding factor for a customer choosing between you and an unverified competitor."
+        a: "The 'Pro Verified' badge is a seal of trust that tells customers you are a legitimate, vetted professional. To earn this, we verify your identity and, where applicable, your business registration and professional certifications. Profiles with the verified badge receive more clicks and quote acceptances. In a competitive market like Johannesburg, being verified is often the deciding factor for a customer choosing between you and an unverified competitor."
     },
     {
         q: "What support is available if I have issues with a lead?",
@@ -119,19 +120,19 @@ const proFaqs = [
     },
     {
         q: "Can Gaupro help me find commercial or corporate clients?",
-        a: "Absolutely. While we are a leader in residential home services, Gaupro is increasingly used by property managers, body corporates, and office managers in business hubs like Rosebank and Umhlanga. These clients often look for professionals who can provide VAT invoices, CoC certificates, and ongoing maintenance contracts. By highlighting your commercial experience and certifications on your profile, you can attract these high-value, recurring business opportunities."
+        a: "Absolutely. While we are a leader in residential home services, Gaupro is used by property managers, body corporates, and office managers in business hubs like Rosebank and Umhlanga. These clients often look for professionals who can provide VAT invoices, CoC certificates, and ongoing maintenance contracts. By highlighting your commercial experience and certifications on your profile, you can attract these high-value, recurring business opportunities."
     },
     {
         q: "How quickly will I start receiving leads after signing up?",
-        a: "Most new professionals who complete their profile to 100% and set their service keywords correctly start receiving lead notifications within 24 to 48 hours. The volume of leads depends on your service category and location. Popular trades like plumbing and electrical in Gauteng see a high daily volume, while more niche services may receive leads more intermittently. We recommend enabling push notifications on the Gaupro app so you never miss an opportunity."
+        a: "Most new professionals who complete their profile to 100% and set their service keywords correctly start receiving lead notifications within 24 to 48 hours. The volume of leads depends on your service category and location. Popular trades like plumbing and electrical in Gauteng see high demand, while more niche services may receive leads more intermittently. We recommend enabling push notifications on the Gaupro app so you never miss an opportunity."
     },
     {
         q: "How do I handle payments with customers I find through Gaupro?",
-        a: "Gaupro is a connection platform, which means you handle all financial transactions directly with your clients. You set your own rates, terms, and preferred payment methods (Cash, EFT, or Card). We do not take a commission on the jobs you win or process the payments for you. This allows you to keep 100% of your hard-earned revenue and manage your cash flow according to your own business practices."
+        a: "Gaupro is a connection platform, which means you handle all financial transactions directly with your clients. You set your own rates, terms, and preferred payment methods (Cash, EFT, or Card). We do not take a commission on the jobs you win or process the payments for you. This allows you to keep 100% of your revenue and manage your cash flow according to your own business practices."
     },
     {
         q: "Is Gaupro better than advertising on social media?",
-        a: "While social media is great for brand awareness, Gaupro delivers 'high-intent' leads. People on social media are browsing, while people on Gaupro are actively looking to hire a professional right now. Instead of paying for 'likes' or 'impressions' with no guarantee of a job, you only pay to connect with customers who have a specific need. This results in a significantly higher return on investment (ROI) and a more predictable way to grow your business."
+        a: "While social media is great for brand awareness, Gaupro delivers 'high-intent' leads. People on social media are browsing, while people on Gaupro are actively looking to hire a professional right now. Instead of paying for 'likes' or 'impressions' with no guarantee of a job, you only pay to connect with customers who have a specific need. This results in a better return on investment (ROI) and a more predictable way to grow your business."
     },
     {
         q: "What should I include in my business profile to stand out?",
@@ -139,7 +140,7 @@ const proFaqs = [
     },
     {
         q: "Can I use Gaupro if I am a solo freelancer or a one-man show?",
-        a: "Yes, many of our most successful professionals are independent contractors and solo freelancers. Gaupro levels the playing field, allowing you to compete with larger companies by showcasing your individual expertise and building a stellar reputation through personal customer service and reviews. Whether you are an electrician with one bakkie or a large construction firm with multiple crews, Gaupro provides the leads you need to keep your calendar full."
+        a: "Yes, many of our most successful professionals are independent contractors and solo freelancers. Gaupro levels the playing field, allowing you to compete with larger companies by showcasing your individual expertise and building a reputation through personal customer service and reviews. Whether you are an electrician with one bakkie or a construction firm with multiple crews, Gaupro provides the leads you need to keep your calendar full."
     }
 ];
 
@@ -184,7 +185,7 @@ export default function ProCentrePage() {
                     <Badge variant="outline" className="mb-4 text-primary border-primary">Version 3.0 | The Business Growth Edition</Badge>
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Gaupro Pro Centre</h1>
                     <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                        The ultimate hub for South African service professionals. Learn how to generate more leads, build a 5-star online reputation, and scale your business in Johannesburg, Cape Town, Durban, and beyond.
+                        The hub for South African service professionals. Learn how to generate more leads, build a 5-star online reputation, and scale your business in Johannesburg, Cape Town, Durban, and beyond.
                     </p>
                     <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
                         <Button size="lg" className="px-8 h-14 text-lg" asChild>
@@ -234,7 +235,7 @@ export default function ProCentrePage() {
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold mb-4">🛠️ Tailored Lead Solutions for Your Trade</h2>
                         <p className="text-muted-foreground max-w-2xl mx-auto">
-                            We help professionals across 500+ categories find more clients. See how we help these popular South African trades.
+                            We help professionals across hundreds of categories find more clients. See how we help these popular South African trades.
                         </p>
                     </div>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -263,14 +264,14 @@ export default function ProCentrePage() {
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold mb-4">⚙️ Growth Tools for Professionals</h2>
                         <p className="text-muted-foreground max-w-2xl mx-auto">
-                            Powerful, built-in features to help you manage your digital presence and win more work.
+                            Built-in features to help you manage your digital presence and win more work.
                         </p>
                     </div>
                     <div className="grid md:grid-cols-3 gap-8">
                         {[
                             { icon: <BarChart2 className="h-8 w-8" />, title: "Live Analytics", desc: "Track profile views and lead conversion rates in real-time.", imgId: "analytics-dashboard-card" },
                             { icon: <ShieldCheck className="h-8 w-8" />, title: "Pro Verification", desc: "Earn the badge that increases trust and boosts your ranking.", imgId: "verified-badge-card" },
-                            { icon: <Zap className="h-8 w-8" />, title: "Lead Alerts", desc: "Get instant SMS and email notifications the moment a job is posted.", imgId: "instant-quotes-card" },
+                            { icon: <Zap className="h-8 w-8" />, title: "Lead Alerts", desc: "Get notification of opportunities the moment a job is approved.", imgId: "instant-quotes-card" },
                         ].map((tool, index) => {
                             const image = PlaceHolderImages.find(p => p.id === tool.imgId);
                             return (
@@ -303,7 +304,7 @@ export default function ProCentrePage() {
                         <div>
                             <h2 className="text-3xl font-bold mb-6">💡 Build Your Reputation with the Gaupro Community</h2>
                             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                                Join over 15,000 verified professionals across South Africa who trust Gaupro to keep their businesses running. Our community focus means your reputation is your most valuable asset. The more great work you do, the more reviews you earn, and the easier it becomes to win high-value jobs.
+                                Join professionals across South Africa who trust Gaupro to keep their businesses running. Our community focus means your reputation is your most valuable asset. The more great work you do, the more reviews you earn, and the easier it becomes to win high-value jobs.
                             </p>
                             <div className="space-y-4">
                                 <div className="flex items-center gap-3">
@@ -316,7 +317,7 @@ export default function ProCentrePage() {
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <Users className="h-6 w-6 text-primary" />
-                                    <p className="font-semibold">Peer success stories to learn from the best</p>
+                                    <p className="font-semibold">Peer success stories to learn from others</p>
                                 </div>
                             </div>
                             <Button className="mt-8 h-12 px-6 font-bold" asChild>
@@ -330,9 +331,9 @@ export default function ProCentrePage() {
                             </CardHeader>
                             <CardContent className="p-6 space-y-4">
                                 {[
-                                    { icon: <BookOpen className="h-5 w-5" />, title: "Knowledge Base", detail: "500+ articles & guides" },
+                                    { icon: <BookOpen className="h-5 w-5" />, title: "Knowledge Base", detail: "Articles & guides" },
                                     { icon: <MessageCircle className="h-5 w-5" />, title: "WhatsApp Support", detail: "060 PRO HELP (060 776 4357)" },
-                                    { icon: <Mail className="h-5 w-5" />, title: "Email Enquiries", detail: "pro-support@gaupro.co.za" },
+                                    { icon: <Mail className="h-5 w-5" />, title: "Email Enquiries", detail: "support@gaupro.co.za" },
                                     { icon: <Phone className="h-5 w-5" />, title: "Call Centre", detail: "0861 GAUPRO (Mon-Fri, 8-6)" },
                                 ].map((channel, i) => (
                                     <div key={i} className="flex items-center gap-4 p-3 rounded-lg border hover:bg-secondary transition-colors cursor-pointer">
@@ -377,7 +378,7 @@ export default function ProCentrePage() {
                     <div className="relative z-10">
                         <h2 className="text-3xl md:text-5xl font-bold mb-6">Ready to Scale Your Business?</h2>
                         <p className="text-lg md:text-xl opacity-90 max-w-2xl mx-auto mb-10 leading-relaxed">
-                            Join over 15,000 South African professionals winning work every day. Whether you're in the heart of Johannesburg or the suburbs of Port Elizabeth, we connect you with the customers you need.
+                            Join professionals across South Africa winning work every day. Whether you're in the heart of Johannesburg or the suburbs of Port Elizabeth, we connect you with the customers you need.
                         </p>
                         <div className="flex flex-col items-center gap-4">
                             <Button asChild size="lg" className="h-16 px-12 text-2xl font-bold bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg transform hover:scale-105 transition-all">

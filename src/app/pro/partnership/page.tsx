@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ export default function ProPartnershipPage() {
         <div className="container mx-auto px-4">
           <BadgeCheck className="h-16 w-16 mx-auto mb-6 text-accent animate-pulse" />
           <h1 className="text-4xl md:text-6xl font-bold mb-6 max-w-4xl mx-auto leading-tight">
-            You’re Invited: Join GauPro as a Verified Pro
+            You’re Invited: Join Gaupro as a Verified Pro
           </h1>
           <p className="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto mb-10 leading-relaxed">
             We’re expanding our network and inviting top-rated businesses in your area to partner with South Africa’s fastest-growing service marketplace.
@@ -33,7 +34,7 @@ export default function ProPartnershipPage() {
               <div>
                 <h2 className="text-3xl font-bold mb-6">A Trusted Partnership</h2>
                 <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                  GauPro is a dedicated South African platform designed to connect high-quality local professionals with customers who are ready to hire. We’ve identified your business as a top performer, and we’d love to have you on board.
+                  Gaupro is a dedicated South African platform designed to connect high-quality local professionals with customers who are ready to hire. We’ve identified your business as a top performer, and we’d love to have you on board.
                 </p>
               </div>
               
@@ -69,7 +70,7 @@ export default function ProPartnershipPage() {
               {heroImage && (
                 <Image
                   src={heroImage.imageUrl}
-                  alt="GauPro Verified Partner"
+                  alt="Gaupro Verified Partner"
                   fill
                   className="object-cover"
                   data-ai-hint="verified business"
@@ -82,9 +83,9 @@ export default function ProPartnershipPage() {
                     <span>Premium Partner Spotlight</span>
                   </div>
                   <p className="text-sm text-gray-700 italic leading-relaxed">
-                    "GauPro has streamlined our lead acquisition. The Verified Pro status immediately set us apart from competitors, and we've seen a 300% increase in inquiries since joining."
+                    "Gaupro has streamlined our lead acquisition. The Verified Pro status immediately set us apart from competitors, and we've seen a significant increase in inquiries since joining."
                   </p>
-                  <p className="text-xs font-bold mt-3 uppercase tracking-wider text-muted-foreground">— Platinum Service Partner, Sandton</p>
+                  <p className="text-xs font-bold mt-3 uppercase tracking-wider text-muted-foreground">— Service Partner, Sandton</p>
                 </div>
               </div>
             </div>

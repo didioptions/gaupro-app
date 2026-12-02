@@ -30,7 +30,7 @@ export default function TermsPage() {
               <section className="space-y-4">
                 <h2 className="text-2xl text-foreground">2. Using Gaupro</h2>
                 <p>You can search our Pro Directory or post a Service Request to get free quotes.</p>
-                <p>Gaupro will match you with up to 5 verified Pros near you.</p>
+                <p>Gaupro will match you with verified Pros near you.</p>
                 <p>You can compare quotes, check reviews, and choose who to hire.</p>
                 <p>Gaupro does not guarantee any service outcome or endorse any listed business.</p>
                 <p>All contracts are made directly between customers and Pros.</p>

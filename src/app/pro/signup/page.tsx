@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -23,7 +24,7 @@ const whyJoinItems = [
   {
     icon: <Phone className="h-10 w-10 text-primary" />,
     title: 'Receive Job Requests Instantly',
-    description: "Get notified by email, SMS, and through your Gaupro dashboard whenever a customer requests a quote for services you provide.",
+    description: "Get notified by email and through your Gaupro dashboard whenever a customer requests a quote for services you provide.",
   },
   {
     icon: <Clock className="h-10 w-10 text-primary" />,
@@ -86,7 +87,7 @@ const faqs = [
     },
     {
         q: "How do I get leads in my area?",
-        a: "When you set up your profile, you specify the service categories you cover and your working radius (e.g., 50km from Sandton). Whenever a customer posts a job that matches your skills and location, we send you an instant notification via email or SMS."
+        a: "When you set up your profile, you specify the service categories you cover and your working radius (e.g., 50km from Sandton). Whenever a customer posts a job that matches your skills and location, we send you an instant notification."
     },
     {
         q: "How many professionals can quote on one job?",
@@ -136,11 +137,11 @@ export default function ProSignupPage() {
              “Gaupro helps service providers across South Africa grow their business by connecting them with more clients and new local opportunities.”
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button asChild size="lg" variant="secondary" className="px-10 py-7 text-xl font-bold">
+            <button asChild size="lg" variant="secondary" className="px-10 py-7 text-xl font-bold">
               <Link href={user ? "/pro/dashboard" : "/pro/register"}>
                 {user ? "Go to Dashboard" : "Create Free Account"}
               </Link>
-            </Button>
+            </button>
           </div>
         </div>
       </section>
@@ -176,7 +177,7 @@ export default function ProSignupPage() {
                   <Card className="border-2 border-dashed border-primary/20 flex flex-col items-center justify-center p-8 bg-primary/5 text-center">
                       <TrendingUp className="h-12 w-12 text-primary mb-4" />
                       <h3 className="text-xl font-bold mb-2">Ready to Scale?</h3>
-                      <p className="text-sm text-muted-foreground mb-6">Join 15,000+ pros winning work every day.</p>
+                      <p className="text-sm text-muted-foreground mb-6">Join professionals winning work every day.</p>
                       <Button asChild>
                           <Link href={user ? "/pro/dashboard" : "/pro/register"}>
                             {user ? "Go to Dashboard" : "Join Now"}
@@ -260,7 +261,7 @@ export default function ProSignupPage() {
               <h2 className="text-3xl font-bold mb-8 text-center">How Gaupro Helps Local Trades & Services Thrive</h2>
               <div className="prose prose-blue max-w-none text-muted-foreground leading-relaxed space-y-6">
                   <p>
-                      In the competitive South African market, visibility is everything. For <strong>plumbers and electricians</strong>, Gaupro provides a steady stream of emergency and maintenance leads that bypass the need for expensive traditional advertising. Instead of competing on crowded social media groups, our platform filters high-intent customers specifically in your service area, allowing you to respond to "geyser repair in Sandton" or "electrical compliance certificates in Cape Town" within minutes.
+                      In the competitive South African market, visibility is everything. For <strong>plumbers and electricians</strong>, Gaupro provides a steady stream of maintenance leads that bypass the need for expensive traditional advertising. Instead of competing on crowded social media groups, our platform filters high-intent customers specifically in your service area, allowing you to respond to "geyser repair in Sandton" or "electrical compliance certificates in Cape Town" efficiently.
                   </p>
                   <p>
                       For <strong>builders and renovation contractors</strong>, Gaupro acts as a digital portfolio and lead engine. Large-scale projects like kitchen remodels or home extensions require a high degree of trust. By showcasing your verified "Pro Verified" badge and accumulating authentic reviews, you build a digital reputation that wins over high-value clients. Our system connects you with homeowners who are already at the decision-making stage, significantly shortening your sales cycle.
@@ -298,7 +299,7 @@ export default function ProSignupPage() {
       {/* Final CTA Section */}
       <section className="py-20 bg-primary text-primary-foreground text-center">
           <div className="container mx-auto px-4">
-              <h2 className="text-4xl font-bold mb-4">Join Thousands of South African Professionals</h2>
+              <h2 className="text-4xl font-bold mb-4">Join South African Professionals</h2>
               <p className="text-xl opacity-90 mb-10 max-w-2xl mx-auto">
                   Create your free Gaupro profile today and start receiving customer leads from people looking for trusted service providers near them.
               </p>

@@ -1,10 +1,10 @@
 
-# GauPro - South Africa's #1 Service Marketplace
+# Gaupro - South Africa's Service Marketplace
 
-GauPro is built with Next.js, Tailwind CSS, and Firebase. It is optimized for deployment on **Firebase App Hosting** or **Vercel**.
+Gaupro is built with Next.js, Tailwind CSS, and Firebase. It is optimized for deployment on **Firebase App Hosting** or **Vercel**.
 
-## 🚀 WhatsApp Job Alerts (NEW)
-Gaupro now supports WhatsApp notifications about matching approved job opportunities for verified professionals.
+## 🚀 WhatsApp Job Alerts
+Gaupro supports WhatsApp notifications about matching approved job opportunities for verified professionals.
 *   **Public Landing Page**: [/whatsapp-job-alerts](https://www.gaupro.co.za/whatsapp-job-alerts)
 *   **Activation**: Pros must explicitly opt-in via their profile settings.
 *   **Admin Management**: Access the outreach queue at `/pro/admin/whatsapp-notifications`.
@@ -24,7 +24,7 @@ Firebase App Hosting requires the **Blaze (Pay-as-you-go) Plan** to enable Cloud
 2. Click **Upgrade** at the bottom left.
 3. Select **Blaze Plan**. 
 
-**Cost Note:** Google Cloud Run has a 2-million-request free tier. For GauPro, your monthly hosting cost will be **R0** until you reach high traffic levels.
+**Cost Note:** Google Cloud Run has a 2-million-request free tier. For Gaupro, your monthly hosting cost will be **R0** until you reach high traffic levels.
 
 ### 2. Connect Your HostAfrica Domain
 1. In the Firebase Console, navigate to **Build > App Hosting**.
@@ -41,17 +41,10 @@ To ensure your logo appears in Google Search results:
 2. Save it as `icon.png` and place it in the `public/` folder.
 3. Google will automatically discover this and display it next to your URL in search results (this can take a few days for Google to crawl).
 
-### 5. Estimated Monthly Costs (ZAR)
-| Traffic | Cost Estimate |
-| :--- | :--- |
-| 100 - 1,000 visitors | R0.00 |
-| 5,000 visitors | R0.00 - R20.00 |
-| 10,000 visitors | R10.00 - R60.00 |
-
 ## 🛠️ Project Management
 
 - **Admin Hub**: Access at `/pro/admin` (Requires `role: "admin"` in your user document).
-- **Marketplace Seeding**: Go to `/pro/admin/seed-pros` to deploy real business inventory.
+- **Marketplace Seeding**: Go to `/pro/admin/seed-pros` to deploy business inventory.
 - **Service Requests**: Handled via dual-write collections `/leads_public` (metadata) and `/leads_private` (PII) for maximum security and SEO.
 - **WhatsApp Outreach**: Manage notifications about matching approved job opportunities at `/pro/admin/whatsapp-notifications`.
 

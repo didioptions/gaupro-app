@@ -211,7 +211,7 @@ export default function ProDashboardPage() {
                                 <Badge className="bg-white text-[#25D366] font-black uppercase tracking-widest text-[10px]">NEW</Badge>
                                 <h2 className="text-2xl font-bold">WhatsApp Job Alerts</h2>
                             </div>
-                            <p className="text-white/90 max-w-xl text-lg">Never miss a matching job again. Get real-time customer requests delivered directly to your phone.</p>
+                            <p className="text-white/90 max-w-xl text-lg">Never miss a matching job again. Get WhatsApp notifications about matching approved job opportunities.</p>
                         </div>
                         <Button asChild size="lg" className="bg-white text-[#25D366] hover:bg-gray-100 font-bold px-8 h-14 rounded-full shadow-lg">
                             <Link href="/pro/profile/edit">Activate WhatsApp Alerts <ArrowRight className="ml-2 h-5 w-5" /></Link>
@@ -298,7 +298,7 @@ export default function ProDashboardPage() {
                     </Link>
                   </div>
                 </div>
-                <div className="text-right flex-shrink-0">
+                <div className="text-center sm:text-right flex-shrink-0">
                   <div className="flex items-center gap-2 justify-end">
                     <div className="bg-green-100 text-green-800 font-bold px-2 py-1 rounded text-sm">
                       {profileData?.rating?.toFixed(1) || '0.0'}

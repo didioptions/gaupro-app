@@ -183,7 +183,7 @@ export default function Footer() {
               <Link href="/cookie-policy" className="hover:text-primary text-foreground">Cookie Policy</Link>
             </nav>
             <div className="flex gap-4">
-              <a href="https://www.facebook.com/GauProSouthAfrica" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary" aria-label="Follow GauPro on Facebook">
+              <a href="https://www.facebook.com/GauProSouthAfrica" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary" aria-label="Follow Gaupro on Facebook">
                 <Facebook className="h-5 w-5"/>
               </a>
               <Link href="#" className="text-foreground hover:text-primary"><Twitter className="h-5 w-5"/></Link>
@@ -197,7 +197,7 @@ export default function Footer() {
                 By continuing past this page, you agree to our Terms of Service, Cookie Policy, Privacy Policy and Content Policies. All trademarks are properties of their respective owners.
             </p>
             <p>
-                2012-2025 © Gaupro. All rights reserved.
+                © 2025 Gaupro. All rights reserved.
             </p>
         </div>
       </div>
