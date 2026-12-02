@@ -119,9 +119,10 @@ export default function ProRegisterPage() {
           updatedAt: now,
         });
 
-        // Trigger Admin Push Notification
-        notifyAdmins('PRO_REGISTERED', {
-          name: loggedUser.displayName || loggedUser.email || 'A pro'
+        // Trigger Admin Push Notification (Verified & Idempotent)
+        notifyAdmins({
+          event: 'PRO_REGISTERED',
+          eventId: loggedUser.uid
         });
       }
 
@@ -196,9 +197,10 @@ export default function ProRegisterPage() {
         updatedAt: now,
       });
 
-      // Trigger Admin Push Notification
-      notifyAdmins('PRO_REGISTERED', {
-        name: values.fullName
+      // Trigger Admin Push Notification (Verified & Idempotent)
+      notifyAdmins({
+        event: 'PRO_REGISTERED',
+        eventId: registeredUser.uid
       });
 
       await sendEmailVerification(registeredUser);

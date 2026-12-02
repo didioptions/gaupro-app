@@ -99,6 +99,7 @@ export default function BuyCreditsPage() {
 
             transaction.set(txRef, {
                 proUid: user.uid,
+                proName: user.displayName || user.email || 'A Professional',
                 type: 'purchase',
                 amount: creditsToAdd,
                 paymentMethod: selectedPaymentMethod,
@@ -115,11 +116,10 @@ export default function BuyCreditsPage() {
             });
         });
 
-        // Trigger Admin Push Notification (Hardened)
-        notifyAdmins('CREDIT_PURCHASE', {
-          name: user.displayName || user.email || 'A pro',
-          amount: creditsToAdd,
-          zar: transactionTotal
+        // Trigger Admin Push Notification (Verified & Idempotent)
+        notifyAdmins({
+          event: 'CREDIT_PURCHASE',
+          eventId: txRef.id
         });
 
         toast({

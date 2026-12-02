@@ -146,12 +146,12 @@ export function QuoteDialog({ job, isOpen, onClose }: QuoteDialogProps) {
           creditsSpent: cost,
           timestamp: serverTimestamp()
         });
-      });
 
-      // Trigger Admin Push Notification (Hardened)
-      notifyAdmins('LEAD_UNLOCKED', {
-        name: user.displayName || user.email || 'A pro',
-        category: job.category
+        // The auditRef.id is our unique event ID for notification idempotency
+        notifyAdmins({
+          event: 'LEAD_UNLOCKED',
+          eventId: auditRef.id
+        });
       });
 
       toast({
