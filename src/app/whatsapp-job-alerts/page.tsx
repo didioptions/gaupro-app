@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 const alertFaqs = [
     {
         q: "How do Gaupro WhatsApp Job Alerts work?",
-        a: "When a customer in your area posts a job request matching your services (e.g., 'Plumber in Sandton'), our system instantly sends you a brief summary of the job directly to your WhatsApp. You can then click a link to view the full details and decide if you want to quote."
+        a: "When a customer in your area posts a job request matching your services (e.g., 'Plumber in Sandton'), our admin team reviews the request. Once approved, we manually send a notification to your WhatsApp through our notification queue. You can then click a link to view the full details and decide if you want to quote."
     },
     {
         q: "Is there a cost to receive these alerts?",
@@ -23,7 +23,7 @@ const alertFaqs = [
     },
     {
         q: "Which areas in Gauteng are covered?",
-        a: "We provide alerts across all major Gauteng hubs, including Johannesburg (Sandton, Randburg, Midrand, Soweto), Pretoria (Centurion, Pretoria East), and the East Rand (Benoni, Boksburg, Kempton Park)."
+        a: "We provide alerts across major Gauteng hubs, including Johannesburg (Sandton, Randburg, Midrand, Soweto), Pretoria (Centurion, Pretoria East), and the East Rand (Benoni, Boksburg, Kempton Park)."
     },
     {
         q: "Can I choose which jobs I get alerts for?",
@@ -65,11 +65,11 @@ export default function WhatsAppJobAlertsPage() {
             Never Miss Your Next Job Opportunity!
           </h1>
           <p className="text-xl md:text-2xl font-medium opacity-90 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Get matching customer job requests delivered directly to your WhatsApp in real-time.
+            Get WhatsApp notifications about matching approved job opportunities delivered directly to your phone.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Button asChild size="lg" className="bg-white text-[#25D366] hover:bg-gray-100 h-16 px-10 text-xl font-bold rounded-full shadow-2xl transition-transform hover:scale-105">
-                  <Link href="/pro/signup">Join as a Pro Now</Link>
+                  <Link href="/pro/signup">Join as a Professional</Link>
               </Button>
           </div>
         </div>
@@ -79,29 +79,29 @@ export default function WhatsAppJobAlertsPage() {
       <section className="py-20 bg-white">
           <div className="container mx-auto px-4">
               <div className="text-center mb-16">
-                  <h2 className="text-3xl md:text-4xl font-bold text-foreground">Why Service Pros Love WhatsApp Alerts</h2>
-                  <p className="text-muted-foreground mt-4">The fastest way to connect with high-intent customers in South Africa.</p>
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground">How WhatsApp Alerts Help Your Business</h2>
+                  <p className="text-muted-foreground mt-4">The efficient way to connect with high-intent customers in South Africa.</p>
               </div>
               <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
                   <Card className="border-0 shadow-lg bg-secondary/20">
                       <CardContent className="pt-8 text-center">
                           <Zap className="h-12 w-12 text-[#25D366] mx-auto mb-4" />
-                          <h3 className="text-xl font-bold mb-2">Instant Response</h3>
-                          <p className="text-sm text-muted-foreground">Responding to leads in under 30 minutes increases your hire rate by 78%. Be the first to quote.</p>
+                          <h3 className="text-xl font-bold mb-2">Admin-Verified Leads</h3>
+                          <p className="text-sm text-muted-foreground">Every request is reviewed by our admin team before being sent to our notification queue, ensuring you only receive high-quality opportunities.</p>
                       </CardContent>
                   </Card>
                   <Card className="border-0 shadow-lg bg-secondary/20">
                       <CardContent className="pt-8 text-center">
                           <Bell className="h-12 w-12 text-[#25D366] mx-auto mb-4" />
-                          <h3 className="text-xl font-bold mb-2">Real-Time Matching</h3>
-                          <p className="text-sm text-muted-foreground">Only get notified for jobs that match your specific trade and location. No irrelevant spam.</p>
+                          <h3 className="text-xl font-bold mb-2">Tailored Matching</h3>
+                          <p className="text-sm text-muted-foreground">Only get notified for jobs that match your specific trade and location. We help you filter through the noise.</p>
                       </CardContent>
                   </Card>
                   <Card className="border-0 shadow-lg bg-secondary/20">
                       <CardContent className="pt-8 text-center">
                           <ShieldCheck className="h-12 w-12 text-[#25D366] mx-auto mb-4" />
-                          <h3 className="text-xl font-bold mb-2">100% Verified</h3>
-                          <p className="text-sm text-muted-foreground">Every alert represents a real customer whose request has been reviewed by our admin team.</p>
+                          <h3 className="text-xl font-bold mb-2">Direct Communication</h3>
+                          <p className="text-sm text-muted-foreground">Use WhatsApp to quickly view job context and jump straight into quoting through the Gaupro platform.</p>
                       </CardContent>
                   </Card>
               </div>
@@ -114,10 +114,10 @@ export default function WhatsAppJobAlertsPage() {
               <h2 className="text-3xl font-bold text-center mb-12">How to Activate Your Alerts</h2>
               <div className="space-y-8">
                   {[
-                      { step: "01", title: "Create Your Free Profile", desc: "Sign up and list your services and the Gauteng areas you cover." },
+                      { step: "01", title: "Create Your Free Profile", desc: "Sign up and list the services you offer and the areas you cover." },
                       { step: "02", title: "Enable WhatsApp Alerts", desc: "Go to your profile settings and opt-in to WhatsApp job notifications." },
-                      { step: "03", title: "Get Notified Instantly", desc: "When a matching lead is approved, we'll send a direct alert to your phone." },
-                      { step: "04", title: "Quote & Win", desc: "Unlock the lead, contact the customer, and grow your business." }
+                      { step: "03", title: "Wait for Approval", desc: "Our admin team reviews new jobs; when a match is approved, it enters the outreach queue." },
+                      { step: "04", title: "Receive Notification", desc: "Receive a WhatsApp message with the job summary and a link to view full details." }
                   ].map((item, i) => (
                       <div key={i} className="flex gap-6 items-start">
                           <div className="text-4xl font-black text-[#25D366] opacity-30 leading-none">{item.step}</div>
@@ -139,7 +139,7 @@ export default function WhatsAppJobAlertsPage() {
       {/* Service Areas */}
       <section className="py-20 bg-white">
           <div className="container mx-auto px-4 text-center">
-              <h2 className="text-3xl font-bold mb-8">Active Gauteng Service Hubs</h2>
+              <h2 className="text-3xl font-bold mb-8">Active Service Hubs</h2>
               <div className="flex flex-wrap justify-center gap-3">
                   {["Sandton", "Randburg", "Midrand", "Pretoria East", "Centurion", "Soweto", "Boksburg", "Benoni", "Kempton Park", "Edenvale", "Roodepoort", "Rosebank"].map(city => (
                       <Badge key={city} variant="outline" className="px-4 py-2 text-sm font-bold bg-secondary/10 border-secondary">
@@ -147,7 +147,7 @@ export default function WhatsAppJobAlertsPage() {
                       </Badge>
                   ))}
               </div>
-              <p className="mt-8 text-muted-foreground max-w-xl mx-auto italic">“Gaupro has the highest density of active customer leads in Johannesburg and Pretoria for plumbers, electricians, and contractors.”</p>
+              <p className="mt-8 text-muted-foreground max-w-xl mx-auto italic">“Gaupro connects local customers with plumbers, electricians, and contractors in Johannesburg and Pretoria.”</p>
           </div>
       </section>
 
@@ -172,12 +172,12 @@ export default function WhatsAppJobAlertsPage() {
       <section className="py-20 bg-primary text-white text-center">
           <div className="container mx-auto px-4">
               <TrendingUp className="h-16 w-16 mx-auto mb-6 opacity-20" />
-              <h2 className="text-4xl font-bold mb-6">Ready to scale your income?</h2>
+              <h2 className="text-4xl font-bold mb-6">Ready to find more work?</h2>
               <p className="text-xl mb-10 opacity-90 max-w-2xl mx-auto leading-relaxed">
-                  Join 15,000+ South African professionals winning work every day. Get started with your free profile today.
+                  Join South African professionals finding new opportunities through Gaupro. Get started with your free profile today.
               </p>
               <Button asChild size="lg" variant="secondary" className="px-12 py-8 text-2xl font-bold shadow-2xl">
-                  <Link href="/pro/signup">Join GauPro for Free</Link>
+                  <Link href="/pro/signup">Join Gaupro for Free</Link>
               </Button>
           </div>
       </section>

@@ -4,7 +4,7 @@
 GauPro is built with Next.js, Tailwind CSS, and Firebase. It is optimized for deployment on **Firebase App Hosting** or **Vercel**.
 
 ## 🚀 WhatsApp Job Alerts (NEW)
-Gaupro now supports real-time job notifications via WhatsApp for verified professionals.
+Gaupro now supports WhatsApp notifications about matching approved job opportunities for verified professionals.
 *   **Public Landing Page**: [/whatsapp-job-alerts](https://www.gaupro.co.za/whatsapp-job-alerts)
 *   **Activation**: Pros must explicitly opt-in via their profile settings.
 *   **Admin Management**: Access the outreach queue at `/pro/admin/whatsapp-notifications`.
@@ -53,7 +53,7 @@ To ensure your logo appears in Google Search results:
 - **Admin Hub**: Access at `/pro/admin` (Requires `role: "admin"` in your user document).
 - **Marketplace Seeding**: Go to `/pro/admin/seed-pros` to deploy real business inventory.
 - **Service Requests**: Handled via dual-write collections `/leads_public` (metadata) and `/leads_private` (PII) for maximum security and SEO.
-- **WhatsApp Outreach**: Manage real-time notification queue at `/pro/admin/whatsapp-notifications`.
+- **WhatsApp Outreach**: Manage notifications about matching approved job opportunities at `/pro/admin/whatsapp-notifications`.
 
 ---
-© 2025 Gaupro (Pty) Ltd. All rights reserved.
+© 2025 Gaupro. All rights reserved.

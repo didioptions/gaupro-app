@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from "next/link";
@@ -196,7 +197,7 @@ export default function Footer() {
                 By continuing past this page, you agree to our Terms of Service, Cookie Policy, Privacy Policy and Content Policies. All trademarks are properties of their respective owners.
             </p>
             <p>
-                2012-2025 © Gaupro Pty Ltd. All rights reserved.
+                2012-2025 © Gaupro. All rights reserved.
             </p>
         </div>
       </div>

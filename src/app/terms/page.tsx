@@ -1,3 +1,4 @@
+
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import Link from 'next/link';
@@ -107,7 +108,7 @@ export default function TermsPage() {
               </section>
 
               <p className="pt-8 text-center text-sm">
-                © 2025 Gaupro (Pty) Ltd. All rights reserved.
+                © 2025 Gaupro. All rights reserved.
               </p>
             </div>
           </div>
