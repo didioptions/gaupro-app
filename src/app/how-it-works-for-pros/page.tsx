@@ -21,12 +21,12 @@ const steps = [
   },
   {
     icon: <BadgeCheck className="h-10 w-10 text-primary" />,
-    title: "Step 2: Get Verified Leads in Real Time",
-    description: "Once your profile is live, Gaupro connects you with real customers posting jobs in your area. You’ll receive instant notifications for new job requests that match your skills.",
+    title: "Step 2: Get Verified Leads",
+    description: "Once your profile is live, Gaupro connects you with real customers posting jobs in your area. You’ll receive notifications for new job requests that match your skills.",
     details: [
         "Customers post what they need (e.g., “Need a plumber in Johannesburg”)",
         "Gaupro matches them with qualified Pros",
-        "You get an instant lead notification email",
+        "You get a lead notification email",
         "Review the job details and respond with your quote"
     ],
     tip: "You only pay a small fee to unlock the customer’s contact info."
@@ -40,7 +40,7 @@ const steps = [
         "You manage your client relationship.",
         "You get paid directly by the customer."
     ],
-    tip: "Contact leads within 1 hour for the best chance of getting hired."
+    tip: "Contact leads quickly for the best chance of getting hired."
   },
   {
     icon: <Star className="h-10 w-10 text-primary" />,
@@ -80,67 +80,19 @@ const majorCities = [
 const faqs = [
     {
         q: "How does Gaupro help me get more customers?",
-        a: "Gaupro is a powerful lead generation engine for service businesses in South Africa. We invest heavily in digital marketing, SEO, and social media to attract thousands of customers looking for services like yours. When a customer posts a request, we match it to your profile and send you a notification. This allows you to stop spending time on broad advertising and focus on quoting for high-intent clients who are ready to hire. By consistently providing great service and earning reviews, your business builds a digital reputation that acts as a 24/7 salesperson for your brand."
+        a: "Gaupro is a lead generation platform for service businesses in South Africa. We invest in digital marketing and SEO to attract customers looking for services like yours. When a customer posts a request, we match it to your profile and send you a notification. This allows you to focus on quoting for high-intent clients who are ready to hire. By consistently providing great service and earning reviews, your business builds a digital reputation."
     },
     {
         q: "What are 'credits' and how do they work?",
-        a: "Gaupro uses a fair, pay-as-you-go credit system. It's free to create a profile and receive job notifications. You only spend credits when you want to respond to a specific lead and unlock the customer's contact details. Leads typically cost between 1 and 5 credits depending on the service value and location. This system is designed to provide a much higher return on investment (ROI) than traditional advertising because you only pay when you see a job you actually want to do. You can buy credit packs in various sizes, with bulk discounts available for active professionals."
+        a: "Gaupro uses a pay-as-you-go credit system. It's free to create a profile and receive job notifications. You only spend credits when you want to respond to a specific lead and unlock the customer's contact details. Lead prices are designed to provide a much higher return on investment (ROI) than traditional advertising because you only pay when you see a job you actually want to do."
     },
     {
         q: "Can I find specific trades like plumber leads or electrician leads?",
-        a: "Yes, Gaupro caters to over 500 service categories. Whether you are looking for specific plumber leads in Sandton or electrician leads in Cape Town, our system filters requests by category and location. You select your 'Service Keywords' during setup, and we only send you jobs that match your expertise. This ensure you don't waste time on irrelevant inquiries and can target the exact type of customers your business is equipped to serve efficiently."
-    },
-    {
-        q: "How much can I earn as a professional on Gaupro?",
-        a: "Your potential earnings on Gaupro are limited only by your capacity and response speed. Our data shows that top-performing professionals who respond to leads within 30 minutes win up to 78% more jobs. Many of our active pros report earning between R50,000 and R150,000+ in monthly revenue through the platform. By managing your reviews and maintaining a high rating, you increase your conversion rate, meaning every credit you spend has a higher chance of turning into a profitable project."
+        a: "Yes, Gaupro caters to over 500 service categories. Whether you are looking for specific plumber leads in Sandton or electrician leads in Cape Town, our system filters requests by category and location. You select your 'Service Keywords' during setup, and we only send you jobs that match your expertise."
     },
     {
         q: "Is there a monthly subscription fee or registration cost?",
-        a: "No, Gaupro does not charge any monthly subscription or registration fees. We believe in empowering local entrepreneurs without the burden of fixed overheads. You only pay for the leads you choose to pursue. This 'pay-for-performance' model makes Gaupro one of the most cost-effective local business marketing tools in South Africa. You maintain full control over your marketing budget and can scale your lead acquisition up or down depending on your current workload."
-    },
-    {
-        q: "How do I become a 'Pro Verified' professional?",
-        a: "Verification is key to winning trust on Gaupro. To become 'Pro Verified', you need to upload your identification documents (ID, Passport, or Driver's License) through your dashboard. For specific trades, we also verify business registrations and professional certifications. Verified professionals receive a special badge on their profile and in the emails sent to customers, which has been shown to significantly increase the likelihood of a customer choosing your quote over an unverified competitor."
-    },
-    {
-        q: "What happens if a lead has wrong contact details?",
-        a: "We strive to provide the highest quality leads, but we understand that occasionally contact info may be incorrect. Gaupro has a robust lead dispute system. If you purchase a lead and find that the phone number is invalid or the customer didn't actually request the service, you can report it via your dashboard within 14 days. Our team investigates every report, and if verified, we refund the credits back to your account balance. Your success is our priority, and we want to ensure you only pay for real opportunities."
-    },
-    {
-        q: "Do I have to pay Gaupro a commission on jobs I win?",
-        a: "Absolutely not. Gaupro is a connection platform, not a payment processor or middleman. The agreement for the job, the pricing, and the payment terms are strictly between you and the customer. You keep 100% of what you earn. We believe professionals should be rewarded for their hard work, and our goal is simply to facilitate the introduction and help you grow your client base online without taking a cut of your revenue."
-    },
-    {
-        q: "How does the review system help my business grow?",
-        a: "Reviews are the currency of trust in the digital economy. On Gaupro, every successful job is an opportunity to earn a verified review. When potential clients see a profile with numerous 5-star ratings and positive comments from their neighbors, they are much more likely to hire you. High-rated pros also rank higher in our directory searches. We provide tools for you to easily request reviews from satisfied customers, helping you build a lasting digital asset that attracts more customers over time."
-    },
-    {
-        q: "Can I choose the areas I want to work in?",
-        a: "Yes, you have total control over your service area. In your profile settings, you can set a primary city and a working radius (e.g., 50km from Johannesburg). Our smart matching system will only send you lead notifications for jobs within that specific area. This ensures you aren't bothered by requests that are too far away to be profitable, helping you optimize your travel time and focus on customers in your immediate vicinity."
-    }
-];
-
-const successStories = [
-    {
-        name: "Themba",
-        trade: "Electrician",
-        city: "Randburg",
-        story: "Themba joined Gaupro in 2023. By responding to local electrician leads within 15 minutes, he secured 12 new solar installation projects in his first two months, growing his team from 2 to 5 employees.",
-        impact: "300% Revenue Increase"
-    },
-    {
-        name: "Lerato",
-        trade: "Cleaning Services",
-        city: "Cape Town",
-        story: "Lerato used Gaupro to pivot from domestic to commercial cleaning. Through the review system, she built enough credibility to win three long-term office cleaning contracts in the CBD.",
-        impact: "Stable Recurring Income"
-    },
-    {
-        name: "Sizwe",
-        trade: "Building & Renovations",
-        city: "Pretoria",
-        story: "Sizwe used the 'Verified Pro' status to stand out. He now wins 1 in every 3 quotes he sends, focusing on high-value kitchen and bathroom renovation leads that come directly to his phone.",
-        impact: "Consistent High-Value Leads"
+        a: "No, Gaupro does not charge any monthly subscription or registration fees. We believe in empowering local entrepreneurs without the burden of fixed overheads. You only pay for the leads you choose to pursue."
     }
 ];
 
@@ -204,11 +156,11 @@ export default function HowItWorksForProsPage() {
             How Gaupro Works for Pros: Lead Generation for Service Businesses
           </h1>
           <p className="text-lg md:text-xl text-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-            Grow your business, find clients online, and build a trusted reputation. Gaupro connects South African contractors with high-intent leads every single day.
+            Grow your business, find clients online, and build a trusted reputation. Gaupro connects South African contractors with high-intent leads every day.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Button asChild size="lg" className="px-10 py-7 text-lg bg-red-600 hover:bg-red-700 h-auto">
-                  <Link href="/pro/signup">Join as a Pro</Link>
+                  <Link href="/pro/signup">Join as a Professional</Link>
               </Button>
           </div>
         </div>
@@ -217,7 +169,7 @@ export default function HowItWorksForProsPage() {
       {/* Steps Section */}
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4 max-w-5xl">
-            <h2 className="text-3xl font-normal text-center mb-16">The Path to Consistent Business Growth</h2>
+            <h2 className="text-3xl font-normal text-center mb-16">The Path to Business Growth</h2>
           <div className="grid md:grid-cols-2 gap-12">
             {steps.map((step, index) => (
               <div key={index} className="flex gap-6 items-start group">
@@ -250,13 +202,13 @@ export default function HowItWorksForProsPage() {
               <h2 className="text-3xl font-normal text-center mb-8">Lead Generation for Service Businesses in South Africa</h2>
               <div className="prose prose-blue max-w-none text-muted-foreground leading-relaxed space-y-6">
                   <p>
-                      In today’s digital-first economy, the old ways of finding work—like relying solely on word-of-mouth or expensive print ads—are no longer enough to scale. For independent contractors and small agencies, **finding clients online** is the most effective way to ensure a steady stream of work. Gaupro provides a dedicated platform for **local business marketing**, specifically designed for the South African service industry.
+                      In today’s digital-first economy, the old ways of finding work—like relying solely on word-of-mouth or expensive print ads—are no longer enough to scale. For independent contractors and small agencies, **finding clients online** is an effective way to ensure a stream of work. Gaupro provides a dedicated platform for **local business marketing**, specifically designed for the South African service industry.
                   </p>
                   <p>
-                      Our platform specializes in **lead generation for service businesses**, removing the complexity of managing your own digital advertising campaigns. Instead of spending thousands on Google Ads with no guarantee of results, you only pay a small fee to contact customers who have already expressed a direct need for your specific trade. Whether you need **plumber leads**, **electrician leads**, or general **contractor leads in South Africa**, we connect you with verified opportunities in real-time.
+                      Our platform specializes in **lead generation for service businesses**, removing the complexity of managing your own digital advertising campaigns. Instead of spending thousands on broad advertising with no guarantee of results, you only pay a small fee to contact customers who have already expressed a direct need for your specific trade.
                   </p>
                   <p>
-                      But Gaupro is more than just a lead site. It’s a tool to **grow your business** long-term. By collecting verified reviews, you build a digital asset that proves your reliability to future customers. Our 'Pro Verified' status acts as a seal of approval, helping you beat out unverified competition. Join thousands of South African professionals who have moved from chasing work to choosing work.
+                      But Gaupro is more than just a lead site. It’s a tool to **grow your business** long-term. By collecting verified reviews, you build a digital asset that proves your reliability to future customers. Join South African professionals who have moved from chasing work to choosing work.
                   </p>
               </div>
           </div>
@@ -279,44 +231,12 @@ export default function HowItWorksForProsPage() {
           </div>
       </section>
 
-      {/* Success Stories Section */}
-      <section className="py-16 md:py-24 bg-background border-y">
-          <div className="container mx-auto px-4 max-w-5xl">
-              <h2 className="text-3xl font-normal text-center mb-16">Professional Success Stories</h2>
-              <div className="grid md:grid-cols-3 gap-8">
-                  {successStories.map((story, i) => (
-                      <Card key={i} className="bg-secondary/10 border-0 shadow-sm">
-                          <CardContent className="p-8 space-y-4">
-                              <div className="flex items-center gap-3">
-                                  <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl">{story.name[0]}</div>
-                                  <div>
-                                      <p className="font-bold">{story.name}</p>
-                                      <p className="text-xs text-muted-foreground">{story.trade} in {story.city}</p>
-                                  </div>
-                              </div>
-                              <p className="text-sm italic text-muted-foreground leading-relaxed">"{story.story}"</p>
-                              <div className="pt-4 flex items-center gap-2 text-primary font-bold">
-                                  <TrendingUp className="h-5 w-5" />
-                                  <span>{story.impact}</span>
-                              </div>
-                          </CardContent>
-                      </Card>
-                  ))}
-              </div>
-              <div className="text-center mt-12">
-                  <Button variant="outline" asChild>
-                      <Link href="/pro-success-stories">View All Stories</Link>
-                  </Button>
-              </div>
-          </div>
-      </section>
-
       {/* Cities We Serve Section */}
       <section className="py-16 md:py-24 bg-secondary/10">
           <div className="container mx-auto px-4 max-w-5xl">
-              <h2 className="text-3xl font-normal text-center mb-10">Serving Every Corner of South Africa</h2>
+              <h2 className="text-3xl font-normal text-center mb-10">Serving Cities Across South Africa</h2>
               <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-                  Gaupro operates nationwide, connecting professionals with clients in all major provinces and cities. We provide targeted local business marketing for pros in:
+                  Gaupro connects professionals with clients in major provinces and cities. We provide targeted local business marketing for pros in:
               </p>
               <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
                   {majorCities.map((city) => (
@@ -358,7 +278,7 @@ export default function HowItWorksForProsPage() {
           <div className="container mx-auto px-4">
               <h2 className="text-3xl md:text-5xl font-normal mb-8">Ready to Get More Customers?</h2>
               <p className="text-xl opacity-90 mb-10 max-w-2xl mx-auto leading-relaxed">
-                  Join 15,000+ South African professionals winning work every day. Create your free profile and start receiving leads instantly.
+                  Join South African professionals winning work every day. Create your free profile and start receiving leads instantly.
               </p>
               <div className="flex flex-col items-center gap-4">
                   <Button asChild size="lg" variant="secondary" className="px-12 py-8 text-2xl font-bold shadow-2xl hover:scale-105 transition-transform h-auto">

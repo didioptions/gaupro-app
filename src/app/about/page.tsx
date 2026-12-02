@@ -5,26 +5,19 @@ import { Check } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Gaupro is South Africa\'s fastest-growing platform for finding, comparing, and hiring verified local service professionals.',
+  description: 'Gaupro is South Africa\'s platform for finding, comparing, and hiring verified local service professionals.',
   alternates: {
     canonical: 'https://www.gaupro.co.za/about',
   },
 };
 
-const stats = [
-  { value: '15,000+', label: 'Verified Professionals' },
-  { value: '200+', label: 'Service Categories' },
-  { value: 'R50 Million+', label: 'in jobs completed' },
-  { value: '4.7/5', label: 'Average Rating' },
-];
-
 const customerBenefits = [
     { text: "100% Free to Use - Post unlimited job requests at no cost" },
-    { text: "Pre-Verified Professionals - All pros undergo identity and qualification checks" },
+    { text: "Pre-Verified Professionals - Pros undergo identity and qualification checks" },
     { text: "Authentic Reviews - Read genuine feedback from verified South African customers" },
     { text: "Competitive Pricing - Compare multiple quotes to find the best value" },
     { text: "Privacy Protected - Your contact details is only shared with pros you choose" },
-    { text: "Fast Response Times - Get your first quote within 2 hours on average" },
+    { text: "Fast Response Times - Get quotes from professionals ready to assist" },
     { text: "Mobile-Friendly - Access Gaupro anywhere, anytime" },
 ];
 
@@ -42,23 +35,23 @@ export default function AboutUsPage() {
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="max-w-4xl mx-auto space-y-12">
           <header className="text-center space-y-4">
-            <h1 className="text-3xl md:text-4xl tracking-tight">About Gaupro - South Africa's Leading Service Professional Marketplace</h1>
+            <h1 className="text-3xl md:text-4xl tracking-tight">About Gaupro - South Africa's Service Professional Marketplace</h1>
             <p className="text-xl font-semibold text-primary">🌍 Connecting South Africa with Trusted Local Professionals</p>
             <p className="text-lg text-foreground">
-              Gaupro is South Africa's fastest-growing platform for finding, comparing, and hiring verified local service professionals — making it simple, safe, and stress-free to get any job done right.
+              Gaupro is a South African platform for finding, comparing, and hiring verified local service professionals — making it simple, safe, and stress-free to get any job done right.
             </p>
              <p className="text-foreground">
-              Since our launch, we've connected thousands of South Africans with skilled professionals across 50+ service categories. Whether you need an emergency plumber in Johannesburg, a certified electrician in Cape Town, a reliable builder in Durban, or a creative web designer in Pretoria, Gaupro matches you with the right professional for your specific needs and budget.
+              We connect South Africans with skilled professionals across 50+ service categories. Whether you need an emergency plumber in Johannesburg, a certified electrician in Cape Town, a reliable builder in Durban, or a creative web designer in Pretoria, Gaupro matches you with the right professional for your specific needs and budget.
             </p>
           </header>
           
           <section className="space-y-4 text-center p-8 bg-background rounded-lg">
               <h2 className="text-2xl">🚀 Our Mission: Transforming How South Africa Hires Professionals</h2>
               <p className="text-foreground max-w-3xl mx-auto">
-                  At Gaupro, we're on a mission to revolutionize the service industry in South Africa by:
+                  At Gaupro, we're on a mission to modernize the service industry in South Africa by:
               </p>
               <ul className="list-inside space-y-2 text-foreground text-left md:text-center max-w-xl mx-auto">
-                  <li>Making it effortless for customers to find trusted, qualified professionals within minutes</li>
+                  <li>Making it effortless for customers to find trusted, qualified professionals</li>
                   <li>Empowering local businesses and independent contractors to grow their client base online</li>
                   <li>Building trust through transparency, verification, and authentic customer reviews</li>
                   <li>Supporting the growth of South Africa's small business economy</li>
@@ -72,8 +65,8 @@ export default function AboutUsPage() {
                   <div className="p-6 border rounded-lg">
                       <h3 className="text-xl font-semibold mb-3">For Customers:</h3>
                        <ul className="space-y-2 text-foreground">
-                          <li><strong className="text-foreground">Post Your Job (Free)</strong> - Describe what you need in under 2 minutes</li>
-                          <li><strong className="text-foreground">Receive Multiple Quotes</strong> - Get responses from interested professionals within hours</li>
+                          <li><strong className="text-foreground">Post Your Job (Free)</strong> - Describe what you need in minutes</li>
+                          <li><strong className="text-foreground">Receive Multiple Quotes</strong> - Get responses from interested professionals</li>
                           <li><strong className="text-foreground">Compare & Choose</strong> - Review profiles, ratings, portfolios, and prices</li>
                           <li><strong className="text-foreground">Hire with Confidence</strong> - Select your preferred pro and get the job done</li>
                       </ul>
@@ -92,7 +85,7 @@ export default function AboutUsPage() {
           </section>
           
           <section className="space-y-6">
-              <h2 className="text-2xl text-center">💡 Why 50,000+ South Africans Choose Gaupro</h2>
+              <h2 className="text-2xl text-center">💡 Why South Africans Choose Gaupro</h2>
               <div className="grid md:grid-cols-2 gap-8">
                   <div>
                       <h3 className="text-xl font-semibold mb-4">For Customers:</h3>
@@ -124,48 +117,40 @@ export default function AboutUsPage() {
                <p className="text-foreground max-w-3xl mx-auto">
                   Gaupro is more than a marketplace — we're a catalyst for economic growth in South Africa.
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-4">
-                  {stats.map((stat, index) => (
-                      <div key={index} className="p-4 bg-card border rounded-lg">
-                          <p className="text-3xl font-extrabold text-primary">{stat.value}</p>
-                          <p className="text-sm text-foreground">{stat.label}</p>
-                      </div>
-                  ))}
-              </div>
                <p className="text-foreground max-w-3xl mx-auto">
                   We're proud to support South African entrepreneurs, from established companies to emerging freelancers, helping them expand their customer reach, build credibility, compete fairly, and access business tools typically reserved for large companies.
               </p>
           </section>
 
           <section className="space-y-4">
-              <h2 className="text-2xl text-center">📍 Serving Every Corner of South Africa</h2>
+              <h2 className="text-2xl text-center">📍 Serving Major Cities Across South Africa</h2>
                <p className="text-foreground text-center">
-                  Gaupro operates nationwide, with strong networks of professionals in:
+                  Gaupro connects you with professionals in areas including:
               </p>
               <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
                   <div>
-                      <h3 className="font-semibold">Major Cities:</h3>
-                      <ul className="list-disc list-inside text-foreground">
-                          <li>Johannesburg & Sandton - 5,000+ professionals</li>
-                          <li>Cape Town & Surrounds - 3,500+ professionals</li>
-                          <li>Durban & Pietermaritzburg - 2,000+ professionals</li>
-                          <li>Pretoria & Centurion - 2,500+ professionals</li>
-                          <li>Port Elizabeth & East London - 1,000+ professionals</li>
-                          <li>Bloemfontein & Kimberley - 500+ professionals</li>
+                      <h3 className="font-semibold text-center">Active Hubs:</h3>
+                      <ul className="list-disc list-inside text-foreground text-center">
+                          <li>Johannesburg & Sandton</li>
+                          <li>Cape Town & Surrounds</li>
+                          <li>Durban & Pietermaritzburg</li>
+                          <li>Pretoria & Centurion</li>
+                          <li>Port Elizabeth & East London</li>
+                          <li>Bloemfontein & Kimberley</li>
                       </ul>
                   </div>
                    <div>
-                      <h3 className="font-semibold">Popular Services by Region:</h3>
-                      <ul className="list-disc list-inside text-foreground">
-                          <li>Gauteng: Home renovations, IT services, business consulting</li>
-                          <li>Western Cape: Solar installations, garden services, tourism services</li>
-                          <li>KwaZulu-Natal: Construction, automotive services, event planning</li>
-                          <li>Eastern Cape: Agricultural services, maintenance, logistics</li>
+                      <h3 className="font-semibold text-center">Popular Services:</h3>
+                      <ul className="list-disc list-inside text-foreground text-center">
+                          <li>Home renovations & Repairs</li>
+                          <li>Solar installations & Electrical</li>
+                          <li>Garden services & Maintenance</li>
+                          <li>IT & Business Consulting</li>
                       </ul>
                   </div>
               </div>
-               <p className="text-foreground text-center pt-2">
-                  No matter where you are in South Africa — from Musina to Cape Agulhas, from Alexander Bay to Richards Bay — Gaupro connects you with skilled professionals in your area.
+               <p className="text-center pt-2">
+                  Gaupro connects you with skilled professionals in your area.
               </p>
           </section>
 
@@ -177,18 +162,17 @@ export default function AboutUsPage() {
                        <ul className="space-y-2 text-foreground">
                           <li>✓ Identity verification</li>
                           <li>✓ Business registration checks (where applicable)</li>
-                          <li>✓ Qualification and certification validation</li>
-                          <li>✓ Reference checks</li>
+                          <li>✓ Qualification validation</li>
                           <li>✓ Continuous performance monitoring</li>
                       </ul>
                   </div>
                    <div className="p-6 border rounded-lg">
                       <h3 className="text-xl font-semibold mb-3">Customer Protection:</h3>
                        <ul className="space-y-2 text-foreground">
-                          <li>Transparent pricing with no hidden fees</li>
+                          <li>Transparent comparison of quotes</li>
                           <li>Dispute resolution support</li>
-                          <li>Review authenticity verification</li>
-                          <li>Professional insurance verification (for applicable services)</li>
+                          <li>Review authenticity monitoring</li>
+                          <li>Secure communication tools</li>
                       </ul>
                   </div>
               </div>

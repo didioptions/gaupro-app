@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -23,8 +22,8 @@ const whyJoinItems = [
   },
   {
     icon: <Phone className="h-10 w-10 text-primary" />,
-    title: 'Receive Job Requests Instantly',
-    description: "Get notified by email and through your Gaupro dashboard whenever a customer requests a quote for services you provide.",
+    title: 'Receive Job Requests',
+    description: "Get notified whenever a customer requests a quote for services you provide in your area.",
   },
   {
     icon: <Clock className="h-10 w-10 text-primary" />,
@@ -52,7 +51,7 @@ const howItWorksSteps = [
     {
         step: 3,
         title: "Send Quotes and Win Jobs",
-        description: "Respond quickly to customer requests, provide competitive quotes, and secure new work."
+        description: "Respond to customer requests, provide competitive quotes, and secure new work."
     },
     {
         step: 4,
@@ -83,23 +82,23 @@ const proCategories = [
 const faqs = [
     {
         q: "How much does it cost to join Gaupro?",
-        a: "It is completely free to create a business profile and list your services on Gaupro. We don't charge any monthly subscription or registration fees. You only pay a small amount of credits when you decide to respond to a specific job request and view a customer's contact details."
+        a: "It is free to create a business profile and list your services on Gaupro. We don't charge any monthly subscription or registration fees. You only pay a small amount of credits when you decide to respond to a specific job request and view a customer's contact details."
     },
     {
         q: "How do I get leads in my area?",
-        a: "When you set up your profile, you specify the service categories you cover and your working radius (e.g., 50km from Sandton). Whenever a customer posts a job that matches your skills and location, we send you an instant notification."
+        a: "When you set up your profile, you specify the service categories you cover and your working radius (e.g., 50km from Sandton). Whenever a customer posts a job that matches your skills and location, we send you an notification."
     },
     {
         q: "How many professionals can quote on one job?",
-        a: "To ensure a fair marketplace and prevent spam for the customer, we typically limit the number of professionals who can unlock a lead to a maximum of 5. This increases your chances of winning the work compared to open bidding sites."
+        a: "To ensure a fair marketplace and prevent spam for the customer, we typically limit the number of professionals who can unlock a lead to a maximum of 5. This increases your chances of winning the work."
     },
     {
         q: "Are the reviews on Gaupro verified?",
-        a: "Yes. Our system ensures that only customers who have interacted with you through the platform can leave a review. We also have a manual moderation team that monitors for any suspicious activity to maintain a high level of trust in our community."
+        a: "Yes. Our system ensures that only customers who have interacted with you through the platform can leave a review. We also have a manual moderation team that monitors activity to maintain a high level of trust."
     },
     {
         q: "Do I have to pay Gaupro a commission when I win a job?",
-        a: "No. Gaupro is a connection platform, not a payment processor. You negotiate your rates directly with the customer and they pay you 100% of the agreed amount. We never take a percentage of your hard-earned income."
+        a: "No. Gaupro is a connection platform, not a payment processor. You negotiate your rates directly with the customer and they pay you 100% of the agreed amount. We never take a percentage of your income."
     }
 ];
 
@@ -137,11 +136,11 @@ export default function ProSignupPage() {
              “Gaupro helps service providers across South Africa grow their business by connecting them with more clients and new local opportunities.”
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <button asChild size="lg" variant="secondary" className="px-10 py-7 text-xl font-bold">
+            <Button asChild size="lg" variant="secondary" className="px-10 py-7 text-xl font-bold">
               <Link href={user ? "/pro/dashboard" : "/pro/register"}>
                 {user ? "Go to Dashboard" : "Create Free Account"}
               </Link>
-            </button>
+            </Button>
           </div>
         </div>
       </section>
@@ -151,7 +150,7 @@ export default function ProSignupPage() {
           <div className="container mx-auto px-4 text-center">
               <h2 className="text-3xl font-normal mb-6">Empowering South African Small Businesses</h2>
               <p className="max-w-4xl mx-auto text-lg text-muted-foreground leading-relaxed">
-                  Whether you're a plumber, electrician, builder, cleaner, tutor, photographer, web designer, landscaper, or contractor, Gaupro helps you find new clients, receive quote requests, and build your reputation online. We bridge the gap between skilled experts and customers who are ready to hire right now.
+                  Whether you're a plumber, electrician, builder, cleaner, tutor, photographer, web designer, landscaper, or contractor, Gaupro helps you find new clients, receive quote requests, and build your reputation online. We bridge the gap between skilled experts and customers who are ready to hire.
               </p>
           </div>
       </section>
@@ -177,7 +176,7 @@ export default function ProSignupPage() {
                   <Card className="border-2 border-dashed border-primary/20 flex flex-col items-center justify-center p-8 bg-primary/5 text-center">
                       <TrendingUp className="h-12 w-12 text-primary mb-4" />
                       <h3 className="text-xl font-bold mb-2">Ready to Scale?</h3>
-                      <p className="text-sm text-muted-foreground mb-6">Join professionals winning work every day.</p>
+                      <p className="text-sm text-muted-foreground mb-6">Join professionals winning work through Gaupro.</p>
                       <Button asChild>
                           <Link href={user ? "/pro/dashboard" : "/pro/register"}>
                             {user ? "Go to Dashboard" : "Join Now"}
@@ -193,7 +192,7 @@ export default function ProSignupPage() {
           <div className="container mx-auto px-4">
               <div className="text-center mb-16">
                   <h2 className="text-3xl md:text-4xl font-bold">How Gaupro Works</h2>
-                  <p className="mt-4 text-muted-foreground">Four simple steps to consistent growth.</p>
+                  <p className="mt-4 text-muted-foreground">Simple steps to business growth.</p>
               </div>
               <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-12 max-w-6xl mx-auto relative">
                   {/* Visual connector line for desktop */}
@@ -218,7 +217,7 @@ export default function ProSignupPage() {
                 <div className="text-center mb-16">
                   <h2 className="text-3xl md:text-4xl font-bold">Professionals Who Use Gaupro</h2>
                   <p className="max-w-2xl mx-auto mt-4 text-muted-foreground">
-                      Our marketplace is built for experts across all major service industries in South Africa.
+                      Our marketplace is built for experts across major service industries in South Africa.
                   </p>
               </div>
 
@@ -261,16 +260,16 @@ export default function ProSignupPage() {
               <h2 className="text-3xl font-bold mb-8 text-center">How Gaupro Helps Local Trades & Services Thrive</h2>
               <div className="prose prose-blue max-w-none text-muted-foreground leading-relaxed space-y-6">
                   <p>
-                      In the competitive South African market, visibility is everything. For <strong>plumbers and electricians</strong>, Gaupro provides a steady stream of maintenance leads that bypass the need for expensive traditional advertising. Instead of competing on crowded social media groups, our platform filters high-intent customers specifically in your service area, allowing you to respond to "geyser repair in Sandton" or "electrical compliance certificates in Cape Town" efficiently.
+                      In the competitive South African market, visibility is everything. For <strong>plumbers and electricians</strong>, Gaupro provides a stream of maintenance leads that bypass the need for broad traditional advertising. Our platform filters customers specifically in your service area, allowing you to respond to "geyser repair in Sandton" or "electrical compliance certificates in Cape Town" efficiently.
                   </p>
                   <p>
-                      For <strong>builders and renovation contractors</strong>, Gaupro acts as a digital portfolio and lead engine. Large-scale projects like kitchen remodels or home extensions require a high degree of trust. By showcasing your verified "Pro Verified" badge and accumulating authentic reviews, you build a digital reputation that wins over high-value clients. Our system connects you with homeowners who are already at the decision-making stage, significantly shortening your sales cycle.
+                      For <strong>builders and renovation contractors</strong>, Gaupro acts as a digital portfolio and lead engine. Large-scale projects like kitchen remodels or home extensions require a high degree of trust. By showcasing your business and accumulating authentic reviews, you build a digital reputation. Our system connects you with homeowners who are already at the decision-making stage.
                   </p>
                   <p>
-                      <strong>Cleaning companies and rubble removal services</strong> benefit from our high-volume request system. These services often rely on repeat business and local density. Gaupro allows you to set specific working zones, ensuring your teams spend less time traveling and more time on-site. Whether you specialize in "end-of-lease deep cleaning" or "industrial waste removal," our category-specific filters ensure you only see leads that fit your equipment and crew size.
+                      <strong>Cleaning companies and rubble removal services</strong> benefit from our request system. These services often rely on local density. Gaupro allows you to set specific working zones, ensuring your teams spend less time traveling. Whether you specialize in "deep cleaning" or "waste removal," our category-specific filters ensure you see relevant leads.
                   </p>
                   <p>
-                      Creative professionals like <strong>photographers, tutors, and web designers</strong> use Gaupro to reach clients outside their immediate personal networks. The platform's ability to handle specific project requirements means a photographer can find a "wedding shoot in Durban" while a tutor can connect with a student needing "Grade 12 Maths help in Pretoria." By removing the friction of finding new business, Gaupro empowers South Africa's freelance economy to grow sustainably.
+                      Creative professionals like <strong>photographers, tutors, and web designers</strong> use Gaupro to reach clients outside their immediate personal networks. The platform's ability to handle specific project requirements means a photographer can find a "wedding shoot" while a tutor can connect with a student needing help in their area. By removing the friction of finding new business, Gaupro empowers South African professionals to grow.
                   </p>
               </div>
           </div>

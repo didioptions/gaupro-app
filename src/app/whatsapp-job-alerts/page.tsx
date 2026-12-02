@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -62,7 +61,7 @@ export default function WhatsAppJobAlertsPage() {
              <CheckCircle2 className="h-10 w-10" />
           </div>
           <h1 className="text-4xl md:text-6xl font-black mb-6 max-w-4xl mx-auto leading-tight">
-            Never Miss Your Next Job Opportunity!
+            Never Miss a Job Opportunity!
           </h1>
           <p className="text-xl md:text-2xl font-medium opacity-90 max-w-2xl mx-auto mb-10 leading-relaxed">
             Get WhatsApp notifications about matching approved job opportunities delivered directly to your phone.
