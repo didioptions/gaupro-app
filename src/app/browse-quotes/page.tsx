@@ -13,7 +13,7 @@ import { useRouter } from 'next/navigation';
 import { QuoteDialog } from '@/components/pro/quote-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const MAX_QUOTES_ALLOWED = 5;
+const MAX_QUOTES_ALLOWED = 3;
 
 export default function BrowseQuotesPage() {
   const [mounted, setMounted] = useState(false);
@@ -75,7 +75,7 @@ export default function BrowseQuotesPage() {
 
   const formatLocation = (lead: any) => {
     if (lead.suburb || lead.city) {
-      return [lead.suburb, lead.city].filter(Boolean).join(', ');
+      return [lead.suburb, lead.city, lead.province].filter(Boolean).join(', ');
     }
     return lead.location || 'Unknown';
   };
@@ -172,7 +172,7 @@ export default function BrowseQuotesPage() {
                           <div className="flex items-center gap-2 text-muted-foreground"><Clock className="h-4 w-4" /> <span>{getPostedTime(job.createdAt)}</span></div>
                           <div className="flex items-center gap-2 text-muted-foreground"><Calendar className="h-4 w-4" /> <span>Req. {job.dateNeeded}</span></div>
                           <div className="flex items-center gap-2 text-muted-foreground"><DollarSign className="h-4 w-4" /> <span>Budget: {job.budget}</span></div>
-                          <div className="flex items-center gap-2 font-bold text-primary"><Users className="h-4 w-4" /> <span>{quoteCount} quotes</span></div>
+                          <div className="flex items-center gap-2 font-bold text-primary"><Users className="h-4 w-4" /> <span>{quoteCount}/{MAX_QUOTES_ALLOWED} quotes</span></div>
                         </div>
                       </div>
                       <div className="mt-6 pt-4 border-t">

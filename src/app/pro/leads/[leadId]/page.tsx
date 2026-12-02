@@ -120,7 +120,7 @@ export default function LeadDetailPage() {
               </div>
               <div>
                 <Label className="text-[10px] uppercase font-black text-muted-foreground tracking-tighter">Unlocks</Label>
-                <p className="font-bold flex items-center gap-2 text-sm mt-1"><User className="h-4 w-4 text-primary" /> {lead.quoteCount || 0}/5</p>
+                <p className="font-bold flex items-center gap-2 text-sm mt-1"><User className="h-4 w-4 text-primary" /> {lead.quoteCount || 0}/3</p>
               </div>
               <div>
                 <Label className="text-[10px] uppercase font-black text-muted-foreground tracking-tighter">Verification</Label>

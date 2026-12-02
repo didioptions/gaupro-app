@@ -90,7 +90,7 @@ const faqs = [
     },
     {
         q: "How many professionals can quote on one job?",
-        a: "To ensure a fair marketplace and prevent spam for the customer, we typically limit the number of professionals who can unlock a lead to a maximum of 5. This increases your chances of winning the work."
+        a: "To ensure a fair marketplace and prevent overwhelm for the customer, we limit the number of professionals who can unlock a lead to a maximum of 3. This increases your chances of winning the work by reducing competition."
     },
     {
         q: "Are the reviews on Gaupro verified?",

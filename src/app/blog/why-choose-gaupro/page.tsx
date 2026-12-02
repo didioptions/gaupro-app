@@ -190,7 +190,7 @@ export default function WhyChooseGauproPage() {
                           <div className="text-4xl">2.</div>
                           <div>
                               <h3 className="text-xl font-semibold">Receive & Compare Quotes</h3>
-                              <p>Get multiple quotes from verified, local pros. Compare their profiles, reviews, and pricing.</p>
+                              <p>Get up to 3 quotes from verified, local pros. We limit responses to keep the process manageable and avoid overwhelming you. Compare their profiles, reviews, and pricing.</p>
                           </div>
                       </div>
                       <div className="flex items-start gap-4">
@@ -215,7 +215,7 @@ export default function WhyChooseGauproPage() {
                       <AccordionItem value="item-2">
                           <AccordionTrigger>How quickly will I get quotes?</AccordionTrigger>
                           <AccordionContent>
-                          Most users receive first quotes within 30 minutes and 3-5 quotes within 2 hours.
+                          Most users receive their quotes within 30 minutes to 2 hours.
                           </AccordionContent>
                       </AccordionItem>
                       <AccordionItem value="item-3">

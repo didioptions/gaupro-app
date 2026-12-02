@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -486,7 +485,7 @@ export default function WhatsAppNotificationsPage() {
                 <CardContent className="text-xs text-blue-800 space-y-3 leading-relaxed">
                     <p>• <strong>Data Security:</strong> Customer phone numbers and email addresses are encrypted in a private collection. They are NEVER included in WhatsApp notifications.</p>
                     <p>• <strong>The Unlock Flow:</strong> Professionals receive the lead context (Service/Location/Budget) for free. They must use credits on GauPro to access full contact details.</p>
-                    <p>• <strong>Fairness:</strong> Once a lead has 5 quotes, it is automatically closed to prevent professional credit waste.</p>
+                    <p>• <strong>Fairness:</strong> Once a lead has 3 quotes, it is automatically closed to prevent professional credit waste.</p>
                 </CardContent>
             </Card>
             <Card className="bg-secondary/30">

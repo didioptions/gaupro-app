@@ -31,7 +31,7 @@ const howItWorksSteps = [
     icon: '🤝',
     title: 'Step 3: Choose the Right Pro',
     description:
-      'Compare your options easily—no pressure, no middleman. You can message each pro directly, ask questions, and confirm all details before hiring. Gaupro makes it simple to hire local contractors with confidence.',
+      'Compare your options easily—no pressure, no middleman. To ensure you aren\'t overwhelmed with calls, we limit each job to a maximum of 3 professional responses, keeping the process simple and manageable for you.',
     details: [
       'Compare prices and experience side-by-side',
       'Read verified reviews from your neighbors',
@@ -92,7 +92,7 @@ const faqs = [
     },
     {
         q: "How does the quote comparison process work on Gaupro?",
-        a: "The quote comparison process is one of the most powerful features of Gaupro, designed to give you total control over your hiring decisions. Once you post your job, you can receive up to five competitive quotes. Instead of receiving just a price, you get a link to each professional's full business profile. This allows you to perform a side-by-side comparison that goes beyond just the bottom line. You can weigh the quoted price against the professional's years of experience and their average customer rating."
+        a: "The quote comparison process is one of the most powerful features of Gaupro, designed to give you total control over your hiring decisions. Once you post your job, you can receive up to three competitive quotes. We limit responses to 3 professionals to keep the process manageable and avoid overwhelming you. Instead of receiving just a price, you get a link to each professional's full business profile. This allows you to perform a side-by-side comparison that goes beyond just the bottom line. You can weigh the quoted price against the professional's years of experience and their average customer rating."
     }
 ];
 

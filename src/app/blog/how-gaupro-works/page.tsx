@@ -111,7 +111,7 @@ export default function HowGauproWorksPostPage() {
 
             <section id="step-2" className="scroll-mt-20 pt-8">
               <h2>Step 2: Receive & Compare Multiple Quotes on Gaupro Platform</h2>
-              <p>Within hours of posting on Gaupro.co.za, you'll receive 3-5 competitive quotes from interested professionals. You get detailed professional profiles including verification badges, experience, job history, reviews, and portfolios.</p>
+              <p>Within hours of posting on Gaupro.co.za, you'll receive up to 3 competitive quotes from interested professionals. We limit responses to 3 pros to keep the process manageable and avoid overwhelming you. You get detailed professional profiles including verification badges, experience, job history, reviews, and portfolios.</p>
               <div className="my-6">
                   <Image 
                       src="https://firebasestorage.googleapis.com/v0/b/studio-5618869838-18486.firebasestorage.app/o/Receive%20%26%20Compare.jpg?alt=media&token=0e9a16e3-521d-486d-ad30-d0a9e6616637"

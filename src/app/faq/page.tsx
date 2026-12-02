@@ -29,7 +29,7 @@ const faqSections = [
       },
       {
         q: 'What happens after I submit a project?',
-        a: 'Your request is shared with nearby professionals who offer the service you need. Depending on your contact preferences, a Pro may call, text, or email you. You can receive up to 5 quotes from Pros ready to assist.',
+        a: 'Your request is shared with nearby professionals who offer the service you need. Depending on your contact preferences, a Pro may call, text, or email you. You can receive up to 3 quotes from Pros ready to assist. We limit responses to 3 professionals to keep the process manageable and avoid overwhelming you.',
       },
       {
         q: 'How does Gaupro verify its professionals?',
@@ -37,7 +37,7 @@ const faqSections = [
       },
       {
         q: 'How quickly will I receive quotes?',
-        a: 'Most users receive their first few quotes within 1-2 hours of posting a job. For popular services in major cities, it can be as fast as 30 minutes.',
+        a: 'Most users receive their quotes within 1-2 hours of posting a job. For popular services in major cities, it can be as fast as 30 minutes.',
       },
       {
         q: 'Should I add details about my project?',
@@ -79,7 +79,7 @@ const faqSections = [
       },
       {
         q: 'How does Gaupro work for Pros?',
-        a: 'Gaupro uses a pay-per-lead system. You receive job notifications for free. Each notification includes a short summary of what the customer needs, and you only purchase the lead if you want to contact the customer to quote or set up a meeting.\n\nHow it works:\n\n1. Customers request a service on Gaupro.\n2. We send you a lead notification via SMS or email.\n3. You check the job details and location.\n4. If you’re interested, log in and buy the lead.\n5. You get full customer contact details.\n6. Contact the customer (preferably within 1 hour) and send your quote.\n7. The customer reviews multiple quotes and hires the Pro they prefer.\n\nUp to 5 Pros can respond to a lead. Customers compare prices, reviews, photos, and experience before choosing who to hire. When you win the job, you discuss the final details directly with the customer and get paid by them.\nTip: Always request a review — it helps you win more jobs.',
+        a: 'Gaupro uses a pay-per-lead system. You receive job notifications for free. Each notification includes a short summary of what the customer needs, and you only purchase the lead if you want to contact the customer to quote or set up a meeting.\n\nHow it works:\n\n1. Customers request a service on Gaupro.\n2. We send you a lead notification via SMS or email.\n3. You check the job details and location.\n4. If you’re interested, log in and buy the lead.\n5. You get full customer contact details.\n6. Contact the customer (preferably within 1 hour) and send your quote.\n7. The customer reviews multiple quotes and hires the Pro they prefer.\n\nUp to 3 Pros can respond to a lead. Customers compare prices, reviews, photos, and experience before choosing who to hire. When you win the job, you discuss the final details directly with the customer and get paid by them.\nTip: Always request a review — it helps you win more jobs.',
       },
       {
         q: 'How much do Gaupro leads cost?',
