@@ -77,7 +77,6 @@ service cloud.firestore {
       }
 
       // Secure subcollection for admin push tokens
-      // Only the owner can manage their tokens; only admins can view others if needed.
       match /fcm_tokens/{tokenId} {
         allow read, write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
       }
@@ -122,6 +121,11 @@ service cloud.firestore {
     
     match /admin_logs/{id} {
         allow read, write: if isAdmin();
+    }
+
+    // Notification locks are restricted to Admin SDK only
+    match /admin_notification_locks/{id} {
+      allow read, write: if false;
     }
 
     match /{document=**} {

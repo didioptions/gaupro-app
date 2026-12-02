@@ -17,20 +17,13 @@ type NotificationEvent =
 interface NotificationInput {
   event: NotificationEvent;
   eventId: string; // The ID of the document that triggered this (Lead ID, User ID, etc.)
-  metadata?: {
-    category?: string;
-    location?: string;
-    name?: string;
-    amount?: number;
-    zar?: number;
-  };
 }
 
 /**
  * Broadcasts a notification to all authorized administrators based on a trusted, verified event.
  */
 export async function notifyAdmins(input: NotificationInput) {
-  const { event, eventId, metadata = {} } = input;
+  const { event, eventId } = input;
 
   try {
     // 1. Idempotency Check & Lock
@@ -39,8 +32,7 @@ export async function notifyAdmins(input: NotificationInput) {
     const lockSnap = await lockRef.get();
     
     if (lockSnap.exists) {
-      console.log(`Notification already processed for event: ${eventId}`);
-      return { success: true, message: 'Already notified' };
+      return { success: true, message: 'Already processed' };
     }
 
     // 2. Event Verification (Fetch the actual record from DB to verify it exists and is new)
@@ -84,37 +76,31 @@ export async function notifyAdmins(input: NotificationInput) {
           const data = doc.data();
           title = '💰 Credit Purchase';
           body = `${data?.proName || 'A pro'} bought ${data?.amount} credits (R${data?.totalZar}).`;
-          clickAction = 'https://www.gaupro.co.za/pro/admin/credits';
         }
         break;
       }
       case 'LEAD_UNLOCKED': {
-        // Unlocks are recorded in marketplace_audit_logs
         const doc = await adminDb.collection('marketplace_audit_logs').doc(eventId).get();
         if (doc.exists && doc.data()?.action === 'LEAD_PURCHASE') {
           verified = true;
           const data = doc.data();
           title = '🔑 Lead Unlocked';
           body = `A pro unlocked a job lead (ID: ${data?.targetId?.substring(0,8)}).`;
-          clickAction = 'https://www.gaupro.co.za/pro/admin/leads';
         }
         break;
       }
     }
 
-    if (!verified) {
-      console.error(`Unauthorized or invalid notification trigger attempted for event: ${event}, ID: ${eventId}`);
-      return { success: false, error: 'Verification failed' };
-    }
+    if (!verified) return { success: false, error: 'Verification failed' };
 
-    // 3. Set the Lock (Atomic write to prevent race conditions)
+    // 3. Set the Lock (Atomic write)
     await lockRef.set({
       sentAt: new Date().toISOString(),
       event,
       eventId
     });
 
-    // 4. Fetch all users with administrative roles
+    // 4. Fetch authorized admins only
     const adminsSnap = await adminDb
       .collection('users')
       .where('role', 'in', ['admin', 'super_admin'])
@@ -123,8 +109,6 @@ export async function notifyAdmins(input: NotificationInput) {
     if (adminsSnap.empty) return { success: true, sentCount: 0 };
 
     const tokens: string[] = [];
-
-    // 5. Aggregate all registered device tokens
     for (const adminDoc of adminsSnap.docs) {
       const tokensSnap = await adminDoc.ref.collection('fcm_tokens').get();
       tokensSnap.forEach(tDoc => {
@@ -134,7 +118,7 @@ export async function notifyAdmins(input: NotificationInput) {
 
     if (tokens.length === 0) return { success: true, sentCount: 0 };
 
-    // 6. Send multicast message
+    // 5. Send multicast message
     const message = {
       notification: { title, body },
       webpush: {
