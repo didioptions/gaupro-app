@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -6,8 +5,9 @@ import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 import { useUser, initializeFirebase } from '@/firebase';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { Bell, BellOff, Loader2, CheckCircle2 } from 'lucide-react';
+import { Bell, Loader2, CheckCircle2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { Badge } from '@/components/ui/badge';
 
 /**
  * @fileOverview Manages FCM token registration for administrators.
@@ -16,12 +16,10 @@ import { useToast } from '@/hooks/use-toast';
 export function NotificationRegistrar() {
   const { user, profile } = useUser();
   const { toast } = useToast();
-  const [isSupported, setIsClient] = useState(false);
   const [isEnabling, setIsEnabling] = useState(false);
   const [hasPermission, setHasPermission] = useState<NotificationPermission | 'not-supported'>('default');
 
   useEffect(() => {
-    setIsClient(true);
     if (typeof window !== 'undefined' && 'Notification' in window) {
       setHasPermission(Notification.permission);
     } else {
@@ -119,7 +117,7 @@ export function NotificationRegistrar() {
       </div>
       
       {hasPermission === 'granted' ? (
-        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 py-1.5 px-4 gap-1.5">
+        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 py-1.5 px-4 gap-1.5 h-auto">
           <CheckCircle2 className="h-4 w-4" /> Active on this device
         </Badge>
       ) : (
