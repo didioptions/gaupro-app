@@ -1,6 +1,7 @@
 'use server';
 
 import { adminMessaging, adminDb } from '@/firebase/admin-config';
+import { FieldValue } from 'firebase-admin/firestore';
 
 /**
  * @fileOverview Hardened server action to broadcast push notifications to admins.
@@ -161,7 +162,7 @@ export async function notifyAdmins(input: NotificationInput) {
       if (response.successCount > 0) {
         transaction.set(lockRef, {
           status: 'SUCCESS',
-          sentAt: serverTimestamp(),
+          sentAt: FieldValue.serverTimestamp(),
           event,
           recipientCount: response.successCount
         });
