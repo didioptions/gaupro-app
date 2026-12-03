@@ -222,7 +222,7 @@ function PostRequestContent() {
         await setDoc(doc(db, 'leads_public', submissionId), publicData);
         await setDoc(doc(db, 'leads_private', submissionId), privateData);
 
-        // --- Trigger Admin Push Notification (Verified & Idempotent) ---
+        // --- Trigger Hardened Admin Notification ---
         notifyAdmins({
           event: 'LEAD_CREATED',
           eventId: submissionId

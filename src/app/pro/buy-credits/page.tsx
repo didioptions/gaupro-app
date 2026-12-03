@@ -116,7 +116,7 @@ export default function BuyCreditsPage() {
             });
         });
 
-        // Trigger Admin Push Notification (Verified & Idempotent)
+        // Trigger Hardened Admin Notification (Idempotent & Verified)
         notifyAdmins({
           event: 'CREDIT_PURCHASE',
           eventId: txRef.id

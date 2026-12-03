@@ -147,7 +147,7 @@ export function QuoteDialog({ job, isOpen, onClose }: QuoteDialogProps) {
           timestamp: serverTimestamp()
         });
 
-        // The auditRef.id is our unique event ID for notification idempotency
+        // Trigger Hardened Admin Notification (Atomic Lock + Verified)
         notifyAdmins({
           event: 'LEAD_UNLOCKED',
           eventId: auditRef.id

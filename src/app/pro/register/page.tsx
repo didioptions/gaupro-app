@@ -119,7 +119,7 @@ export default function ProRegisterPage() {
           updatedAt: now,
         });
 
-        // Trigger Admin Push Notification (Verified & Idempotent)
+        // Trigger Hardened Admin Notification (Idempotent & Verified)
         notifyAdmins({
           event: 'PRO_REGISTERED',
           eventId: loggedUser.uid
@@ -197,7 +197,7 @@ export default function ProRegisterPage() {
         updatedAt: now,
       });
 
-      // Trigger Admin Push Notification (Verified & Idempotent)
+      // Trigger Hardened Admin Notification (Idempotent & Verified)
       notifyAdmins({
         event: 'PRO_REGISTERED',
         eventId: registeredUser.uid
