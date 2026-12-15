@@ -89,13 +89,6 @@ export default function BrowseLeadsPage() {
     return `${Math.floor(diffInHours / 24)} days ago`;
   };
 
-  const handleViewDetails = (e: React.MouseEvent) => {
-    if (!user) {
-      e.preventDefault();
-      setShowLoginModal(true);
-    }
-  };
-
   const formatLocation = (lead: any) => {
     if (!lead) return 'Unknown';
     if (lead.suburb || lead.city) {
@@ -113,8 +106,6 @@ export default function BrowseLeadsPage() {
         </main>
     );
   }
-
-  const isLoggedIn = !!user;
 
   return (
     <main className="flex-grow bg-secondary/10 min-h-screen">
@@ -209,9 +200,9 @@ export default function BrowseLeadsPage() {
                         </div>
 
                         <div className="flex justify-end pt-2">
-                             <Button asChild onClick={handleViewDetails} className="font-bold bg-primary hover:bg-primary/90 h-11 px-8">
-                                <Link href={isLoggedIn ? `/pro/leads/${job.id}` : "#"}>
-                                    {isLoggedIn ? "View Full Details" : "Login to View Details"}
+                             <Button asChild className="font-bold bg-primary hover:bg-primary/90 h-11 px-8">
+                                <Link href={`/browse-leads/${job.id}`}>
+                                    View Full Details
                                 </Link>
                              </Button>
                         </div>

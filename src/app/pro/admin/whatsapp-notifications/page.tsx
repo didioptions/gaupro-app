@@ -221,7 +221,7 @@ export default function WhatsAppNotificationsPage() {
     const normalizedPhone = normalizePhoneNumber(n.proPhone);
     if (!normalizedPhone) return null;
 
-    const message = `Hello ${n.proName},\n\nA new job matching your services is available on GauPro!\n\nService: ${n.serviceName}\nLocation: ${n.location}\nUrgency: ${n.urgency}\nBudget: ${n.budget}\n\nVisit GauPro to view the opportunity and unlock the customer's contact details using your credits.\n\nhttps://www.gaupro.co.za/browse-leads\n\nGauPro – Connecting customers with trusted professionals.`;
+    const message = `Hello ${n.proName},\n\nA new job matching your services is available on GauPro!\n\nService: ${n.serviceName}\nLocation: ${n.location}\nUrgency: ${n.urgency}\nBudget: ${n.budget}\n\nVisit GauPro to view the opportunity and unlock the customer's contact details using your credits.\n\nhttps://www.gaupro.co.za/browse-leads/${n.leadId}\n\nGauPro – Connecting customers with trusted professionals.`;
     
     return `https://wa.me/${normalizedPhone.replace('+', '')}?text=${encodeURIComponent(message)}`;
   };
