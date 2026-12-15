@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 
 /**
  * @fileOverview Manages FCM token registration for administrators.
+ * Registers the firebase-messaging-sw.js service worker.
  */
 
 export function NotificationRegistrar() {
@@ -59,24 +60,30 @@ export function NotificationRegistrar() {
         const { firebaseApp, firestore } = initializeFirebase();
         const messaging = getMessaging(firebaseApp);
         
-        const token = await getToken(messaging, {
-          vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
-        });
-
-        if (token) {
-          // Save token to admin's private token subcollection
-          const tokenRef = doc(firestore, 'users', user.uid, 'fcm_tokens', token);
-          await setDoc(tokenRef, {
-            token,
-            registeredAt: serverTimestamp(),
-            platform: 'web',
-            userAgent: navigator.userAgent
+        // Register service worker explicitly for background support
+        if ('serviceWorker' in navigator) {
+          const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+          
+          const token = await getToken(messaging, {
+            vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
+            serviceWorkerRegistration: registration
           });
 
-          toast({
-            title: 'Notifications Enabled',
-            description: 'You will now receive admin alerts on this device.',
-          });
+          if (token) {
+            // Save token to admin's private token subcollection
+            const tokenRef = doc(firestore, 'users', user.uid, 'fcm_tokens', token);
+            await setDoc(tokenRef, {
+              token,
+              registeredAt: serverTimestamp(),
+              platform: 'web',
+              userAgent: navigator.userAgent
+            });
+
+            toast({
+              title: 'Notifications Enabled',
+              description: 'You will now receive admin alerts on this device.',
+            });
+          }
         }
       } else {
         toast({

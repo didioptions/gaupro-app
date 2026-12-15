@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { MapPin, Clock, Search, Loader2, User, Lock, AlertCircle, CheckCircle2, Hourglass } from 'lucide-react';
+import { MapPin, Clock, Search, Loader2, User, AlertCircle, CheckCircle2, Hourglass } from 'lucide-react';
 import Link from 'next/link';
 import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
 import { collection, query, orderBy, limit, where } from 'firebase/firestore';

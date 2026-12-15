@@ -4,22 +4,19 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useUser, useFirestore, useDoc } from '@/firebase';
 import { doc, onSnapshot } from 'firebase/firestore';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Label } from '@/components/ui/label';
 import { 
     Loader2, 
     ArrowLeft, 
     MapPin, 
-    Calendar, 
     Clock, 
     DollarSign, 
     Lock,
-    ShieldCheck,
-    User,
     CheckCircle2,
-    AlertCircle
+    AlertCircle,
+    User
 } from 'lucide-react';
 import { QuoteDialog } from '@/components/pro/quote-dialog';
 import Link from 'next/link';
@@ -231,15 +228,6 @@ export default function PublicLeadDetailPage() {
             </div>
           </CardContent>
         </Card>
-
-        <section className="mt-12 text-center text-sm text-muted-foreground">
-            <p>Gaupro helps South African service providers connect with real customers.</p>
-            <div className="flex justify-center gap-4 mt-4">
-                <Link href="/terms" className="hover:text-primary">Terms of Service</Link>
-                <span>•</span>
-                <Link href="/privacy" className="hover:text-primary">Privacy Policy</Link>
-            </div>
-        </section>
       </div>
 
       <QuoteDialog
