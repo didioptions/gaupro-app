@@ -12,22 +12,13 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@/components/ui/dialog";
 
 export default function BrowseLeadsPage() {
   const [mounted, setMounted] = useState(false);
   const [serviceQuery, setServiceQuery] = useState('');
   const [locationQuery, setLocationQuery] = useState('');
-  const [showLoginModal, setShowLoginModal] = useState(false);
   const firestore = useFirestore();
-  const { user, profile, isUserLoading } = useUser();
+  const { profile, isUserLoading } = useUser();
 
   useEffect(() => {
     setMounted(true);
@@ -61,7 +52,6 @@ export default function BrowseLeadsPage() {
   const filteredJobs = useMemo(() => {
     if (!leads) return [];
     return leads.filter((job) => {
-      // Hardened filtering to prevent crashes on missing data
       const category = (job.category?.toString() || '').toLowerCase();
       const description = (job.description?.toString() || '').toLowerCase();
       const location = (job.location?.toString() || '').toLowerCase();
@@ -146,9 +136,6 @@ export default function BrowseLeadsPage() {
               <AlertTitle>Marketplace Connection Error</AlertTitle>
               <AlertDescription className="font-mono text-xs mt-2">
                 {error}
-                <p className="mt-2 font-sans text-sm italic">
-                  Note: If this is an index error, please click the link in your browser console to create it.
-                </p>
               </AlertDescription>
             </Alert>
           )}
@@ -222,28 +209,6 @@ export default function BrowseLeadsPage() {
           </div>
         </div>
       </div>
-
-      <Dialog open={showLoginModal} onOpenChange={setShowLoginModal}>
-        <DialogContent className="sm:max-w-md">
-            <DialogHeader>
-                <DialogTitle className="text-2xl text-center font-bold">Protected Information</DialogTitle>
-                <DialogDescription className="text-center pt-2 text-lg">
-                    Create a free account or sign in to view customer contact details and respond to this lead.
-                </DialogDescription>
-            </DialogHeader>
-            <div className="flex flex-col gap-3 py-6">
-                <Button asChild size="lg" className="h-14 font-bold text-lg">
-                    <Link href="/pro/signup">Create Free Account</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="h-14 font-bold text-lg">
-                    <Link href="/pro/login">Sign In</Link>
-                </Button>
-            </div>
-            <DialogFooter className="sm:justify-center text-xs text-muted-foreground">
-                <Lock className="h-3 w-3 mr-1" /> Secure login via Gaupro Professional
-            </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </main>
   );
 }

@@ -288,7 +288,7 @@ export default function WhatsAppNotificationsPage() {
             <h1 className="text-3xl font-bold tracking-tight">WhatsApp Notifications</h1>
             <p className="text-muted-foreground mt-2 max-w-2xl">
                 New customer leads are matched with professionals who have enabled WhatsApp notifications. 
-                Select <strong>Send WhatsApp</strong> to notify each matched professional.
+                Select <strong>Send WhatsApp</strong> to notify each matched professional via a direct job link.
             </p>
           </div>
           <div className="flex gap-3 w-full md:auto">
@@ -483,19 +483,18 @@ export default function WhatsAppNotificationsPage() {
                     <CardTitle className="text-sm font-bold uppercase tracking-widest text-blue-900">Privacy Protocol</CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-blue-800 space-y-3 leading-relaxed">
-                    <p>• <strong>Data Security:</strong> Customer phone numbers and email addresses are encrypted in a private collection. They are NEVER included in WhatsApp notifications.</p>
-                    <p>• <strong>The Unlock Flow:</strong> Professionals receive the lead context (Service/Location/Budget) for free. They must use credits on GauPro to access full contact details.</p>
-                    <p>• <strong>Fairness:</strong> Once a lead has 3 quotes, it is automatically closed to prevent professional credit waste.</p>
+                    <p>• <strong>Data Security:</strong> Customer phone numbers and email addresses are stored in a private collection. They are NEVER included in WhatsApp notifications.</p>
+                    <p>• <strong>Direct Links:</strong> Notifications now include unique links to `/browse-leads/[leadId]` to improve professional conversion rates.</p>
+                    <p>• <strong>The Unlock Flow:</strong> Professionals receive lead metadata (Service/Location/Budget) for free. They must use credits on GauPro to access full contact details.</p>
                 </CardContent>
             </Card>
             <Card className="bg-secondary/30">
                 <CardHeader>
-                    <CardTitle className="text-sm font-bold uppercase tracking-widest">Matching Intelligence</CardTitle>
+                    <CardTitle className="text-sm font-bold uppercase tracking-widest">Marketplace Dynamics</CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground space-y-3 leading-relaxed">
-                    <p>• <strong>Expansion:</strong> Matching logic now correctly identifies "Metro" coverage. If a pro covers a city, they will match all suburbs within that city expansion map.</p>
-                    <p>• <strong>Quality Score:</strong> Professionals with high ratings (4.5+) or Verified Status are prioritized in matching alerts.</p>
-                    <p>• <strong>In-App Logs:</strong> All outreach attempts are logged for quality control and dispute resolution.</p>
+                    <p>• <strong>3-Pro Limit:</strong> Once a lead has 3 professional responses, it is automatically closed to additional unlocks.</p>
+                    <p>• <strong>Status Receipt:</strong> Use the "Confirm Sent" button to track outreach success. Note that real-time "Read" receipts are only available on the paid Business API.</p>
                 </CardContent>
             </Card>
         </section>

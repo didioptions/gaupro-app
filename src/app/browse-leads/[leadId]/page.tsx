@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { QuoteDialog } from '@/components/pro/quote-dialog';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function PublicLeadDetailPage() {
   const params = useParams();
@@ -53,7 +54,7 @@ export default function PublicLeadDetailPage() {
 
   if (isUserLoading || isLoadingLead) {
     return (
-      <div className="flex h-screen items-center justify-center">
+      <div className="flex h-screen items-center justify-center bg-secondary/10">
         <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
     );
