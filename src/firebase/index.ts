@@ -5,7 +5,7 @@ import { getFirestore, type Firestore } from 'firebase/firestore';
 // Your web app's Firebase configuration. This is safe to be public.
 const firebaseConfig = {
   apiKey: "AIzaSyBMMdB5UEPLP6LrWKHywytJhgUVEY18kdQ",
-  authDomain: "studio-5618869838-18486.firebaseapp.com",
+  authDomain: "auth.gaupro.co.za",
   projectId: "studio-5618869838-18486",
   storageBucket: "studio-5618869838-18486.firebasestorage.app",
   messagingSenderId: "1059962490351",
