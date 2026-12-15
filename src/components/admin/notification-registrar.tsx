@@ -11,7 +11,6 @@ import { Badge } from '@/components/ui/badge';
 
 /**
  * @fileOverview Manages FCM token registration for administrators.
- * Registers the firebase-messaging-sw.js service worker.
  */
 
 export function NotificationRegistrar() {
@@ -28,7 +27,6 @@ export function NotificationRegistrar() {
     }
   }, []);
 
-  // Monitor foreground messages when the admin has the tab open
   useEffect(() => {
     if (!user || (profile?.role !== 'admin' && profile?.role !== 'super_admin')) return;
 
@@ -60,7 +58,6 @@ export function NotificationRegistrar() {
         const { firebaseApp, firestore } = initializeFirebase();
         const messaging = getMessaging(firebaseApp);
         
-        // Register service worker explicitly for background support
         if ('serviceWorker' in navigator) {
           const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
           
@@ -70,7 +67,6 @@ export function NotificationRegistrar() {
           });
 
           if (token) {
-            // Save token to admin's private token subcollection
             const tokenRef = doc(firestore, 'users', user.uid, 'fcm_tokens', token);
             await setDoc(tokenRef, {
               token,
@@ -85,12 +81,6 @@ export function NotificationRegistrar() {
             });
           }
         }
-      } else {
-        toast({
-          variant: 'destructive',
-          title: 'Permission Denied',
-          description: 'Please enable notifications in your browser settings to receive alerts.',
-        });
       }
     } catch (error: any) {
       console.error("FCM Token Registration Error:", error);
@@ -104,7 +94,6 @@ export function NotificationRegistrar() {
     }
   };
 
-  // Only render for admins
   if (!user || (profile?.role !== 'admin' && profile?.role !== 'super_admin')) {
     return null;
   }

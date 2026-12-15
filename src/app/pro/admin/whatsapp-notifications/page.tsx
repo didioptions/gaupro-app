@@ -136,9 +136,7 @@ export default function WhatsAppNotificationsPage() {
     setIsSyncing(true);
     
     try {
-      // Fetch Pros
       const prosSnap = await getDocs(collection(firestore, 'professionalProfiles'));
-      // REQUIREMENT: Use explicit opt-in only (whatsappEnabled === true)
       const activePros = prosSnap.docs.map(d => ({ id: d.id, ...d.data() } as ProfessionalProfile))
         .filter((p) => p.phone && p.whatsappEnabled === true);
 
@@ -156,16 +154,12 @@ export default function WhatsAppNotificationsPage() {
           const proSuburb = (pro.suburb || '').toLowerCase();
           const proAreas = (pro.serviceAreas || []).map((a: string) => a.toLowerCase());
 
-          // Robust Service Match
           const isServiceMatch = proServices.some(s => s.includes(leadCategory) || leadCategory.includes(s));
-          
-          // Robust Location Match
           const isCityMatch = proCity && (proCity === leadLocSlug || (cityExpansionMap[proCity] && cityExpansionMap[proCity].includes(leadLocSlug)));
           const isSuburbMatch = proSuburb === leadLocSlug || proAreas.includes(leadLocSlug);
 
           if (isServiceMatch && (isCityMatch || isSuburbMatch)) {
             const notifId = `wa_${lead.id}_${proId}`;
-            // Check if notification already exists locally
             const existsLocally = notifications.some(n => n.id === notifId);
             if (!existsLocally) {
               const notifRef = doc(firestore, 'whatsapp_notifications', notifId);

@@ -75,7 +75,6 @@ service cloud.firestore {
         allow write: if isAdmin();
       }
 
-      // Secure subcollection for admin push tokens
       match /fcm_tokens/{tokenId} {
         allow read, write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
       }
@@ -122,7 +121,6 @@ service cloud.firestore {
         allow read, write: if isAdmin();
     }
 
-    // Notification locks are restricted to Admin SDK only
     match /admin_notification_locks/{id} {
       allow read, write: if false;
     }

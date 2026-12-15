@@ -29,7 +29,6 @@ export default function BrowseLeadsPage() {
   const leadsQuery = useMemoFirebase(() => {
     if (!firestore || isUserLoading) return null;
     
-    // If Admin, show everything. If public/Pro, only show approved.
     if (isAdmin) {
       return query(
           collection(firestore, 'leads_public'),
@@ -38,7 +37,6 @@ export default function BrowseLeadsPage() {
       );
     }
 
-    // Public view only shows approved leads
     return query(
         collection(firestore, 'leads_public'),
         where('status', '==', 'approved'),
