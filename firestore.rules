@@ -85,15 +85,19 @@ service cloud.firestore {
         ])
       );
 
-      // Review Subcollection: Explicit Public Access
+      // --- SUB-COLLECTION: Reviews ---
       match /reviews/{reviewId} {
-        // Anyone can read approved reviews. Admins can read all.
+        // Public can read approved reviews. Admins can read all.
         allow read: if resource.data.status == 'approved' || isSystemAdmin();
         
-        // CRITICAL: ANY visitor can create a review if status is 'pending'
-        allow create: if request.resource.data.status == 'pending';
+        // ANY visitor (guest or logged-in) can create a review
+        allow create: if request.resource.data.status == 'pending'
+          && request.resource.data.rating >= 1 
+          && request.resource.data.rating <= 5
+          && request.resource.data.author != null
+          && request.resource.data.comment.size() >= 10;
         
-        // Only admins can moderate or delete
+        // Only admins can moderate (change status) or delete
         allow update, delete: if isSystemAdmin();
       }
     }
