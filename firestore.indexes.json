@@ -1,4 +1,3 @@
-
 {
   "indexes": [
     {
@@ -16,7 +15,7 @@
       "fields": [
         { "fieldPath": "rating", "order": "DESCENDING" },
         { "fieldPath": "priorityRank", "order": "DESCENDING" }
-      ]
+  ]
     },
     {
       "collectionGroup": "leads_public",
@@ -24,6 +23,14 @@
       "fields": [
         { "fieldPath": "status", "order": "ASCENDING" },
         { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "reviews",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "dateCreated", "order": "DESCENDING" }
       ]
     },
     {
