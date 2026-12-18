@@ -16,8 +16,9 @@ import { Star, Loader2, MapPin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import { useFirestore, useDoc } from '@/firebase';
+import { submitReview } from '@/app/actions/reviews';
 
 const reviewSchema = z.object({
   rating: z.number().min(1, 'Please select a rating'),
@@ -63,47 +64,28 @@ function WriteReviewContent() {
     },
   });
 
-  const calculateFraudScore = (comment: string) => {
-      let score = 0;
-      const spamKeywords = ['crypto', 'invest', 'earn', 'money', 'scam', 'fake'];
-      const words = comment.toLowerCase().split(' ');
-      
-      if (words.length < 5) score += 30;
-      spamKeywords.forEach(keyword => {
-          if (words.includes(keyword)) score += 20;
-      });
-      
-      return Math.min(score, 100);
-  };
-
   const onSubmit = async (values: z.infer<typeof reviewSchema>) => {
-    if (!proId || !professional || !firestore) return;
+    if (!proId || !professional) return;
     
     setIsSubmitting(true);
     try {
-        const reviewId = Math.random().toString(36).substring(7);
-        const reviewRef = doc(firestore, 'professionalProfiles', proId, 'reviews', reviewId);
-        
-        const fraudScore = calculateFraudScore(values.comment);
-
-        await setDoc(reviewRef, {
-            author: values.name,
-            phone: values.phone || '',
-            rating: values.rating,
-            comment: values.comment,
-            proUid: proId,
-            proName: professional.name,
-            status: fraudScore > 70 ? 'flagged' : 'pending',
-            fraudScore,
-            dateCreated: new Date().toISOString(),
-            createdAt: serverTimestamp()
+        const result = await submitReview({
+          proId,
+          name: values.name,
+          phone: values.phone,
+          rating: values.rating,
+          comment: values.comment
         });
 
-        toast({
-          title: 'Review Submitted!',
-          description: 'Thank you! Your review is pending moderation and will be visible shortly.',
-        });
-        router.push(`/pro/${proId}`);
+        if (result.success) {
+            toast({
+              title: 'Review Submitted!',
+              description: 'Thank you! Your review is pending moderation and will be visible shortly.',
+            });
+            router.push(`/pro/${proId}`);
+        } else {
+            throw new Error(result.error);
+        }
     } catch (error: any) {
         toast({ 
             variant: 'destructive', 

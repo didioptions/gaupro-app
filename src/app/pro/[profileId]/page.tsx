@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getFirestore, doc, getDoc } from 'firebase/firestore';
+import { getFirestore, doc, getDoc, collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
 import ProfileDisplay from '@/components/pro/profile-display';
 import type { Professional } from '@/components/pro/profile-display';
@@ -18,7 +18,22 @@ async function getProfileData(profileId: string): Promise<Professional | null> {
   try {
     const snap = await getDoc(docRef);
     if (!snap.exists()) return null;
-    return { id: snap.id, ...snap.data() } as Professional;
+    
+    const pro = { id: snap.id, ...snap.data() } as Professional;
+
+    // Fetch approved reviews from subcollection
+    const reviewsRef = collection(firestore, 'professionalProfiles', profileId, 'reviews');
+    const q = query(
+      reviewsRef, 
+      where('status', '==', 'approved'), 
+      orderBy('dateCreated', 'desc'), 
+      limit(20)
+    );
+    
+    const reviewsSnap = await getDocs(q);
+    pro.reviewData = reviewsSnap.docs.map(d => ({ id: d.id, ...d.data() })) as any;
+
+    return pro;
   } catch (error) {
     console.error("Error fetching profile data on server:", error);
     return null;
