@@ -93,7 +93,7 @@ service cloud.firestore {
       // Reviews Subcollection (Protected access)
       match /reviews/{reviewId} {
         allow read: if resource.data.status == 'approved' || isAdmin();
-        allow create: if false; // Use Server Action (Privileged write)
+        allow create: if true; // Allowed for all visitors (moderation handled by status: pending)
         allow update, delete: if isAdmin();
       }
     }

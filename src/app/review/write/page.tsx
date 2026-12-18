@@ -16,9 +16,8 @@ import { Star, Loader2, MapPin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { doc } from 'firebase/firestore';
+import { doc, setDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { useFirestore, useDoc } from '@/firebase';
-import { submitReview } from '@/app/actions/reviews';
 
 const reviewSchema = z.object({
   rating: z.number().min(1, 'Please select a rating'),
@@ -65,28 +64,33 @@ function WriteReviewContent() {
   });
 
   const onSubmit = async (values: z.infer<typeof reviewSchema>) => {
-    if (!proId || !professional) return;
+    if (!proId || !professional || !firestore) return;
     
     setIsSubmitting(true);
     try {
-        const result = await submitReview({
-          proId,
-          name: values.name,
-          phone: values.phone,
+        const reviewColRef = collection(firestore, 'professionalProfiles', proId, 'reviews');
+        const newReviewRef = doc(reviewColRef);
+
+        await setDoc(newReviewRef, {
+          id: newReviewRef.id,
+          author: values.name,
+          phone: values.phone || '',
           rating: values.rating,
-          comment: values.comment
+          comment: values.comment,
+          proUid: proId,
+          proName: professional.name || 'Professional',
+          status: 'pending',
+          dateCreated: new Date().toISOString(),
+          createdAt: serverTimestamp(),
         });
 
-        if (result.success) {
-            toast({
-              title: 'Review Submitted!',
-              description: 'Thank you! Your review is pending moderation and will be visible shortly.',
-            });
-            router.push(`/pro/${proId}`);
-        } else {
-            throw new Error(result.error);
-        }
+        toast({
+          title: 'Review Submitted!',
+          description: 'Thank you! Your review is pending moderation and will be visible shortly.',
+        });
+        router.push(`/pro/${proId}`);
     } catch (error: any) {
+        console.error("Submission failed:", error);
         toast({ 
             variant: 'destructive', 
             title: 'Submission Error', 
