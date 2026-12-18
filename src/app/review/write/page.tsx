@@ -91,8 +91,6 @@ function WriteReviewContent() {
           createdAt: serverTimestamp(),
         };
 
-        console.log("Attempting Firestore write to:", newReviewRef.path);
-        
         await setDoc(newReviewRef, submissionData);
 
         toast({
@@ -110,7 +108,7 @@ function WriteReviewContent() {
         toast({ 
             variant: 'destructive', 
             title: 'Submission Failed', 
-            description: `Error (${error.code || 'unknown'}): Please check the message above.` 
+            description: `Error (${error.code || 'unknown'}): Please check your internet connection or try again.` 
         });
     } finally {
         setIsSubmitting(false);
@@ -154,9 +152,6 @@ function WriteReviewContent() {
             <AlertTitle>Firebase Error: {firebaseError.code}</AlertTitle>
             <AlertDescription className="text-xs font-mono mt-1">
               {firebaseError.message}
-              <div className="mt-2 pt-2 border-t border-destructive/20">
-                Target Collection: professionalProfiles/{proId}/reviews
-              </div>
             </AlertDescription>
           </Alert>
         )}
