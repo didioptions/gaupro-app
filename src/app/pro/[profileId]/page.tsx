@@ -11,7 +11,6 @@ interface PageProps {
 }
 
 async function getProfileData(profileId: string): Promise<Professional | null> {
-  // Ensure we use the shared initialization logic
   const { firestore } = initializeFirebase();
   const docRef = doc(firestore, 'professionalProfiles', profileId);
   
@@ -21,7 +20,7 @@ async function getProfileData(profileId: string): Promise<Professional | null> {
     
     const pro = { id: snap.id, ...snap.data() } as Professional;
 
-    // Fetch approved reviews from subcollection
+    // Fetch ONLY approved reviews for public display
     const reviewsRef = collection(firestore, 'professionalProfiles', profileId, 'reviews');
     const q = query(
       reviewsRef, 
@@ -42,12 +41,9 @@ async function getProfileData(profileId: string): Promise<Professional | null> {
 
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { profileId } = await params;
-  const sParams = await searchParams;
   const profile = await getProfileData(profileId);
   
-  if (!profile) {
-    return { title: 'Professional Not Found' };
-  }
+  if (!profile) return { title: 'Professional Not Found' };
 
   const name = profile.name || 'Professional Service';
   const category = profile.serviceCategory || 'Service Provider';
@@ -67,11 +63,8 @@ export default async function ProfessionalProfilePage({ params, searchParams }: 
   const sParams = await searchParams;
   const profileData = await getProfileData(profileId);
 
-  if (!profileData) {
-    notFound();
-  }
+  if (!profileData) notFound();
 
-  // Handle dynamic service context for personalization
   const serviceQuery = (sParams.service as string) || 'general services';
   const singularOrPluralLowercase = serviceQuery.endsWith('s') ? serviceQuery.toLowerCase() : `${serviceQuery.toLowerCase()}s`;
   
