@@ -12,12 +12,13 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Star, Loader2, MapPin } from 'lucide-react';
+import { Star, Loader2, MapPin, AlertCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { doc, setDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { useFirestore, useDoc } from '@/firebase';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const reviewSchema = z.object({
   rating: z.number().min(1, 'Please select a rating'),
@@ -48,6 +49,7 @@ function WriteReviewContent() {
   
   const [hoverRating, setHoverRating] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [firebaseError, setFirebaseError] = useState<{ code: string; message: string } | null>(null);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof reviewSchema>>({
@@ -64,14 +66,19 @@ function WriteReviewContent() {
   });
 
   const onSubmit = async (values: z.infer<typeof reviewSchema>) => {
-    if (!proId || !professional || !firestore) return;
+    if (!proId || !professional || !firestore) {
+      console.error("Missing submission context:", { proId, hasPro: !!professional, hasFirestore: !!firestore });
+      return;
+    }
     
     setIsSubmitting(true);
+    setFirebaseError(null);
+
     try {
         const reviewColRef = collection(firestore, 'professionalProfiles', proId, 'reviews');
         const newReviewRef = doc(reviewColRef);
 
-        await setDoc(newReviewRef, {
+        const submissionData = {
           id: newReviewRef.id,
           author: values.name,
           phone: values.phone || '',
@@ -82,7 +89,11 @@ function WriteReviewContent() {
           status: 'pending',
           dateCreated: new Date().toISOString(),
           createdAt: serverTimestamp(),
-        });
+        };
+
+        console.log("Attempting Firestore write to:", newReviewRef.path);
+        
+        await setDoc(newReviewRef, submissionData);
 
         toast({
           title: 'Review Submitted!',
@@ -90,11 +101,16 @@ function WriteReviewContent() {
         });
         router.push(`/pro/${proId}`);
     } catch (error: any) {
-        console.error("Submission failed:", error);
+        console.error("Firestore submission failed:", error);
+        setFirebaseError({
+          code: error.code || 'unknown',
+          message: error.message || 'An unexpected error occurred during submission.'
+        });
+        
         toast({ 
             variant: 'destructive', 
-            title: 'Submission Error', 
-            description: error.message || 'Failed to submit review. Please try again.' 
+            title: 'Submission Failed', 
+            description: `Error (${error.code || 'unknown'}): Please check the message above.` 
         });
     } finally {
         setIsSubmitting(false);
@@ -132,6 +148,19 @@ function WriteReviewContent() {
         </CardTitle>
       </CardHeader>
       <CardContent>
+        {firebaseError && (
+          <Alert variant="destructive" className="mb-6">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Firebase Error: {firebaseError.code}</AlertTitle>
+            <AlertDescription className="text-xs font-mono mt-1">
+              {firebaseError.message}
+              <div className="mt-2 pt-2 border-t border-destructive/20">
+                Target Collection: professionalProfiles/{proId}/reviews
+              </div>
+            </AlertDescription>
+          </Alert>
+        )}
+
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <Controller
@@ -251,7 +280,7 @@ function WriteReviewContent() {
                   name="terms"
                   render={({ field }) => (
                     <FormItem className="flex items-start space-x-2 space-y-0">
-                         <FormControl>
+                        <FormControl>
                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                         </FormControl>
                         <Label htmlFor="terms" className="text-sm font-normal text-muted-foreground leading-none">

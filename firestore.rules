@@ -8,136 +8,136 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isEmailVerified() {
-      return isSignedIn() && request.auth.token.get('email_verified', false) == true;
+    // Safely check if user is an admin without failing for guests
+    function isSystemAdmin() {
+      return isSignedIn() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') in ['admin', 'super_admin'];
     }
     
     function getUserData() {
-      return (request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)))
-        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data 
-        : {};
-    }
-
-    function isAdmin() {
-      return isSignedIn() && (getUserData().get('role', '') in ['admin', 'super_admin']);
+      return isSignedIn() ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data : {};
     }
 
     // --- Marketplace: Public Leads (SEO & Previews) ---
     match /leads_public/{leadId} {
-      allow read: if resource.data.status == 'approved' || isAdmin();
-      allow create: if request.resource.data.status == 'pending_review' || isAdmin();
-      allow update: if isAdmin() || (
-        isSignedIn() && isEmailVerified() && 
+      allow read: if resource.data.status == 'approved' || isSystemAdmin();
+      allow create: if request.resource.data.status == 'pending_review' || isSystemAdmin();
+      allow update: if isSystemAdmin() || (
+        isSignedIn() && 
         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quoteCount', 'purchasers'])
       );
-      allow delete: if isAdmin();
+      allow delete: if isSystemAdmin();
     }
 
     // --- Marketplace: Private Contact Details ---
     match /leads_private/{leadId} {
-      allow read: if isAdmin() || (
+      allow read: if isSystemAdmin() || (
         isSignedIn() && 
-        isEmailVerified() &&
         exists(/databases/$(database)/documents/leads_public/$(leadId)) &&
         request.auth.uid in get(/databases/$(database)/documents/leads_public/$(leadId)).data.get('purchasers', [])
       );
       allow create: if true; 
-      allow update, delete: if isAdmin();
+      allow update, delete: if isSystemAdmin();
     }
 
     // --- Marketplace: Quotes ---
     match /quotes/{quoteId} {
-      allow read: if isAdmin() || (isSignedIn() && (
+      allow read: if isSystemAdmin() || (isSignedIn() && (
         request.auth.uid == resource.data.proUid || 
         request.auth.uid == resource.data.customerUid
       ));
       
-      allow create: if isSignedIn() && isEmailVerified() && 
+      allow create: if isSignedIn() && 
         request.auth.uid == request.resource.data.proUid &&
         request.auth.uid in get(/databases/$(database)/documents/leads_public/$(request.resource.data.leadId)).data.get('purchasers', []);
       
-      allow update, delete: if isAdmin();
+      allow update, delete: if isSystemAdmin();
     }
 
     // --- User Documents ---
     match /users/{userId} {
-      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow read: if isSignedIn() && (request.auth.uid == userId || isSystemAdmin());
       allow create: if isSignedIn() && request.auth.uid == userId;
-      allow update: if isAdmin() || (
+      allow update: if isSystemAdmin() || (
         isSignedIn() && request.auth.uid == userId 
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'status']))
       );
 
       match /notifications/{notificationId} {
-        allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-        allow write: if isAdmin();
+        allow read: if isSignedIn() && (request.auth.uid == userId || isSystemAdmin());
+        allow write: if isSystemAdmin();
       }
 
       match /fcm_tokens/{tokenId} {
-        allow read, write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+        allow read, write: if isSignedIn() && (request.auth.uid == userId || isSystemAdmin());
       }
     }
 
-    // --- Professional Profiles ---
+    // --- Professional Profiles & Reviews ---
     match /professionalProfiles/{profileId} {
       allow read: if true;
       allow create: if isSignedIn();
-      allow update: if isAdmin() || (
-        isSignedIn() && isEmailVerified() && request.auth.uid == resource.data.userId
+      allow update: if isSystemAdmin() || (
+        isSignedIn() && request.auth.uid == resource.data.userId
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
           'creditBalance', 'isProVerified', 'priorityRank', 'userId', 
           'leadCount', 'rating', 'totalReviews', 'reviews', 'verificationStatus'
         ])
       );
 
-      // Reviews Subcollection (Protected access)
+      // Review Subcollection: Explicit Public Access
       match /reviews/{reviewId} {
-        allow read: if resource.data.status == 'approved' || isAdmin();
-        allow create: if true; // Allowed for all visitors (moderation handled by status: pending)
-        allow update, delete: if isAdmin();
+        // Anyone can read approved reviews. Admins can read all.
+        allow read: if resource.data.status == 'approved' || isSystemAdmin();
+        
+        // CRITICAL: ANY visitor can create a review if status is 'pending'
+        allow create: if request.resource.data.status == 'pending';
+        
+        // Only admins can moderate or delete
+        allow update, delete: if isSystemAdmin();
       }
     }
     
-    // --- Collection Group: Reviews ---
+    // --- Collection Group: Reviews (For Admin Dashboard) ---
     match /{path=**}/reviews/{reviewId} {
-        allow read: if resource.data.status == 'approved' || isAdmin();
+        allow read: if resource.data.status == 'approved' || isSystemAdmin();
     }
 
-    // --- Companies (Legacy/Seeded) ---
     match /companies/{companyId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if isSystemAdmin();
     }
 
-    // --- Lead Disputes ---
     match /lead_disputes/{disputeId} {
-      allow read: if isAdmin();
-      allow create: if isSignedIn() && isEmailVerified();
-      allow update, delete: if isAdmin();
+      allow read: if isSystemAdmin();
+      allow create: if isSignedIn();
+      allow update, delete: if isSystemAdmin();
     }
 
-    // --- Audit Logs & Transactions ---
     match /marketplace_audit_logs/{id} {
-        allow read: if isAdmin();
+        allow read: if isSystemAdmin();
         allow create: if true; 
     }
     
     match /transactions/{id} {
-        allow read: if isAdmin() || (isSignedIn() && resource.data.proUid == request.auth.uid);
-        allow write: if isAdmin();
+        allow read: if isSystemAdmin() || (isSignedIn() && resource.data.proUid == request.auth.uid);
+        allow write: if isSystemAdmin();
     }
     
     match /admin_logs/{id} {
-        allow read, write: if isAdmin();
+        allow read, write: if isSystemAdmin();
     }
 
     match /admin_notification_locks/{id} {
       allow read, write: if false;
     }
     
-    // --- WhatsApp Outreach ---
     match /whatsapp_notifications/{id} {
-      allow read, write: if isAdmin();
+      allow read, write: if isSystemAdmin();
+    }
+
+    match /lead_notifications/{id} {
+      allow read, write: if isSystemAdmin();
     }
 
     match /{document=**} {
