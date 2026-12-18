@@ -75,6 +75,8 @@ function WriteReviewContent() {
     setFirebaseError(null);
 
     try {
+        // --- CLIENT-SIDE WRITE TO FIRESTORE ---
+        // This is safe because firestore.rules validates the 'pending' status and fields.
         const reviewColRef = collection(firestore, 'professionalProfiles', proId, 'reviews');
         const newReviewRef = doc(reviewColRef);
 
@@ -86,7 +88,7 @@ function WriteReviewContent() {
           comment: values.comment,
           proUid: proId,
           proName: professional.name || 'Professional',
-          status: 'pending',
+          status: 'pending', // IMPORTANT: Hardcoded for moderation
           dateCreated: new Date().toISOString(),
           createdAt: serverTimestamp(),
         };
