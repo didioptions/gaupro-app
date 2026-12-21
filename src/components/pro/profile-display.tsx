@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Star, BadgeCheck, MapPin, AlertTriangle, Building2, ShieldCheck, Globe, Info, LayoutGrid, Phone, Mail, MessageSquare } from 'lucide-react';
+import { Star, BadgeCheck, MapPin, Building2, ShieldCheck, Globe, Info, LayoutGrid, Phone, Mail, MessageSquare } from 'lucide-react';
 import Image from 'next/image';
 import { CategoryImages } from '@/lib/category-images';
 import Link from 'next/link';

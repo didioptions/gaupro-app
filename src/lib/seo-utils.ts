@@ -56,16 +56,12 @@ export function getLocationLabel(locationSlug: string | undefined) {
   const found = allLocations.find(l => l.value === locationSlug);
   if (found) return found.label;
   
-  // Robust casing for slugs
   return locationSlug
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }
 
-/**
- * Generates an attractive meta description for Google results.
- */
 export function getMetaDescription(serviceSlug: string, locationName: string) {
   const s = getPluralServiceLabel(serviceSlug).toLowerCase();
   const l = locationName;
@@ -87,7 +83,6 @@ export function getMetaDescription(serviceSlug: string, locationName: string) {
 }
 
 export function generateServiceStats(professionalsCount: number, reviewsTotal: number, locationName: string) {
-  // Avoid random hydration issues
   return {
     professionals: professionalsCount || 0,
     reviews: reviewsTotal || 0,

@@ -275,7 +275,6 @@ function PostRequestContent() {
                   batch.set(notifRef, {
                     title: 'New Lead Match',
                     message: `A new ${categoryLabel} job is available in ${displayLocation}. View details to quote.`,
-                    type: 'lead',
                     status: 'unread',
                     createdAt: serverTimestamp(),
                     targetId: submissionId

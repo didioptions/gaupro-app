@@ -2,8 +2,8 @@
 
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { MessageCircle, Zap, Bell, CheckCircle2, ShieldCheck, MapPin, Search, ArrowRight, TrendingUp } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { MessageCircle, Zap, Bell, CheckCircle2, ShieldCheck, MapPin, ArrowRight, TrendingUp } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
 
