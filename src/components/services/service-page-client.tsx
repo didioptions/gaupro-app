@@ -119,7 +119,7 @@ export default function ServicePageClient({ params, searchParams }: ServicePageC
                     <div className="hidden md:block">
                       <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{serviceLabel} in {locationName}</h1>
                       <p className="mt-4 text-lg text-white/90 max-w-lg">
-                          Compare the best local {serviceLabel.toLowerCase()} experts. Receive up to 3 free quotes, view verified profiles, and hire with confidence.
+                          Compare the best local {serviceLabel.toLowerCase()} experts. Receive up to 3 free quotes, view vetted profiles, and hire with confidence.
                       </p>
                     </div>
                     <InlineQuoteForm service={params.service} location={locationName} locationSlug={locationQuery} />
@@ -132,7 +132,7 @@ export default function ServicePageClient({ params, searchParams }: ServicePageC
                         {stats.professionals > 0 && (
                             <div>
                                 <p className="text-3xl font-bold text-primary">{stats.professionals}+</p>
-                                <p className="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Verified Pros</p>
+                                <p className="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Vetted Pros</p>
                             </div>
                         )}
                         {stats.reviews > 0 && (
