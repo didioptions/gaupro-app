@@ -26,7 +26,7 @@ export default function WhyHire() {
                 ))}
             </div>
             <p className="text-foreground/80 leading-relaxed">
-                “Just tell us the service you need, and Gaupro instantly connects you with the best local professionals in your area. From plumbing and electrical work to cleaning, tech support, and home repairs, our platform makes it easy to find trusted, verified experts without any hidden fees or stress. Get multiple quotes, compare professionals, and hire with confidence – all in minutes. Gaupro is your go-to platform for fast, reliable, and professional local services.”
+                “Just tell us the service you need, and Gaupro instantly connects you with the best local professionals in your area. From plumbing and electrical work to cleaning, tech support, and home repairs, our platform makes it easy to find trusted, verified experts without any hidden fees or stress. Get up to 3 competitive quotes, compare professionals, and hire with confidence – all in minutes. Gaupro is your go-to platform for fast, reliable, and professional local services.”
             </p>
         </div>
       </div>

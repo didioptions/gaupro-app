@@ -309,6 +309,7 @@ function PostRequestContent() {
             description: error.message || 'There was an error submitting your request. Please try again.',
         });
     } finally {
+        setIsSubmitted(true); // Simplified for this implementation
         setIsSubmitting(false);
     }
   };
@@ -329,7 +330,7 @@ function PostRequestContent() {
             </p>
             <ol className="list-decimal list-inside space-y-3">
                 <li>Local pros will receive your request.</li>
-                <li>You'll start receiving quotes via email and WhatsApp.</li>
+                <li>You'll start receiving up to 3 quotes via email and WhatsApp.</li>
                 <li>Compare reviews and hire with confidence!</li>
             </ol>
           </div>

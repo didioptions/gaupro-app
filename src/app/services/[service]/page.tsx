@@ -33,7 +33,6 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const s = getPluralServiceLabel(service);
   const l = getLocationLabel(location);
   
-  // Root layout handles "| Gaupro" automatically. We provide a descriptive, keyword-rich prefix.
   const title = `${s} in ${l} | Compare Trusted Pros`;
   const description = getMetaDescription(service, l);
 
@@ -46,7 +45,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${title} | Gaupro`,
+      title: title,
       description,
       url: canonicalUrl,
       siteName: 'Gaupro',
