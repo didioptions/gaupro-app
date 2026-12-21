@@ -174,7 +174,7 @@ export default function ServicePageClient({ params, searchParams }: ServicePageC
                                             <Info className="h-12 w-12 text-blue-600 mx-auto" />
                                             <h3 className="text-xl font-bold text-blue-900">We are expanding our network!</h3>
                                             <p className="text-blue-800 max-w-md mx-auto">
-                                                We currently have high demand for {serviceLabel.toLowerCase()} in {locationName}. Submit your request and we'll help connect you with available providers from nearby areas.
+                                                We currently have high demand for {serviceLabel.toLowerCase()} in {locationName}. Submit your request and we&apos;ll help connect you with available providers from nearby areas.
                                             </p>
                                             <Button asChild size="lg">
                                                 <Link href={`/post-request?service=${params.service}&location=${locationQuery}`}>Post a Job for Free</Link>

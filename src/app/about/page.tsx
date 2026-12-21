@@ -35,7 +35,7 @@ export default function AboutUsPage() {
       <div className="container mx-auto px-4 hide py-12 md:py-16">
         <div className="max-w-4xl mx-auto space-y-12">
           <header className="text-center space-y-4">
-            <h1 className="text-3xl md:text-4xl tracking-tight">About Gaupro - South Africa's Service Professional Marketplace</h1>
+            <h1 className="text-3xl md:text-4xl tracking-tight">About Gaupro - South Africa&apos;s Service Professional Marketplace</h1>
             <p className="text-xl font-semibold text-primary">🌍 Connecting South Africa with Trusted Local Professionals</p>
             <p className="text-lg text-foreground">
               Gaupro is a South African platform for finding, comparing, and hiring verified local service professionals — making it simple, safe, and stress-free to get any job done right.
@@ -48,13 +48,13 @@ export default function AboutUsPage() {
           <section className="space-y-4 text-center p-8 bg-background rounded-lg">
               <h2 className="text-2xl">🚀 Our Mission: Transforming How South Africa Hires Professionals</h2>
               <p className="text-foreground max-w-3xl mx-auto">
-                  At Gaupro, we're on a mission to modernize the service industry in South Africa by:
+                  At Gaupro, we&apos;re on a mission to modernize the service industry in South Africa by:
               </p>
               <ul className="list-inside space-y-2 text-foreground text-left md:text-center max-w-xl mx-auto">
                   <li>Making it effortless for customers to find trusted, qualified professionals</li>
                   <li>Empowering local businesses and independent contractors to grow their client base online</li>
                   <li>Building trust through transparency, verification, and authentic customer reviews</li>
-                  <li>Supporting the growth of South Africa's small business economy</li>
+                  <li>Supporting the growth of South Africa&apos;s small business economy</li>
               </ul>
               <p className="font-semibold pt-2">We believe every South African deserves access to quality, reliable services — and every skilled professional deserves the opportunity to thrive in the digital economy.</p>
           </section>
@@ -66,7 +66,7 @@ export default function AboutUsPage() {
                       <h3 className="text-xl font-semibold mb-3">For Customers:</h3>
                        <ul className="space-y-2 text-foreground">
                           <li><strong className="text-foreground">Post Your Job (Free)</strong> - Describe what you need in minutes</li>
-                          <li><strong className="text-foreground">Receive Up to 3 Quotes</strong> - Get responses from interested professionals</li>
+                          <li><strong className="text-foreground">Receive Up to 3 Quotes</strong> - Get responses from interested professionals to ensure a manageable process</li>
                           <li><strong className="text-foreground">Compare & Choose</strong> - Review profiles, ratings, portfolios, and prices</li>
                           <li><strong className="text-foreground">Hire with Confidence</strong> - Select your preferred pro and get the job done</li>
                       </ul>

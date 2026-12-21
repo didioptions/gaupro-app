@@ -151,7 +151,7 @@ export default function PublicLeadDetailPage() {
             <div>
               <h3 className="text-sm font-black uppercase tracking-widest text-muted-foreground mb-4">Project Requirements</h3>
               <div className="p-6 bg-secondary/20 rounded-2xl border border-dashed text-foreground/80 leading-relaxed text-lg italic">
-                "{lead.description}"
+                &quot;{lead.description}&quot;
               </div>
             </div>
 

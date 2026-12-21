@@ -223,7 +223,7 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                                                 </div>
                                                 <Badge variant="secondary" className="bg-green-50 text-green-700 border-green-100 text-[10px] uppercase font-bold px-2 py-0.5">verified client</Badge>
                                             </div>
-                                            <p className="italic text-foreground/80 text-lg leading-relaxed bg-secondary/20 p-6 rounded-2xl border-l-4 border-l-teal-500">"{review.comment}"</p>
+                                            <p className="italic text-foreground/80 text-lg leading-relaxed bg-secondary/20 p-6 rounded-2xl border-l-4 border-l-teal-500">&quot;{review.comment}&quot;</p>
                                         </div>
                                     ))}
                                   </div>

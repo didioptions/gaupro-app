@@ -25,7 +25,7 @@ const howItWorksSteps = [
     icon: '🤝',
     title: 'Step 3: Choose the Right Pro',
     description:
-      'Compare your options easily—no pressure, no middleman. To ensure you aren\'t overwhelmed with calls, we limit each job to a maximum of 3 professional responses, keeping the process simple and manageable for you.',
+      'Compare your options easily—no pressure, no middleman. To ensure you aren&apos;t overwhelmed with calls, we limit each job to a maximum of 3 professional responses, keeping the process simple and manageable for you.',
     details: [
       'Compare prices and experience side-by-side',
       'Read verified reviews from your neighbors',
@@ -37,7 +37,7 @@ const howItWorksSteps = [
     icon: '💼',
     title: 'Step 4: Get the Job Done',
     description:
-      'Once you’ve chosen your pro, they’ll contact you to confirm your booking or schedule the job. Gaupro connects you directly—so you can agree on payment, timing, and project details with your chosen provider.',
+      'Once you&apos;ve chosen your pro, they&apos;ll contact you to confirm your booking or schedule the job. Gaupro connects you directly—so you can agree on payment, timing, and project details with your chosen provider.',
     tip: 'Pro Tip: Always confirm final project details in writing',
   },
   {
@@ -100,7 +100,7 @@ export default function HowItWorksPage() {
                   <p className="text-muted-foreground mb-4 text-lg leading-relaxed">{step.description}</p>
                   {step.example && (
                       <p className="text-foreground italic bg-secondary/30 p-4 rounded-xl border border-dashed">
-                          {step.example}
+                          &ldquo;I need a plumber in Sandton to fix a leaking tap tomorrow.&rdquo;
                       </p>
                   )}
                   {step.details && (

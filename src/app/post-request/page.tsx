@@ -325,11 +325,11 @@ function PostRequestContent() {
               Your request for <strong>{serviceLabel}</strong> has been received.
             </p>
             <p>
-              <strong>What's next?</strong>
+              <strong>What&apos;s next?</strong>
             </p>
             <ol className="list-decimal list-inside space-y-3">
                 <li>Local pros will receive your request.</li>
-                <li>You'll start receiving up to 3 quotes via email and WhatsApp.</li>
+                <li>You&apos;ll start receiving up to 3 quotes via email and WhatsApp.</li>
                 <li>Compare reviews and hire with confidence!</li>
             </ol>
           </div>
@@ -344,7 +344,7 @@ function PostRequestContent() {
           <CardHeader>
              <CardTitle className="text-2xl">Request a Quote</CardTitle>
              <CardDescription>
-                Give us a few details and we’ll match you with the right professional.
+                Give us a few details and we&apos;ll match you with the right professional.
              </CardDescription>
           </CardHeader>
           <CardContent className="py-8">
@@ -547,7 +547,7 @@ function PostRequestContent() {
                 <AlertDialogHeader>
                   <AlertDialogTitle>Are you sure you want to cancel?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Your progress will be lost.
+                    Don&apos;t stop now. You&apos;re {Math.round(progress)}% done with your request.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>

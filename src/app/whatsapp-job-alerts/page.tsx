@@ -146,7 +146,7 @@ export default function WhatsAppJobAlertsPage() {
                       </Badge>
                   ))}
               </div>
-              <p className="mt-8 text-muted-foreground max-w-xl mx-auto italic">“Gaupro connects local customers with plumbers, electricians, and contractors in Johannesburg and Pretoria.”</p>
+              <p className="mt-8 text-muted-foreground max-w-xl mx-auto italic">&ldquo;Gaupro connects local customers with plumbers, electricians, and contractors in Johannesburg and Pretoria.&rdquo;</p>
           </div>
       </section>
 
