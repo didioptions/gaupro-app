@@ -22,9 +22,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 
   const serviceItem = allServices.find(s => s.value === service);
   if (!serviceItem) {
-    return {
-      title: 'Service Not Found',
-    };
+    return { title: 'Service Not Found' };
   }
 
   const location = (sParams?.location as string)?.toLowerCase();
@@ -44,14 +42,6 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     alternates: {
       canonical: canonicalUrl,
     },
-    openGraph: {
-      title: title,
-      description,
-      url: canonicalUrl,
-      siteName: 'Gaupro',
-      locale: 'en_ZA',
-      type: 'website',
-    },
   };
 }
 
@@ -63,80 +53,5 @@ export default async function ServicePage({ params, searchParams }: PageProps) {
     notFound();
   }
 
-  const s = getPluralServiceLabel(service);
-  const location = (sParams?.location as string)?.toLowerCase();
-  const l = getLocationLabel(location);
-  const faqs = generateFAQs(service, location);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": `${s} in ${l}`,
-    "description": `Professional ${s.toLowerCase()} for home and business in ${l}.`,
-    "provider": {
-      "@type": "Organization",
-      "name": "Gaupro",
-      "url": "https://www.gaupro.co.za"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": l
-    }
-  };
-
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(f => ({
-      "@type": "Question",
-      "name": f.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": f.a
-      }
-    }))
-  };
-
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.gaupro.co.za"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": s,
-        "item": `https://www.gaupro.co.za/services/${service}`
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": l,
-        "item": `https://www.gaupro.co.za/services/${service}${location ? `?location=${location}` : ''}`
-      }
-    ]
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
-      <ServicePageClient params={{ service }} searchParams={sParams} />
-    </>
-  );
+  return <ServicePageClient params={{ service }} searchParams={sParams} />;
 }

@@ -86,7 +86,7 @@ export default function WhatsAppJobAlertsPage() {
                       <CardContent className="pt-8 text-center">
                           <Zap className="h-12 w-12 text-[#25D366] mx-auto mb-4" />
                           <h3 className="text-xl font-bold mb-2">Admin-Verified Leads</h3>
-                          <p className="text-sm text-muted-foreground">Every request is reviewed by our admin team before being sent to our notification queue, ensuring you only receive high-quality opportunities.</p>
+                          <p className="text-sm text-muted-foreground">Every request is reviewed by our admin team before being sent to our notification queue, ensuring you only receive up to 3 high-quality opportunities.</p>
                       </CardContent>
                   </Card>
                   <Card className="border-0 shadow-lg bg-secondary/20">

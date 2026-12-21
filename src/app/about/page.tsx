@@ -112,74 +112,8 @@ export default function AboutUsPage() {
               </div>
           </section>
 
-           <section className="space-y-6 text-center">
-              <h2 className="text-2xl">🌱 Empowering South Africa's Service Economy</h2>
-               <p className="text-foreground max-w-3xl mx-auto">
-                  Gaupro is more than a marketplace — we're a catalyst for economic growth in South Africa.
-              </p>
-               <p className="text-foreground max-w-3xl mx-auto">
-                  We're proud to support South African entrepreneurs, from established companies to emerging freelancers, helping them expand their customer reach, build credibility, compete fairly, and access business tools typically reserved for large companies.
-              </p>
-          </section>
-
-          <section className="space-y-4">
-              <h2 className="text-2xl text-center">📍 Serving Major Cities Across South Africa</h2>
-               <p className="text-foreground text-center">
-                  Gaupro connects you with professionals in areas including:
-              </p>
-              <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
-                  <div>
-                      <h3 className="font-semibold text-center">Active Hubs:</h3>
-                      <ul className="list-disc list-inside text-foreground text-center">
-                          <li>Johannesburg & Sandton</li>
-                          <li>Cape Town & Surrounds</li>
-                          <li>Durban & Pietermaritzburg</li>
-                          <li>Pretoria & Centurion</li>
-                          <li>Port Elizabeth & East London</li>
-                          <li>Bloemfontein & Kimberley</li>
-                      </ul>
-                  </div>
-                   <div>
-                      <h3 className="font-semibold text-center">Popular Services:</h3>
-                      <ul className="list-disc list-inside text-foreground text-center">
-                          <li>Home renovations & Repairs</li>
-                          <li>Solar installations & Electrical</li>
-                          <li>Garden services & Maintenance</li>
-                          <li>IT & Business Consulting</li>
-                      </ul>
-                  </div>
-              </div>
-               <p className="text-center pt-2">
-                  Gaupro connects you with skilled professionals in your area.
-              </p>
-          </section>
-
-          <section className="space-y-4">
-              <h2 className="text-2xl text-center">🏅 Our Commitment to Quality & Trust</h2>
-              <div className="grid md:grid-cols-2 gap-8">
-                   <div className="p-6 border rounded-lg bg-card">
-                      <h3 className="text-xl font-semibold mb-3">Professional Verification Process:</h3>
-                       <ul className="space-y-2 text-foreground">
-                          <li>✓ Identity verification</li>
-                          <li>✓ Business registration checks (where applicable)</li>
-                          <li>✓ Qualification validation</li>
-                          <li>✓ Continuous performance monitoring</li>
-                      </ul>
-                  </div>
-                   <div className="p-6 border rounded-lg bg-card">
-                      <h3 className="text-xl font-semibold mb-3">Customer Protection:</h3>
-                       <ul className="space-y-2 text-foreground">
-                          <li>Transparent comparison of quotes</li>
-                          <li>Dispute resolution support</li>
-                          <li>Review authenticity monitoring</li>
-                          <li>Secure communication tools</li>
-                      </ul>
-                  </div>
-              </div>
-          </section>
-
-          <section className="space-y-6 text-center border-t pt-12">
-               <h2 className="text-2xl">🚀 Join the Gaupro Community Today</h2>
+           <section className="space-y-6 text-center border-t pt-12">
+              <h2 className="text-2xl">🚀 Join the Gaupro Community Today</h2>
                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                    <div>
                       <p className="mb-2">For Customers:</p>
