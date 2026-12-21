@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'WhatsApp Job Alerts for Contractors | Gaupro South Africa',
+  title: 'WhatsApp Job Alerts for Contractors',
   description: 'Get WhatsApp notifications about matching approved job opportunities delivered directly to your phone. Join South African professionals winning work today.',
   alternates: {
     canonical: 'https://www.gaupro.co.za/whatsapp-job-alerts',

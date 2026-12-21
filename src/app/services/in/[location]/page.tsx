@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { location } = await params;
   const l = getLocationLabel(location);
-  const title = `Verified Service Professionals in ${l} | Gaupro`;
+  const title = `Verified Service Professionals in ${l}`;
   const description = `Find and compare top-rated local professionals in ${l}. From plumbers to accountants, get free quotes from trusted experts in your area.`;
 
   return {

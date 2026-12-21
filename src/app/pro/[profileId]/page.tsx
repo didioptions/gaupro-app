@@ -50,7 +50,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const location = profile.location || 'South Africa';
 
   return {
-    title: `${name} | ${category} in ${location} | Gaupro`,
+    title: `${name} | ${category} in ${location}`,
     description: `View profile, reviews, and portfolio for ${name}, a verified ${category.toLowerCase()} in ${location} on Gaupro.`,
     alternates: {
       canonical: `https://www.gaupro.co.za/pro/${profileId}`,
