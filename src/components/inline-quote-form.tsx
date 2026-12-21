@@ -141,7 +141,7 @@ export default function InlineQuoteForm({ service, location, locationSlug }: Inl
             </Button>
         </RequestQuoteDialog>
 
-        <p className="text-xs text-muted-foreground mt-1 text-center">From verified businesses and trade professionals</p>
+        <p className="text-xs text-muted-foreground mt-1 text-center">Receive up to 3 competitive quotes from matching local pros.</p>
       </CardContent>
     </Card>
   );

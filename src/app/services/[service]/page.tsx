@@ -33,7 +33,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const s = getPluralServiceLabel(service);
   const l = getLocationLabel(location);
   const title = `${s} in ${l} | Compare Trusted Pros`;
-  const description = `Compare top-rated ${s.toLowerCase()} in ${l}. Receive up to 3 free quotes from verified local professionals, read reviews, and hire with confidence on GauPro.`;
+  const description = `Compare top-rated ${s.toLowerCase()} in ${l}. Receive up to 3 free quotes from verified local professionals, read reviews, and hire with confidence on Gaupro.`;
 
   const canonicalUrl = `https://www.gaupro.co.za/services/${service}${isValidLocation && location ? `?location=${location}` : ''}`;
 
@@ -47,7 +47,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
       title,
       description,
       url: canonicalUrl,
-      siteName: 'GauPro',
+      siteName: 'Gaupro',
       locale: 'en_ZA',
       type: 'website',
     },
@@ -74,7 +74,7 @@ export default async function ServicePage({ params, searchParams }: PageProps) {
     "description": `Professional ${s.toLowerCase()} for home and business in ${l}.`,
     "provider": {
       "@type": "Organization",
-      "name": "GauPro",
+      "name": "Gaupro",
       "url": "https://www.gaupro.co.za"
     },
     "areaServed": {

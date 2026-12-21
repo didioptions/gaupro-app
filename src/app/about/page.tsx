@@ -41,7 +41,7 @@ export default function AboutUsPage() {
               Gaupro is a South African platform for finding, comparing, and hiring verified local service professionals — making it simple, safe, and stress-free to get any job done right.
             </p>
              <p className="text-foreground">
-              We connect South Africans with skilled professionals across 50+ service categories. Whether you need an emergency plumber in Johannesburg, a certified electrician in Cape Town, a reliable builder in Durban, or a creative web designer in Pretoria, Gaupro matches you with the right professional for your specific needs and budget.
+              We connect South Africans with skilled professionals across 500+ service categories. Whether you need an emergency plumber in Johannesburg, a certified electrician in Cape Town, a reliable builder in Durban, or a creative web designer in Pretoria, Gaupro matches you with the right professional for your specific needs and budget.
             </p>
           </header>
           
@@ -66,7 +66,7 @@ export default function AboutUsPage() {
                       <h3 className="text-xl font-semibold mb-3">For Customers:</h3>
                        <ul className="space-y-2 text-foreground">
                           <li><strong className="text-foreground">Post Your Job (Free)</strong> - Describe what you need in minutes</li>
-                          <li><strong className="text-foreground">Receive Multiple Quotes</strong> - Get responses from interested professionals</li>
+                          <li><strong className="text-foreground">Receive Up to 3 Quotes</strong> - Get responses from interested professionals</li>
                           <li><strong className="text-foreground">Compare & Choose</strong> - Review profiles, ratings, portfolios, and prices</li>
                           <li><strong className="text-foreground">Hire with Confidence</strong> - Select your preferred pro and get the job done</li>
                       </ul>

@@ -67,21 +67,6 @@ const popularServices = [
   { value: 'interior-designing', label: 'Interior Designers' },
 ];
 
-const faqs = [
-    {
-        q: "How can I find local professionals on Gaupro?",
-        a: "Finding local professionals on Gaupro is designed to be a fast and intuitive process. Simply visit our homepage or the \"Post Request\" page and tell us what you need. You'll be asked a few quick questions about the nature of your job, your specific location, and your preferred timeline. Our smart matching technology then analyzes your requirements and alerts the most relevant service providers in your area."
-    },
-    {
-        q: "Is it really free to get quotes online through Gaupro?",
-        a: "Yes, Gaupro is 100% free for customers to use. You can post unlimited job requests across any of our 500+ service categories without any cost. When you submit a request to get quotes online, our platform facilitates the connection between you and qualified professionals. These experts pay a small fee to access your contact details and send you a personalized quote, but there is absolutely no cost or hidden commission charged to the customer."
-    },
-    {
-        q: "How does the quote comparison process work on Gaupro?",
-        a: "The quote comparison process is one of the most powerful features of Gaupro, designed to give you total control over your hiring decisions. Once you post your job, you can receive up to three competitive quotes. We limit responses to 3 professionals to keep the process manageable and avoid overwhelming you."
-    }
-];
-
 export default function HowItWorksPage() {
   return (
     <main className="flex-grow">

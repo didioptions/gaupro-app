@@ -306,7 +306,7 @@ export default function ServicePageClient({ params, searchParams }: ServicePageC
                                 <CardContent className="p-6 text-center space-y-4">
                                     <TrendingUp className="h-10 w-10 mx-auto" />
                                     <h3 className="text-xl font-bold">Are you a Professional?</h3>
-                                    <p className="text-sm opacity-90">Join GauPro and receive up to 3 quotes worth of leads in {locationName}.</p>
+                                    <p className="text-sm opacity-90">Join Gaupro and receive up to 3 quotes worth of leads in {locationName}.</p>
                                     <Button asChild variant="secondary" className="w-full font-bold">
                                         <Link href="/pro/signup">Grow My Business</Link>
                                     </Button>

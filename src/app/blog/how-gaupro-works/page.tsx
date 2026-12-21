@@ -102,7 +102,7 @@ export default function HowGauproWorksPostPage() {
                 <Link href="#"><Image src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width={160} height={54} /></Link>
               </div>
               <p>Click the prominent "Post a Job" button (it's 100% FREE)</p>
-              <p>Select your service category from 50+ options:</p>
+              <p>Select your service category from 500+ options:</p>
               <ServiceCategoriesGrid />
               <p>Answer quick questions about your specific needs, add photos for more accurate quotes (optional but recommended), and click submit - your job goes live instantly!</p>
               <h3>What Makes Gaupro's Job Posting Special:</h3>

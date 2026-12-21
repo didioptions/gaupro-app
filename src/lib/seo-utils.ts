@@ -53,7 +53,6 @@ export function getLocationLabel(locationSlug: string | undefined) {
   const found = allLocations.find(l => l.value === locationSlug);
   if (found) return found.label;
   
-  // Robust title casing for unknown/dynamic slugs
   return locationSlug
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -104,6 +103,16 @@ const pricingData: Record<string, PricingItem[]> = {
     { label: "Small Plot (<1000m²)", price: "R4,500 - R12,000" },
     { label: "Commercial Site", price: "Per Hectare" },
     { label: "Vegetation Strip", price: "Custom Quote" }
+  ],
+  "accounting": [
+    { label: "Personal Tax Return", price: "From R750" },
+    { label: "Company Registration", price: "From R1,200" },
+    { label: "Monthly Bookkeeping", price: "Custom Quote" }
+  ],
+  "lawyers": [
+    { label: "Initial Consultation", price: "R1,200 - R2,500" },
+    { label: "Contract Drafting", price: "From R3,500" },
+    { label: "Litigation Services", price: "Hourly Rate" }
   ]
 };
 
@@ -154,4 +163,20 @@ export function generateFAQs(service: string, location: string) {
       a: `Most ${l} users receive their first response from a professional within 20 to 60 minutes.`
     }
   ];
+}
+
+export function generateNearbyAreasIntro(service: string, location: string) {
+  const s = getServiceLabel(service).toLowerCase();
+  const l = getLocationLabel(location);
+  return `Looking for ${s} near ${l}? We also cover the following surrounding suburbs:`;
+}
+
+export function generatePopularServicesIntro(location: string) {
+  const l = getLocationLabel(location);
+  return `Homeowners in ${l} frequently request the following services through Gaupro:`;
+}
+
+export function generateRelatedServicesIntro(service: string) {
+  const s = getServiceLabel(service).toLowerCase();
+  return `Clients searching for ${s} often require these complementary services:`;
 }

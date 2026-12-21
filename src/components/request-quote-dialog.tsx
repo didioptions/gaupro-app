@@ -207,7 +207,7 @@ export function RequestQuoteDialog({ children, service, initialStep = 0, initial
             </p>
              <p className="font-semibold pt-2">Here’s What Happens Next:</p>
             <ol className="list-decimal list-inside space-y-2">
-                <li>Receive quotes from qualified service providers — usually in less than 20 minutes.</li>
+                <li>Receive up to 3 quotes from qualified service providers — usually in less than 20 minutes.</li>
                 <li>Compare prices, view profiles, and read verified customer reviews.</li>
                 <li>Chat or call the pros directly to discuss your needs or ask questions.</li>
                 <li>Hire your favorite pro, agree on the details, and get your project done!</li>
@@ -489,7 +489,7 @@ export function RequestQuoteDialog({ children, service, initialStep = 0, initial
       <DialogContent className="sm:max-w-lg p-0 border-0 flex flex-col h-[90vh] max-h-[700px]">
         <AlertDialog>
           <AlertDialogTrigger asChild>
-             <button className="absolute right-4 top-3 z-10 p-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+             <button className="absolute right-4 top-3 z-10 p-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
                 <X className="h-4 w-4" />
                 <span className="sr-only">Close</span>
              </button>
