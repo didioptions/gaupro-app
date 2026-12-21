@@ -25,7 +25,12 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     return { title: 'Service Not Found' };
   }
 
-  const location = (sParams?.location as string)?.toLowerCase();
+  const rawLocation = sParams?.location;
+  const location =
+    typeof rawLocation === 'string'
+      ? rawLocation.trim().toLowerCase()
+      : undefined;
+
   const isValidLocation = location ? allLocations.some(l => l.value === location) : false;
 
   const s = getPluralServiceLabel(service);
