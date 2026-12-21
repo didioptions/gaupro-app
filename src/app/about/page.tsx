@@ -157,7 +157,7 @@ export default function AboutUsPage() {
           <section className="space-y-4">
               <h2 className="text-2xl text-center">🏅 Our Commitment to Quality & Trust</h2>
               <div className="grid md:grid-cols-2 gap-8">
-                   <div className="p-6 border rounded-lg">
+                   <div className="p-6 border rounded-lg bg-card">
                       <h3 className="text-xl font-semibold mb-3">Professional Verification Process:</h3>
                        <ul className="space-y-2 text-foreground">
                           <li>✓ Identity verification</li>
@@ -166,7 +166,7 @@ export default function AboutUsPage() {
                           <li>✓ Continuous performance monitoring</li>
                       </ul>
                   </div>
-                   <div className="p-6 border rounded-lg">
+                   <div className="p-6 border rounded-lg bg-card">
                       <h3 className="text-xl font-semibold mb-3">Customer Protection:</h3>
                        <ul className="space-y-2 text-foreground">
                           <li>Transparent comparison of quotes</li>

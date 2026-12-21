@@ -28,7 +28,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   }
 
   const location = (sParams?.location as string)?.toLowerCase();
-  const isValidLocation = location ? allLocations.some(l => l.value === location) : true;
+  const isValidLocation = location ? allLocations.some(l => l.value === location) : false;
 
   const s = getPluralServiceLabel(service);
   const l = getLocationLabel(location);
