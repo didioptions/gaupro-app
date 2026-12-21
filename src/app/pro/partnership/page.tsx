@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -41,7 +40,7 @@ export default function ProPartnershipPage() {
               <ul className="space-y-5">
                 {[
                   "Free professional profile to showcase your best work",
-                  "Direct access to new customer leads in your area",
+                  "Direct access to up to 3 quotes worth of leads in your area",
                   "Build a digital reputation with verified reviews",
                   "Increased online visibility through our SEO network",
                   "No monthly fees - pay only for the leads you want"

@@ -61,7 +61,7 @@ export default function HowGauproWorksPostPage() {
             
             <Card className="my-8 bg-blue-50 border-blue-200">
               <CardContent className="p-6">
-                <p className="font-bold text-lg">Quick Answer: <span className="font-normal">Gaupro connects you with verified service providers in just 3 steps: Post your job (2 minutes) → Receive multiple quotes → Hire with confidence. It's 100% free for customers.</span></p>
+                <p className="font-bold text-lg">Quick Answer: <span className="font-normal">Gaupro connects you with verified service providers in just 3 steps: Post your job (2 minutes) → Receive up to 3 quotes → Hire with confidence. It's 100% free for customers.</span></p>
               </CardContent>
             </Card>
 

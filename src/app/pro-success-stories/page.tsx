@@ -66,7 +66,7 @@ const whatProsSay = [
         avatarSeed: 'pro-sizwe-says'
     },
     {
-        quote: "Before Gaupro, we struggled with scattered advertising on every sites. Now, the platform makes finding new clients simple. With email notifications for leads, we no longer have to keep checking the site, and excellent support makes the experience even better. Gaupro has truly streamlined our client acquisition.",
+        quote: "Before Gaupro, we struggled with scattered advertising on every sites. Now, the platform makes finding new clients simple. With lead notifications, we no longer have to keep checking the site. Gaupro has truly streamlined our client acquisition.",
         author: "– Keke Sithole, IntePro",
         avatarSeed: 'pro-keke-says'
     },
@@ -96,7 +96,7 @@ const howItWorksSteps = [
     {
         icon: <MessageSquare className="h-8 w-8 text-primary"/>,
         title: "Connect with Verified Clients",
-        description: "Get leads and inquiries from people looking for your services."
+        description: "Receive up to 3 competitive quotes worth of leads."
     },
     {
         icon: <Handshake className="h-8 w-8 text-primary"/>,

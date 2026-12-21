@@ -122,7 +122,7 @@ export default function WhyChooseGauproPage() {
                           <li className="flex items-start gap-2"><CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">Get responses within hours</span></li>
                       </ul>
                        <blockquote className="mt-6 border-l-4 border-green-300 pl-4 italic text-green-900/80">
-                        "Posted my electrical job at 9am, had 4 quotes by lunch, hired someone with 47 five-star reviews, job done perfectly by 5pm. Game-changer!"
+                        "Posted my electrical job at 9am, had 3 quotes by lunch, hired someone with 47 five-star reviews, job done perfectly by 5pm. Game-changer!"
                         <cite className="block not-italic mt-2 font-semibold">- Sarah's Gaupro Experience</cite>
                       </blockquote>
                     </CardContent>

@@ -9,7 +9,7 @@ export default function ProCta() {
           <div className="text-center p-8 md:p-12 lg:p-16">
             <h2 className="text-3xl md:text-4xl font-normal mb-4 font-headline text-foreground">Are you a Pro?</h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Join Gaupro to grow your business. Get quality leads from customers in your area looking for your services.
+              Join Gaupro to grow your business. Receive up to 3 competitive quotes worth of leads in your area.
             </p>
             <Button asChild size="lg">
               <Link href="/pro/signup">Start Getting Leads</Link>

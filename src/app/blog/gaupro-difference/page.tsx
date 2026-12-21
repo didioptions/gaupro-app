@@ -69,7 +69,7 @@ export default function GauproDifferencePage() {
               <p>Each professional on Gaupro has a detailed profile that includes experience, customer reviews, and a history of completed jobs. This helps users make informed decisions instead of guessing.</p>
               
               <h3>Multiple Quotes, One Request</h3>
-              <p>Users post a job once and receive several competitive quotes from interested professionals. This makes it easy to compare options and choose the right fit.</p>
+              <p>Users post a job once and receive up to 3 competitive quotes from interested professionals. This makes it easy to compare options and choose the right fit.</p>
               
               <h3>Transparency You Can Trust</h3>
               <p>With clear information, real reviews, and side-by-side comparisons, Gaupro removes uncertainty and replaces it with confidence.</p>

@@ -34,7 +34,7 @@ export default function WhyProsLoveGauproPage() {
             
             <section id="get-started" className="text-center border-t pt-12 mt-12">
               <h2 className="text-3xl">Ready to Grow Your Business?</h2>
-              <p className="mt-4 text-muted-foreground max-w-xl mx-auto">Join thousands of successful professionals on Gaupro and start receiving real leads today.</p>
+              <p className="mt-4 text-muted-foreground max-w-xl mx-auto">Join thousands of successful professionals on Gaupro and start receiving up to 3 competitive quotes worth of leads today.</p>
               <div className="mt-8">
                   <Button asChild size="lg">
                       <Link href="/pro/signup">Join Gaupro as a Pro Now</Link>
