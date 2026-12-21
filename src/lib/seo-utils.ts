@@ -49,7 +49,7 @@ export function getPluralServiceLabel(serviceSlug: string) {
 }
 
 export function getLocationLabel(locationSlug: string | undefined) {
-  if (!locationSlug) return "South Africa";
+  if (!locationSlug || locationSlug === 'undefined' || locationSlug === 'null') return "South Africa";
   const found = allLocations.find(l => l.value === locationSlug);
   if (found) return found.label;
   
@@ -57,6 +57,28 @@ export function getLocationLabel(locationSlug: string | undefined) {
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
+}
+
+/**
+ * Generates an attractive meta description for Google.
+ */
+export function getMetaDescription(serviceSlug: string, locationName: string) {
+  const s = getPluralServiceLabel(serviceSlug).toLowerCase();
+  
+  const customDescriptions: Record<string, string> = {
+    'rubble-removal': `Looking for reliable rubble removal in ${locationName}? Get up to 3 quotes for building waste, garden refuse, and site clearing. Legal dumping guaranteed.`,
+    'tlb-hire': `Find affordable TLB hire in ${locationName}. Compare quotes from verified operators for digging, leveling, and earthworks. Fast and professional service.`,
+    'swimming-pool-demolition': `Need to remove an old pool in ${locationName}? Get expert quotes for pool demolition, backfilling, and garden restoration. Safe and efficient.`,
+    'site-clearance': `Professional site clearance in ${locationName}. From vegetation removal to bulk earthworks, connect with top-rated contractors and get 3 free quotes.`,
+    'demolition': `Structural demolition specialists in ${locationName}. Safe, controlled, and efficient removal of buildings and walls. Compare quotes from verified pros.`,
+    'electrician': `Qualified electricians in ${locationName} available for CoC certificates, repairs, and installations. Get 3 free quotes from trusted local experts.`,
+    'plumber': `Emergency plumbers in ${locationName} for burst pipes, geyser repairs, and blockages. Connect with verified local pros and hire with confidence.`,
+    'swimming-pool-builders': `Build your dream pool in ${locationName}. Compare designs and quotes from the best local swimming pool builders. Quality craftsmanship guaranteed.`,
+    'builders': `Trusted builders in ${locationName} for renovations, extensions, and new builds. NHBRC registered professionals ready to assist with your project.`,
+    'welders': `Expert welding and metal fabrication in ${locationName}. From burglar bars to custom gates, find top-rated welders and get free quotes today.`
+  };
+
+  return customDescriptions[serviceSlug] || `Compare top-rated ${s} in ${locationName}. Receive up to 3 free quotes from verified local professionals, read reviews, and hire with confidence on Gaupro.`;
 }
 
 export function generateServiceStats(professionalsCount: number, reviewsTotal: number, locationName: string) {
@@ -140,11 +162,27 @@ export function generateAboutContent(service: string, location: string) {
     `;
   }
 
+  if (service === 'rubble-removal') {
+    return `
+      <div class="space-y-6">
+        <section>
+          <h2 class="text-3xl font-bold mb-4">Efficient Rubble Removal in ${l}</h2>
+          <p>Whether you're handling a home renovation or a large-scale construction project in ${l}, managing waste efficiently is critical. Rubble accumulation can lead to safety hazards and project delays.</p>
+          <p class="mt-4">Gaupro connects you with reliable rubble removal services in ${l} that handle building waste, garden refuse, and general site clearing. Our partners use 4-ton and 8-ton trucks to ensure your site is cleared quickly and legally.</p>
+        </section>
+        <section class="bg-primary/5 p-6 rounded-xl border-l-4 border-l-primary">
+          <h3 class="text-xl font-bold mb-3">Responsible Waste Disposal</h3>
+          <p class="text-sm">Illegal dumping is a serious concern. By hiring through Gaupro, you connect with professionals committed to dumping at designated municipal sites in ${l}, ensuring your project stays environmentally compliant.</p>
+        </section>
+      </div>
+    `;
+  }
+
   return `
     <div class="space-y-6">
       <section>
         <h2 class="text-2xl font-bold mb-4">${plural} in ${l}</h2>
-        <p>Finding reliable ${s.toLowerCase()} services in ${l} is essential for your property maintenance. Gaupro connects you with the most trusted professionals in the area. Receive up to 3 competitive quotes from matching local experts today.</p>
+        <p>Finding reliable ${s.toLowerCase()} services in ${l} is essential for your property maintenance or business operations. Gaupro connects you with the most trusted professionals in the area. Receive up to 3 competitive quotes from matching local experts today and get your project started with peace of mind.</p>
       </section>
     </div>
   `;
@@ -156,11 +194,15 @@ export function generateFAQs(service: string, location: string) {
   return [
     {
       q: `How much does ${s.toLowerCase()} cost in ${l}?`,
-      a: `Prices vary based on project complexity. We recommend requesting up to 3 quotes through Gaupro to compare current market rates in ${l}.`
+      a: `Prices vary based on project complexity and specific requirements. We recommend requesting up to 3 quotes through Gaupro to compare current market rates from verified professionals in ${l}.`
     },
     {
       q: `How quickly can I get help in ${l}?`,
-      a: `Most ${l} users receive their first response from a professional within 20 to 60 minutes.`
+      a: `Gaupro is designed for speed. Most users in ${l} receive their first response or quote from a matched professional within 20 to 60 minutes of submitting their request.`
+    },
+    {
+      q: `Are the professionals in ${l} verified?`,
+      a: `Yes. Every professional listed on Gaupro undergoes an identification check. Look for the 'Verified Pro' badge on their profiles for extra peace of mind when hiring in ${l}.`
     }
   ];
 }
@@ -168,15 +210,15 @@ export function generateFAQs(service: string, location: string) {
 export function generateNearbyAreasIntro(service: string, location: string) {
   const s = getServiceLabel(service).toLowerCase();
   const l = getLocationLabel(location);
-  return `Looking for ${s} near ${l}? We also cover the following surrounding suburbs:`;
+  return `Looking for ${s} near ${l}? We also have verified experts covering the following surrounding suburbs:`;
 }
 
 export function generatePopularServicesIntro(location: string) {
   const l = getLocationLabel(location);
-  return `Homeowners in ${l} frequently request the following services through Gaupro:`;
+  return `Residents and business owners in ${l} frequently request these top-rated services through the Gaupro platform:`;
 }
 
 export function generateRelatedServicesIntro(service: string) {
   const s = getServiceLabel(service).toLowerCase();
-  return `Clients searching for ${s} often require these complementary services:`;
+  return `Clients searching for ${s} often require these complementary professional services to complete their projects:`;
 }

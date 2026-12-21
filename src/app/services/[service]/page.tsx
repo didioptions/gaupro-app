@@ -1,7 +1,7 @@
 import { allServices } from '@/lib/service-questions';
 import { allLocations } from '@/lib/locations';
 import ServicePageClient from '@/components/services/service-page-client';
-import { getPluralServiceLabel, getLocationLabel, generateFAQs } from '@/lib/seo-utils';
+import { getPluralServiceLabel, getLocationLabel, generateFAQs, getMetaDescription } from '@/lib/seo-utils';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const s = getPluralServiceLabel(service);
   const l = getLocationLabel(location);
   const title = `${s} in ${l} | Compare Trusted Pros`;
-  const description = `Compare top-rated ${s.toLowerCase()} in ${l}. Receive up to 3 free quotes from verified local professionals, read reviews, and hire with confidence on Gaupro.`;
+  const description = getMetaDescription(service, l);
 
   const canonicalUrl = `https://www.gaupro.co.za/services/${service}${isValidLocation && location ? `?location=${location}` : ''}`;
 
