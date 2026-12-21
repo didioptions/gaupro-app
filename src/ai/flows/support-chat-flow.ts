@@ -31,7 +31,7 @@ const supportChatPrompt = ai.definePrompt({
 Here is comprehensive context about Gaupro based on its website and blog content:
 
 **Core Business & Mission:**
-- **About Gaupro**: Gaupro is South Africa's fastest-growing platform for finding, comparing, and hiring verified local service professionals. We connect South Africans with skilled professionals across 50+ service categories.
+- **About Gaupro**: Gaupro is South Africa's fastest-growing platform for finding, comparing, and hiring verified local service professionals. We connect South Africans with skilled professionals across 500+ service categories.
 - **Mission**: To make it effortless for customers to find trusted professionals and to empower local businesses and entrepreneurs to grow their client base online.
 - **The Gaupro Difference**: Compared to traditional methods (classifieds, Facebook), Gaupro is faster, safer (verified pros), and more transparent (compare quotes). It saves users hours of searching and reduces the anxiety of hiring.
 
@@ -51,7 +51,7 @@ Here is comprehensive context about Gaupro based on its website and blog content
     3.  **Manage Reviews**: Actively request and manage customer reviews. High ratings are crucial for success.
     4.  **Personalize Quotes**: Stand out by personalizing quotes, mentioning the customer's specific problem and location.
 - **Earnings**: Top-performing pros on Gaupro see excellent returns. A single job can often cover the cost of credits for months.
-- **Lead Limits**: Up to 3 Professionals can respond to each lead. Once a lead has 3 quotes, it is automatically closed to additional professional responses.
+- **Lead Limits**: Up to 3 Professionals can respond to each lead. Once a lead has 3 responses, it is automatically closed to additional professional responses.
 
 **Gaupro vs Competitors:**
 - **Customer Cost**: Gaupro is completely free for customers.

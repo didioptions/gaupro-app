@@ -1,7 +1,6 @@
-
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Carousel,
   CarouselContent,
@@ -60,27 +59,27 @@ const steps = [
   {
     icon: <TellUsIcon />,
     title: "Tell Us",
-    description: "Answer a few questions about what you need: we can help with standard services, big projects, quick fixes, and almost anything else.",
+    description: "Answer a few quick questions about what you need done. We cover over 500 service categories across South Africa.",
   },
   {
     icon: <ConnectIcon />,
     title: "Connect",
-    description: "Our smart tech finds the right pros for your job.",
+    description: "Our smart matching technology identifies the most relevant verified pros for your specific job and area.",
   },
   {
     icon: <CompareIcon />,
     title: "Compare",
-    description: "Up to 5 pros will contact you with a quote to meet your specific needs.",
+    description: "Up to 3 pros will contact you with a quote. Compare prices, ratings, and experience in one place.",
   },
   {
     icon: <HireIcon />,
     title: "Hire",
-    description: "See reviews and profiles, choose and settle directly with your pro.",
+    description: "Review detailed pro profiles, read customer feedback, and choose the expert that fits your needs.",
   },
   {
     icon: <DoneIcon />,
     title: "Done",
-    description: "Get your job done & review your pro.",
+    description: "Get your project completed and leave a review to help other South Africans hire with confidence.",
   },
 ];
 
@@ -103,14 +102,13 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="py-20 md:py-24 bg-secondary/50">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-normal text-center mb-16">How It Works</h2>
+        <h2 className="text-3xl md:text-4xl font-normal text-center mb-16">How Gaupro Works</h2>
         
         <Carousel setApi={setApi} className="w-full">
           <CarouselContent className="-ml-10">
             {steps.map((step, index) => (
               <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 pl-10">
                 <div className="flex gap-6 items-start h-full">
-                   {/* Timeline visual */}
                    <div className="flex flex-col items-center h-full">
                        <div className="text-muted-foreground text-sm font-semibold">0{index + 1}</div>
                        <div className="relative mt-2 flex-shrink-0 w-4 h-4 rounded-full bg-primary z-10"></div>
@@ -118,11 +116,10 @@ export default function HowItWorks() {
                            <div className="mt-1 w-px h-full bg-border"></div>
                        )}
                    </div>
-                   {/* Content */}
                    <div className="flex-grow pt-8">
                        <div className="text-primary mb-4">{step.icon}</div>
                        <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
-                       <p className="text-muted-foreground text-sm">{step.description}</p>
+                       <p className="text-muted-foreground text-sm leading-relaxed">{step.description}</p>
                    </div>
                 </div>
               </CarouselItem>
@@ -131,9 +128,9 @@ export default function HowItWorks() {
         </Carousel>
         
         <div className="text-center mt-12">
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" size="lg">
                 <Link href="/how-it-works">
-                  Got questions? Get answers
+                  Find Out More
                 </Link>
             </Button>
         </div>

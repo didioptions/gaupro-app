@@ -1,7 +1,7 @@
 import { allServices } from '@/lib/service-questions';
 import { allLocations } from '@/lib/locations';
 import ServicePageClient from '@/components/services/service-page-client';
-import { getServiceLabel, getLocationLabel, generateFAQs } from '@/lib/seo-utils';
+import { getPluralServiceLabel, getLocationLabel, generateFAQs } from '@/lib/seo-utils';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -23,19 +23,18 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const serviceItem = allServices.find(s => s.value === service);
   if (!serviceItem) {
     return {
-      title: 'Service Not Found | GauPro',
+      title: 'Service Not Found',
     };
   }
 
   const location = (sParams?.location as string)?.toLowerCase();
   const isValidLocation = location ? allLocations.some(l => l.value === location) : true;
 
-  const s = getServiceLabel(service);
+  const s = getPluralServiceLabel(service);
   const l = getLocationLabel(location);
-  const title = `${s} ${l} | Compare Trusted Pros | GauPro`;
-  const description = `Compare top-rated ${s.toLowerCase()} companies in ${l}. Get free quotes from verified local professionals, read reviews, and hire with confidence on GauPro.`;
+  const title = `${s} in ${l} | Compare Trusted Pros`;
+  const description = `Compare top-rated ${s.toLowerCase()} in ${l}. Receive up to 3 free quotes from verified local professionals, read reviews, and hire with confidence on GauPro.`;
 
-  // Normalize canonical: If location is invalid, canonical points to base service
   const canonicalUrl = `https://www.gaupro.co.za/services/${service}${isValidLocation && location ? `?location=${location}` : ''}`;
 
   return {
@@ -63,7 +62,7 @@ export default async function ServicePage({ params, searchParams }: PageProps) {
     notFound();
   }
 
-  const s = getServiceLabel(service);
+  const s = getPluralServiceLabel(service);
   const location = (sParams?.location as string)?.toLowerCase();
   const l = getLocationLabel(location);
   const faqs = generateFAQs(service, location);
@@ -72,7 +71,7 @@ export default async function ServicePage({ params, searchParams }: PageProps) {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": `${s} in ${l}`,
-    "description": `Professional ${s.toLowerCase()} services for home and business in ${l}.`,
+    "description": `Professional ${s.toLowerCase()} for home and business in ${l}.`,
     "provider": {
       "@type": "Organization",
       "name": "GauPro",

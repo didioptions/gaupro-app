@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Star, BadgeCheck, Clock, Users, Mail, Pencil, MessageSquare, Phone, MapPin, AlertTriangle, Building2, ShieldAlert, Info, Globe, ShieldCheck, LayoutGrid } from 'lucide-react';
+import { Star, BadgeCheck, MapPin, AlertTriangle, Building2, ShieldCheck, Globe, Info, LayoutGrid, Phone, Mail, MessageSquare } from 'lucide-react';
 import Image from 'next/image';
 import { CategoryImages } from '@/lib/category-images';
 import Link from 'next/link';
@@ -103,11 +103,11 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                   </div>
                   <div>
                     <p className="font-bold text-blue-900">Unclaimed Business Profile</p>
-                    <p className="text-sm text-blue-800 leading-relaxed mt-1">This listing was created from publicly available information. Are you the owner? Claim it now to unlock all features.</p>
+                    <p className="text-sm text-blue-800 leading-relaxed mt-1">This listing was created from public information. Claim it to manage leads and respond to customers.</p>
                   </div>
                 </div>
                 <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 whitespace-nowrap shadow-md">
-                   <Link href={`/pro/claim/${professional.id}`}>Claim Business</Link>
+                   <Link href={`/pro/claim/${professional.id}`}>Claim Profile</Link>
                 </Button>
               </div>
             )}
@@ -149,13 +149,6 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                     <div className="p-8 flex flex-wrap gap-3 bg-white">
                         <Button size="lg" className="h-12 px-8 font-bold text-base shadow-lg"><MessageSquare className="h-5 w-5 mr-2" /> Get a Quote</Button>
                         <Button variant="outline" size="lg" className="h-12 px-8 font-bold text-base"><Mail className="h-5 w-5 mr-2" /> Send Message</Button>
-                        {!professional.isUnclaimed && (
-                          <Button variant="ghost" size="lg" className="h-12 px-6 font-bold text-base hover:bg-secondary/50" asChild>
-                              <Link href={`/review/write?proId=${professional.id}`}>
-                                  <Pencil className="h-5 w-5 mr-2" /> Write Review
-                              </Link>
-                          </Button>
-                        )}
                     </div>
                 </CardContent>
             </Card>
@@ -188,18 +181,6 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                                         </div>
                                     </div>
                                 )}
-                                
-                                {professional.isUnclaimed && (
-                                   <div className="pt-10 border-t">
-                                      <div className="bg-secondary/20 rounded-xl p-6 border-l-4 border-l-primary flex gap-4">
-                                         <ShieldAlert className="h-6 w-6 text-primary shrink-0" />
-                                         <div>
-                                            <p className="font-bold mb-1">Public Information Notice</p>
-                                            <p className="text-sm text-muted-foreground leading-relaxed">This profile was created from publicly available business information and may be claimed by the business owner. GauPro does not verify the content of unclaimed profiles until the ownership verification process is complete.</p>
-                                         </div>
-                                      </div>
-                                   </div>
-                                )}
                             </CardContent>
                         </Card>
                     </TabsContent>
@@ -211,7 +192,6 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                                     {professional.photos?.map((photo: string, index: number) => (
                                         <div key={index} className="relative aspect-square rounded-2xl overflow-hidden border shadow-sm group cursor-zoom-in">
                                            <Image src={photo} alt={`${professional.name} work portfolio ${index + 1}`} fill className="object-cover transition-transform duration-500 group-hover:scale-110" data-ai-hint="project photo" unoptimized={photo.includes('picsum')} />
-                                           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
                                         </div>
                                     ))}
                                 </div>
@@ -252,9 +232,6 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                                       <Star className="h-16 w-16 text-muted-foreground mx-auto mb-6 opacity-10" />
                                       <h4 className="text-xl font-bold mb-2">No reviews yet</h4>
                                       <p className="text-muted-foreground max-w-xs mx-auto">Be the first to share your experience with this professional.</p>
-                                      <Button variant="outline" className="mt-8 h-12 px-10 font-bold" disabled={professional.isUnclaimed}>
-                                         {professional.isUnclaimed ? 'Reviews locked' : 'Leave Feedback'}
-                                      </Button>
                                    </div>
                                 )}
                             </CardContent>
@@ -274,10 +251,10 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                 </CardHeader>
                 <CardContent className="p-8 space-y-8 text-sm">
                     <div className="space-y-2">
-                       <p className="text-xs text-muted-foreground uppercase font-black tracking-widest">Verified Address</p>
+                       <p className="text-xs text-muted-foreground uppercase font-black tracking-widest">Address</p>
                        <div className="flex items-start gap-3">
                           <MapPin className="h-5 w-5 mt-1 shrink-0 text-primary opacity-60"/>
-                          <p className="text-base font-semibold leading-relaxed">{professional.address || 'Gauteng, South Africa'}</p>
+                          <p className="text-base font-semibold leading-relaxed">{professional.address || locationText}</p>
                        </div>
                     </div>
                     
@@ -289,27 +266,17 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                             {professional.isUnclaimed ? (professional.phone ? `${professional.phone.substring(0, 7)} ***` : '011 *** ****') : (professional.phone || 'N/A')}
                           </p>
                        </div>
-                       {professional.isUnclaimed && (
-                         <div className="bg-amber-50 p-3 rounded-lg border border-amber-100 flex gap-2 mt-3 animate-pulse">
-                            <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0" />
-                            <p className="text-[10px] text-amber-800 font-bold leading-tight uppercase">Number hidden. Post a request to connect with this pro.</p>
-                         </div>
-                       )}
                     </div>
 
                     {professional.website && (
                       <div className="space-y-2">
-                        <p className="text-xs text-muted-foreground uppercase font-black tracking-widest">Official Website</p>
+                        <p className="text-xs text-muted-foreground uppercase font-black tracking-widest">Website</p>
                         <a href={professional.website} target="_blank" className="flex items-center gap-3 text-primary hover:underline font-bold text-base truncate">
                            <Globe className="h-5 w-5 shrink-0 opacity-60" />
                            {professional.website.replace('https://', '').replace('http://', '').split('/')[0]}
                         </a>
                       </div>
                     )}
-                    
-                    <Button variant="secondary" className="w-full h-12 font-bold text-xs uppercase tracking-widest mt-4" asChild>
-                       <Link href="/contact?subject=report-business"><AlertTriangle className="h-4 w-4 mr-2" /> Report Inaccurate Data</Link>
-                    </Button>
                 </CardContent>
             </Card>
 
@@ -319,7 +286,7 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                     <CardTitle className="text-2xl font-bold">Need multiple quotes?</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6 relative z-10">
-                    <p className="text-base opacity-90 leading-relaxed">Save time by letting us find the best local professionals for your project. Receive up to 5 competitive quotes in minutes.</p>
+                    <p className="text-base opacity-90 leading-relaxed">Save time by letting us find the best local professionals for your project. Receive up to 3 competitive quotes in minutes.</p>
                     <Button variant="secondary" size="lg" className="w-full h-14 font-black text-lg shadow-2xl uppercase tracking-wider" asChild>
                         <Link href="/post-request">Get Free Quotes</Link>
                     </Button>
@@ -336,7 +303,7 @@ export default function ProfileDisplay({ professional }: ProfileDisplayProps) {
                   </CardHeader>
                   <CardContent className="space-y-5">
                      <p className="text-sm text-blue-800 leading-relaxed font-medium">
-                        Securely claim your profile today to manage your leads, respond to reviews, and upload your latest portfolio photos.
+                        Securely claim your profile today to manage your leads and respond to customer requests.
                      </p>
                      <Button asChild size="lg" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md h-12">
                         <Link href={`/pro/claim/${professional.id}`}>Start Verification</Link>

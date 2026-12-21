@@ -24,7 +24,7 @@ export default function Hero() {
           Find Trusted Pros for Any Project.
         </h1>
         <p className="mx-auto max-w-3xl text-lg text-white/90 mb-10">
-          Welcome to Gaupro, South Africa’s #1 marketplace for home services and repairs. Instantly connect with local builders, electricians, cleaners, plumbers, and more. Compare prices, read verified reviews, and hire trusted experts in your area — fast, easy, and secure. Get the job done right with Gaupro today
+          Welcome to Gaupro, South Africa’s reliable marketplace for home services and repairs. Connect with local builders, electricians, and plumbers. Compare prices, read verified reviews, and receive up to 3 competitive quotes from trusted experts in your area.
         </p>
         
         <HomepageQuoteForm />
