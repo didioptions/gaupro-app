@@ -25,6 +25,8 @@ const Testimonials = dynamic(() => import('@/components/home/testimonials'), {
 });
 
 export const metadata: Metadata = {
+  title: 'Gaupro | Find Trusted Pros for Any Project in South Africa',
+  description: 'Gaupro connects you with vetted local service professionals across South Africa. Get up to 3 quotes for plumbing, electrical, building, and more.',
   alternates: {
     canonical: 'https://www.gaupro.co.za/',
   },

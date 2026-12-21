@@ -96,7 +96,7 @@ const howItWorksSteps = [
     {
         icon: <MessageSquare className="h-8 w-8 text-primary"/>,
         title: "Connect with Verified Clients",
-        description: "Receive up to 3 competitive quotes worth of leads."
+        description: "Receive up to 3 quotes worth of leads."
     },
     {
         icon: <Handshake className="h-8 w-8 text-primary"/>,

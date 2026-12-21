@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: '%s | Gaupro'
   },
   description:
-    'Gaupro connects you with vetted local service professionals across South Africa. Get free quotes for plumbing, electrical, building, and more.',
+    'Gaupro connects you with vetted local service professionals across South Africa. Get up to 3 quotes for plumbing, electrical, building, and more.',
   icons: {
     icon: [
       { url: 'https://firebasestorage.googleapis.com/v0/b/joburgrubbleremoval.firebasestorage.app/o/gaupro.png?alt=media&token=1fdc1b7f-9f12-4cb4-b000-83d450a2a0ea', type: 'image/png', sizes: '512x512' },

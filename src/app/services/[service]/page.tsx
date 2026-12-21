@@ -33,7 +33,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const s = getPluralServiceLabel(service);
   const l = getLocationLabel(location);
   
-  // Clean branding handling: layout.tsx appends "| Gaupro" automatically via template.
+  // Root layout handles "| Gaupro" automatically. We provide a descriptive, keyword-rich prefix.
   const title = `${s} in ${l} | Compare Trusted Pros`;
   const description = getMetaDescription(service, l);
 

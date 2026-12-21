@@ -32,7 +32,7 @@ const proBenefits = [
 export default function AboutUsPage() {
   return (
     <main className="flex-grow bg-background">
-      <div className="container mx-auto px-4 py-12 md:py-16">
+      <div className="container mx-auto px-4 hide py-12 md:py-16">
         <div className="max-w-4xl mx-auto space-y-12">
           <header className="text-center space-y-4">
             <h1 className="text-3xl md:text-4xl tracking-tight">About Gaupro - South Africa's Service Professional Marketplace</h1>

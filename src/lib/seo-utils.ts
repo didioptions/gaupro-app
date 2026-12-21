@@ -68,8 +68,8 @@ export function getMetaDescription(serviceSlug: string, locationName: string) {
   
   const customDescriptions: Record<string, string> = {
     'rubble-removal': `Looking for reliable rubble removal in ${locationName}? Get up to 3 quotes for building waste, garden refuse, and site clearing. Legal dumping, 4-ton and 8-ton trucks available.`,
-    'tlb-hire': `Hire a TLB with a professional operator in ${locationName} for earthworks, digging, or site leveling. Compare up to 3 quotes from vetted plant hire companies today.`,
-    'swimming-pool-demolition': `Need to remove an old pool in ${locationName}? Get expert quotes for pool demolition, backfilling, and site restoration. Safe and efficient service from local pros.`,
+    'tlb-hire': `Hire a TLB with an operator for earthworks, digging, or site leveling in ${locationName}. Compare up to 3 quotes from vetted plant hire companies today.`,
+    'swimming-pool-demolition': `Need to remove an old pool in ${locationName}? Get expert quotes for pool demolition, backfilling, and site restoration. Safe and efficient service from vetted local pros.`,
     'site-clearance': `Professional site clearance in ${locationName}. From vegetation removal to bulk earthworks, connect with vetted contractors and get up to 3 free quotes.`,
     'demolition': `Structural demolition specialists in ${locationName}. Safe, controlled, and efficient removal of buildings and walls. Compare quotes from vetted local pros.`,
     'electrician': `Qualified electricians in ${locationName} for CoC certificates, repairs, and installations. Get up to 3 free quotes from vetted local experts.`,

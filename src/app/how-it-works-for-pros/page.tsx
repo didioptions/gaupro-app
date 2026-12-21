@@ -156,7 +156,7 @@ export default function HowItWorksForProsPage() {
             How Gaupro Works for Pros: Lead Generation for Service Businesses
           </h1>
           <p className="text-lg md:text-xl text-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-            Grow your business, find clients online, and build a trusted reputation. Gaupro connects South African contractors with up to 3 competitive quotes worth of leads every day.
+            Grow your business, find clients online, and build a trusted reputation. Gaupro connects South African contractors with up to 3 quotes worth of leads every day.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Button asChild size="lg" className="px-10 py-7 text-lg bg-red-600 hover:bg-red-700 h-auto">
@@ -278,7 +278,7 @@ export default function HowItWorksForProsPage() {
           <div className="container mx-auto px-4">
               <h2 className="text-3xl md:text-5xl font-normal mb-8">Ready to Get More Customers?</h2>
               <p className="text-xl opacity-90 mb-10 max-w-2xl mx-auto leading-relaxed">
-                  Join South African professionals winning work every day. Create your free profile and start receiving up to 3 competitive quotes worth of leads instantly.
+                  Join South African professionals winning work every day. Create your free profile and start receiving up to 3 quotes worth of leads instantly.
               </p>
               <div className="flex flex-col items-center gap-4">
                   <Button asChild size="lg" variant="secondary" className="px-12 py-8 text-2xl font-bold shadow-2xl hover:scale-105 transition-transform h-auto">

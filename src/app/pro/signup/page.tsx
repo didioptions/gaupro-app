@@ -300,7 +300,7 @@ export default function ProSignupPage() {
           <div className="container mx-auto px-4">
               <h2 className="text-4xl font-bold mb-4">Join South African Professionals</h2>
               <p className="text-xl opacity-90 mb-10 max-w-2xl mx-auto">
-                  Create your free Gaupro profile today and start receiving up to 3 competitive quotes worth of leads from people looking for trusted service providers near them.
+                  Create your free Gaupro profile today and start receiving up to 3 quotes worth of leads from people looking for trusted service providers near them.
               </p>
               <div className="space-y-4">
                   <Button asChild size="lg" variant="secondary" className="px-12 py-8 text-2xl font-bold shadow-2xl hover:scale-105 transition-transform">
