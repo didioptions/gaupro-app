@@ -73,7 +73,7 @@ export default function TopRubbleRemovalPage() {
                         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                             <li>Verified reviews from real South African clients</li>
                             <li>Reliable site clearing and responsible waste disposal</li>
-                            <li>High customer satisfaction with local rubble removal experts</li>
+                            <li>High customer satisfaction with local experts</li>
                             <li>View Top Rubble Removal Pros and get quotes</li>
                         </ul>
                     </div>
