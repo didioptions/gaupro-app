@@ -11,7 +11,7 @@ import { CategoryImages } from '@/lib/category-images';
 export default function TopCurtainsPage() {
   const proCategory = 'curtains';
   const pros = allProfessionals[proCategory] || [];
-  const topCompanies = pros.sort((a, b) => b.rating - a.rating).slice(0, 6);
+  const topCompanies = pros.sort((a, b) => b.rating - a.rating).slice(0, 5);
 
   const heroImage = CategoryImages.find(p => p.id === 'curtains-image');
 
