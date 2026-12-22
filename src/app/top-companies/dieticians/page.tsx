@@ -1,4 +1,3 @@
-
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { allProfessionals } from '@/lib/professionals-data';
@@ -72,7 +71,7 @@ export default function TopDieticiansPage() {
                     <div className="p-6 border rounded-lg bg-card">
                         <h3 className="mb-3 font-semibold text-foreground">Need Nutritional Advice?</h3>
                         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                            <li>{pros.reduce((acc, pro) => acc + pro.reviews, 0)}+ Reviews for dieticians</li>
+                            <li>{pros.reduce((acc, pro) => acc + (pro.reviews || 0), 0)}+ Reviews for dieticians</li>
                             <li>{pros.filter(p => p.rating >= 4).length * 10}+ Positive Reviews</li>
                             <li>Recently hired dieticians have been rated 4.8/5 stars by clients</li>
                             <li>View Top Dieticians today</li>
@@ -85,7 +84,7 @@ export default function TopDieticiansPage() {
                         </ul>
                     </div>
                     <div className="p-6 border rounded-lg bg-card text-center">
-                      <h3 className="text-lg font-semibold mb-4">Can't find the right dietician?</h3>
+                      <h3 className="text-lg font-semibold mb-4">Can&apos;t find the right dietician?</h3>
                       <p className="text-sm text-muted-foreground mb-4">Post your requirements and get quotes from available professionals in your area.</p>
                       <a href={`/post-request?service=${proCategory}`} className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
                         Get Free Quotes
