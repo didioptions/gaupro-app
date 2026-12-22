@@ -59,7 +59,7 @@ export default function TopAwningsPage() {
                     <ChevronRight className="h-4 w-4" />
                     <span className="font-medium text-foreground">Top Awning Companies</span>
                 </div>
-                <h2 className="text-3xl mt-1">Top Awning Companies in Gauteng</h2>
+                <h2 className="text-3xl mt-1">Top Alarm System Companies in Gauteng</h2>
             </div>
             <div className="grid lg:grid-cols-3 gap-12">
                 <div className="lg:col-span-2 space-y-6">
@@ -71,7 +71,7 @@ export default function TopAwningsPage() {
                     <div className="p-6 border rounded-lg bg-card">
                         <h3 className="mb-3 font-semibold text-foreground">Need an Awning?</h3>
                         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                            <li>{pros.reduce((acc, pro) => acc + pro.reviews, 0)}+ Reviews for awnings</li>
+                            <li>{pros.reduce((acc, pro) => acc + (pro.reviews || 0), 0)}+ Reviews for awnings</li>
                             <li>{pros.filter(p => p.rating >= 4).length * 15}+ Positive Reviews</li>
                             <li>Recently hired Pros have been rated 4.9/5 stars by customers</li>
                             <li>View Top Awning Companies today</li>
