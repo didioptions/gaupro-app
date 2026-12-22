@@ -45,7 +45,7 @@ export default function TopHighPressureCleaningPage() {
                 <div className="hidden md:block">
                   <h1 className="text-4xl md:text-5xl font-normal">Top High Pressure Cleaning Companies</h1>
                   <p className="mt-4 text-lg text-white/90">
-                      Restore your property's look with professional high pressure cleaning services.
+                      Restore your property&apos;s look with professional high pressure cleaning services.
                   </p>
                 </div>
                 <InlineQuoteForm service={proCategory} location="South Africa" />
@@ -72,7 +72,7 @@ export default function TopHighPressureCleaningPage() {
                     <div className="p-6 border rounded-lg bg-card">
                         <h3 className="mb-3 font-semibold text-foreground">Need High Pressure Cleaning?</h3>
                         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                            <li>{pros.reduce((acc, pro) => acc + pro.reviews, 0)}+ Reviews for high pressure cleaning</li>
+                            <li>{pros.reduce((acc, pro) => acc + (pro.reviews || 0), 0)}+ Reviews for high pressure cleaning</li>
                             <li>{pros.filter(p => p.rating >= 4).length * 20}+ Positive Reviews</li>
                             <li>Recently hired Pros have been rated 4.7/5 stars by customers</li>
                             <li>View Top High Pressure Cleaning Companies today</li>
@@ -85,7 +85,7 @@ export default function TopHighPressureCleaningPage() {
                         </ul>
                     </div>
                     <div className="p-6 border rounded-lg bg-card text-center">
-                      <h3 className="text-lg font-semibold mb-4">Can't find the right pro?</h3>
+                      <h3 className="text-lg font-semibold mb-4">Can&apos;t find the right pro?</h3>
                       <p className="text-sm text-muted-foreground mb-4">Let us do the work. Post a job request and get quotes from available professionals in your area.</p>
                       <a href={`/post-request?service=${proCategory}`} className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
                         Get Free Quotes

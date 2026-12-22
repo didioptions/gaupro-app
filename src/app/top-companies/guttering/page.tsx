@@ -85,7 +85,7 @@ export default function TopGutteringPage() {
                         </ul>
                     </div>
                     <div className="p-6 border rounded-lg bg-card text-center">
-                      <h3 className="text-lg font-semibold mb-4">Can't find the right pro?</h3>
+                      <h3 className="text-lg font-semibold mb-4">Can&apos;t find the right pro?</h3>
                       <p className="text-sm text-muted-foreground mb-4">Let us do the work. Post a job request and get quotes from available professionals in your area.</p>
                       <a href={`/post-request?service=${proCategory}`} className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
                         Get Free Quotes
