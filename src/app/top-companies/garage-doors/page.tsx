@@ -1,4 +1,3 @@
-
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { allProfessionals } from '@/lib/professionals-data';
@@ -43,7 +42,7 @@ export default function TopGarageDoorsPage() {
              <div className="absolute inset-0 bg-black/60" />
              <div className="relative container mx-auto px-4 grid md:grid-cols-2 items-center gap-8 text-left">
                 <div className="hidden md:block">
-                  <h1 className="text-4xl md:text-5xl font-normal">Top Garage Door Companies</h1>
+                  <h1 className="text-4xl md:text-5xl font-normal">Top Door Companies</h1>
                   <p className="mt-4 text-lg text-white/90">
                       Installation and repair of sectional, roll-up, and custom garage doors.
                   </p>
@@ -58,7 +57,7 @@ export default function TopGarageDoorsPage() {
                 <div className="flex items-center gap-1 text-sm text-muted-foreground">
                     <Link href="/" className="hover:text-primary">Gaupro</Link>
                     <ChevronRight className="h-4 w-4" />
-                    <span className="font-medium text-foreground">Top Garage Door Companies</span>
+                    <span className="font-medium text-foreground">Top Door Companies</span>
                 </div>
                 <h2 className="text-3xl mt-1">Top 5 Garage Door Companies in Gauteng</h2>
             </div>
