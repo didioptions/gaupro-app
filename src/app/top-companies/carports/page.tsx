@@ -71,7 +71,7 @@ export default function TopCarportsPage() {
                     <div className="p-6 border rounded-lg bg-card">
                         <h3 className="mb-3 font-semibold text-foreground">Need a Carport?</h3>
                         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                            <li>{pros.reduce((acc, pro) => acc + pro.reviews, 0)}+ Reviews for carports</li>
+                            <li>{pros.reduce((acc, pro) => acc + (pro.reviews || 0), 0)}+ Reviews for carports</li>
                             <li>{pros.filter(p => p.rating >= 4).length * 18}+ Positive Reviews</li>
                             <li>Recently hired Pros have been rated 4.8/5 stars by customers</li>
                             <li>View Top Carport Companies today</li>
