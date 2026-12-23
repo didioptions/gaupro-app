@@ -1,6 +1,3 @@
-
-
-
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { allProfessionals } from '@/lib/professionals-data';
@@ -47,7 +44,7 @@ export default function TopJumpingCastleHirePage() {
                 <div className="hidden md:block">
                   <h1 className="text-4xl md:text-5xl font-normal">Top Jumping Castle Hire Companies</h1>
                   <p className="mt-4 text-lg text-white/90">
-                      Fun and safe jumping castles for kids' parties and events.
+                      Fun and safe jumping castles for kids&apos; parties and events.
                   </p>
                 </div>
                 <InlineQuoteForm service={proCategory} location="South Africa" />
