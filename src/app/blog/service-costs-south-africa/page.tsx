@@ -16,11 +16,11 @@ export default function ServiceCostsPage() {
         <div className="container mx-auto px-4 py-12 md:py-16">
           <div className="max-w-3xl mx-auto prose lg:prose-lg prose-headings:font-normal prose-headings:text-foreground prose-a:text-primary hover:prose-a:underline">
             
-            <p>Wondering how much you should pay for a plumber, electrician, painter, or any other service provider in South Africa? You're not alone.</p>
+            <p>Wondering how much you should pay for a plumber, electrician, painter, or any other service provider in South Africa? You&apos;re not alone.</p>
             <p>Every day, thousands of South Africans search for pricing information before hiring professionals. The challenge? Costs vary dramatically based on location, complexity, provider experience, and dozens of other factors.</p>
-            <p><strong>That's why we created this comprehensive guide.</strong></p>
-            <p>Whether you're planning a home renovation, dealing with an emergency repair, or simply budgeting for regular maintenance, this guide gives you realistic pricing expectations for the most common services in South Africa.</p>
-            <p>We've researched current market rates, surveyed service providers, and analysed thousands of quotes submitted through <strong>Gaupro</strong> to bring you the most accurate and up-to-date pricing information available.</p>
+            <p><strong>That&apos;s why we created this comprehensive guide.</strong></p>
+            <p>Whether you&apos;re planning a home renovation, dealing with an emergency repair, or simply budgeting for regular maintenance, this guide gives you realistic pricing expectations for the most common services in South Africa.</p>
+            <p>We&apos;ve researched current market rates, surveyed service providers, and analysed thousands of quotes submitted through <strong>Gaupro</strong> to bring you the most accurate and up-to-date pricing information available.</p>
             
             <nav className="my-8 p-4 border rounded-lg bg-secondary/50">
               <h3 className="text-lg font-semibold mb-2">Table of Contents</h3>
@@ -50,7 +50,7 @@ export default function ServiceCostsPage() {
 
             <section id="how-to-use" className="scroll-mt-20">
               <h2 className="text-2xl">How to Use This Pricing Guide</h2>
-              <p>Before diving into specific costs, here's how to get the most value from this guide:</p>
+              <p>Before diving into specific costs, here&apos;s how to get the most value from this guide:</p>
               <h3>Understanding Price Ranges</h3>
               <p>We provide <strong>low</strong>, <strong>average</strong>, and <strong>high</strong> price ranges for each service:</p>
               <Table>
@@ -79,7 +79,7 @@ export default function ServiceCostsPage() {
 
             <section id="plumbing-costs" className="scroll-mt-20 pt-8">
               <h2 className="text-2xl">Plumbing Costs in South Africa</h2>
-              <p>Plumbing is one of the most frequently needed home services. Here's what you can expect to pay in 2024.</p>
+              <p>Plumbing is one of the most frequently needed home services. Here&apos;s what you can expect to pay in 2024.</p>
               <h3>Plumber Call-Out Fees</h3>
                 <Table>
                   <TableHeader><TableRow><TableHead>Time of Service</TableHead><TableHead>Low</TableHead><TableHead>Average</TableHead><TableHead>High</TableHead></TableRow></TableHeader>

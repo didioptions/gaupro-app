@@ -62,7 +62,7 @@ export default function WhyChooseGauproPage() {
             <section id="hiring-nightmare" className="scroll-mt-20">
               <h2 className='text-2xl'>The Hiring Nightmare Every South African Knows Too Well</h2>
               <p className="text-muted-foreground">
-                  Remember the last time you needed a plumber urgently? The frantic Google searches, endless phone calls, waiting for callbacks that never came, and the anxiety of not knowing if you're being overcharged? That's exactly why we created Gaupro.
+                  Remember the last time you needed a plumber urgently? The frantic Google searches, endless phone calls, waiting for callbacks that never came, and the anxiety of not knowing if you&apos;re being overcharged? That&apos;s exactly why we created Gaupro.
               </p>
               <Card className="my-8">
                   <CardContent className="p-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
@@ -96,14 +96,14 @@ export default function WhyChooseGauproPage() {
                       <p className="font-semibold text-foreground mb-3">The Traditional Struggle:</p>
                       <ul className="space-y-3">
                         <li className="flex items-start gap-2"><XCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">Hours of searching through classifieds and Facebook groups</span></li>
-                        <li className="flex items-start gap-2"><XCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">No verification - anyone can claim they're qualified</span></li>
+                        <li className="flex items-start gap-2"><XCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">No verification - anyone can claim they&apos;re qualified</span></li>
                         <li className="flex items-start gap-2"><XCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">Price mystery - quotes vary wildly with no transparency</span></li>
                         <li className="flex items-start gap-2"><XCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">Zero accountability - no reviews, no recourse</span></li>
                         <li className="flex items-start gap-2"><XCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">Safety concerns - inviting strangers with no background checks</span></li>
                         <li className="flex items-start gap-2"><XCircle className="h-5 w-5 text-red-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">Time wasted - waiting days for callbacks</span></li>
                       </ul>
                       <blockquote className="mt-6 border-l-4 border-red-300 pl-4 italic text-red-900/80">
-                        "I once spent an entire week trying to find an electrician. Made 15 calls, got 3 callbacks, 1 showed up, and the quote was ridiculous. Never again!"
+                        &quot;I once spent an entire week trying to find an electrician. Made 15 calls, got 3 callbacks, 1 showed up, and the quote was ridiculous. Never again!&quot;
                         <cite className="block not-italic mt-2 font-semibold">- Sarah from Sandton</cite>
                       </blockquote>
                     </CardContent>
@@ -112,7 +112,7 @@ export default function WhyChooseGauproPage() {
                   <Card className="bg-green-50/50 border-green-200">
                     <CardContent className="p-6">
                       <h3 className="text-xl font-semibold mb-4 text-green-800">The Gaupro Way (Smart Hiring) 🚀</h3>
-                      <p className="font-semibold text-foreground mb-3">Here's how Gaupro revolutionizes the process:</p>
+                      <p className="font-semibold text-foreground mb-3">Here&apos;s how Gaupro revolutionizes the process:</p>
                       <ul className="space-y-3">
                           <li className="flex items-start gap-2"><CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">Post once, reach hundreds of professionals</span></li>
                           <li className="flex items-start gap-2"><CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">Every professional is ID and credential checked</span></li>
@@ -122,8 +122,8 @@ export default function WhyChooseGauproPage() {
                           <li className="flex items-start gap-2"><CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" /> <span className="text-muted-foreground">Get responses within hours</span></li>
                       </ul>
                        <blockquote className="mt-6 border-l-4 border-green-300 pl-4 italic text-green-900/80">
-                        "Posted my electrical job at 9am, had 3 quotes by lunch, hired someone with 47 five-star reviews, job done perfectly by 5pm. Game-changer!"
-                        <cite className="block not-italic mt-2 font-semibold">- Sarah's Gaupro Experience</cite>
+                        &quot;Posted my electrical job at 9am, had 3 quotes by lunch, hired someone with 47 five-star reviews, job done perfectly by 5pm. Game-changer!&quot;
+                        <cite className="block not-italic mt-2 font-semibold">- Sarah&apos;s Gaupro Experience</cite>
                       </blockquote>
                     </CardContent>
                   </Card>
@@ -183,7 +183,7 @@ export default function WhyChooseGauproPage() {
                           <div className="text-4xl">1.</div>
                           <div>
                               <h3 className="text-xl font-semibold">Post Your Job</h3>
-                              <p>Tell us what you need. Add details and photos for more accurate quotes. It's free and takes 2 minutes.</p>
+                              <p>Tell us what you need. Add details and photos for more accurate quotes. It&apos;s free and takes 2 minutes.</p>
                           </div>
                       </div>
                       <div className="flex items-start gap-4">
@@ -209,7 +209,7 @@ export default function WhyChooseGauproPage() {
                       <AccordionItem value="item-1">
                           <AccordionTrigger>Is Gaupro really free for customers?</AccordionTrigger>
                           <AccordionContent>
-                          Yes! It's 100% free to post jobs and receive quotes. Professionals pay a small fee for leads.
+                          Yes! It&apos;s 100% free to post jobs and receive quotes. Professionals pay a small fee for leads.
                           </AccordionContent>
                       </AccordionItem>
                       <AccordionItem value="item-2">
@@ -235,7 +235,7 @@ export default function WhyChooseGauproPage() {
 
               <section className="text-center border-t pt-12 mt-12">
                   <h2 className="text-3xl">Ready to Experience the Gaupro Difference?</h2>
-                  <p className="mt-4 text-muted-foreground max-w-xl mx-auto">Join 50,000+ South Africans who've made the switch to smarter hiring.</p>
+                  <p className="mt-4 text-muted-foreground max-w-xl mx-auto">Join 50,000+ South Africans who&apos;ve made the switch to smarter hiring.</p>
                   <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
                       <Button asChild size="lg">
                           <Link href="/post-request">Post a Job Free - Takes 2 Minutes</Link>

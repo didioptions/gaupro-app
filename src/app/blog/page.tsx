@@ -79,7 +79,7 @@ export default function BlogPage() {
             Gaupro Community Blog
           </h1>
           <p className="mt-4 text-lg text-primary-foreground/80 max-w-2xl mx-auto">
-            Insights, advice, and stories from South Africa's professional marketplace.
+            Insights, advice, and stories from South Africa&apos;s professional marketplace.
           </p>
         </div>
       </section>

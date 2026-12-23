@@ -32,7 +32,7 @@ export default function SupportLocalPage() {
                 When you have a leaking pipe, a garden in need of landscaping, or a new business that needs a website, you face a choice: hire a massive international corporation or find a local professional in your neighborhood.
               </p>
               <p>
-                While the "big guys" have huge marketing budgets, the local pros on Gaupro have something more valuable: a direct connection to your community. Every time you hire a local professional, you aren't just ticking a task off your to-do list—you are fueling the South African economy.
+                While the &quot;big guys&quot; have huge marketing budgets, the local pros on Gaupro have something more valuable: a direct connection to your community. Every time you hire a local professional, you aren&apos;t just ticking a task off your to-do list—you are fueling the South African economy.
               </p>
               <p>
                 Here is why hiring local matters more than ever.
@@ -42,7 +42,7 @@ export default function SupportLocalPage() {
             <section id="multiplier-effect">
               <h2 className="text-2xl">1. The Multiplier Effect: Keeping Rands in the Community</h2>
               <p>
-                The "Multiplier Effect" is a powerful economic concept. When you hire a local plumber or electrician through Gaupro, that money doesn't disappear into a corporate bank account overseas.
+                The &quot;Multiplier Effect&quot; is a powerful economic concept. When you hire a local plumber or electrician through Gaupro, that money doesn&apos;t disappear into a corporate bank account overseas.
               </p>
               <p>Instead:</p>
               <ul>
@@ -71,7 +71,7 @@ export default function SupportLocalPage() {
                 Small and Medium Enterprises (SMEs) are the backbone of employment in South Africa. By using Gaupro to find vetted professionals, you are directly contributing to job security.
               </p>
               <p>
-                One home renovation project might seem small to you, but for a local contractor, it could be the reason they can afford to hire a new apprentice or keep their assistant employed. Your choice to "hire local" creates a ripple effect of employment across the country.
+                One home renovation project might seem small to you, but for a local contractor, it could be the reason they can afford to hire a new apprentice or keep their assistant employed. Your choice to &quot;hire local&quot; creates a ripple effect of employment across the country.
               </p>
             </section>
 
@@ -81,8 +81,8 @@ export default function SupportLocalPage() {
                 When a business is local, their reputation is their lifeblood. On Gaupro, you can see reviews from people in your own city. Because these pros live and work near you, they are more motivated to provide high-quality service.
               </p>
               <ul>
-                <li><strong>Faster Response Times:</strong> They are "near you," meaning less travel time and quicker fixes for emergencies.</li>
-                <li><strong>Local Expertise:</strong> A local gardener knows exactly which plants thrive in your province’s climate. A local builder understands the specific municipal building codes of your area.</li>
+                <li><strong>Faster Response Times:</strong> They are &quot;near you,&quot; meaning less travel time and quicker fixes for emergencies.</li>
+                <li><strong>Local Expertise:</strong> A local gardener knows exactly which plants thrive in your province&apos;s climate. A local builder understands the specific municipal building codes of your area.</li>
               </ul>
             </section>
 
@@ -99,7 +99,7 @@ export default function SupportLocalPage() {
             <section id="digital-evolution">
               <h2 className="text-2xl">4. Supporting the Digital Evolution of Local Talent</h2>
               <p>
-                Many of South Africa’s most talented professionals are masters of their craft—be it roofing, accounting, or tutoring—but they aren't always digital marketing experts.
+                Many of South Africa&apos;s most talented professionals are masters of their craft—be it roofing, accounting, or tutoring—but they aren&apos;t always digital marketing experts.
               </p>
               <p>
                 Gaupro bridges this gap. We give these local heroes a digital storefront to compete with the giants. When you use our platform, you are helping a traditional business thrive in the modern economy. You are ensuring that the best talent gets found, regardless of how big their advertising budget is.
@@ -119,7 +119,7 @@ export default function SupportLocalPage() {
             <section id="conclusion" className="text-center border-t pt-12 mt-12">
               <h2 className="text-2xl">Conclusion: Make Your Next Project Count</h2>
               <p>
-                The next time you need a service, don’t just "search" for anyone—find a local partner. By choosing a pro on Gaupro, you are investing in a neighbor, supporting a family, and building a stronger, more resilient South Africa.
+                The next time you need a service, don&apos;t just &quot;search&quot; for anyone—find a local partner. By choosing a pro on Gaupro, you are investing in a neighbor, supporting a family, and building a stronger, more resilient South Africa.
               </p>
               <div className="mt-8">
                 <h3 className="text-xl font-semibold">Ready to find a trusted pro?</h3>

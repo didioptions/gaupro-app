@@ -61,7 +61,7 @@ export default function HowGauproWorksPostPage() {
             
             <Card className="my-8 bg-blue-50 border-blue-200">
               <CardContent className="p-6">
-                <p className="font-bold text-lg">Quick Answer: <span className="font-normal">Gaupro connects you with verified service providers in just 3 steps: Post your job (2 minutes) → Receive up to 3 quotes → Hire with confidence. It's 100% free for customers.</span></p>
+                <p className="font-bold text-lg">Quick Answer: <span className="font-normal">Gaupro connects you with verified service providers in just 3 steps: Post your job (2 minutes) → Receive up to 3 quotes → Hire with confidence. It&apos;s 100% free for customers.</span></p>
               </CardContent>
             </Card>
 
@@ -77,8 +77,8 @@ export default function HowGauproWorksPostPage() {
             </div>
 
             <section id="what-is-gaupro" className="scroll-mt-20">
-              <h2>What is Gaupro? South Africa's Leading Service Marketplace</h2>
-              <p>Gaupro.co.za is South Africa's fastest-growing platform connecting customers with trusted service professionals. Whether you need an emergency plumber in Johannesburg, a reliable electrician in Cape Town, or a painter in Durban, Gaupro simplifies finding quality service providers across SA.</p>
+              <h2>What is Gaupro? South Africa&apos;s Leading Service Marketplace</h2>
+              <p>Gaupro.co.za is South Africa&apos;s fastest-growing platform connecting customers with trusted service professionals. Whether you need an emergency plumber in Johannesburg, a reliable electrician in Cape Town, or a painter in Durban, Gaupro simplifies finding quality service providers across SA.</p>
               <h3>Gaupro by the Numbers (2024):</h3>
               <GauproByTheNumbers />
             </section>
@@ -101,17 +101,17 @@ export default function HowGauproWorksPostPage() {
                 <Link href="#"><Image src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width={180} height={67} /></Link>
                 <Link href="#"><Image src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width={160} height={54} /></Link>
               </div>
-              <p>Click the prominent "Post a Job" button (it's 100% FREE)</p>
+              <p>Click the prominent &quot;Post a Job&quot; button (it&apos;s 100% FREE)</p>
               <p>Select your service category from 500+ options:</p>
               <ServiceCategoriesGrid />
               <p>Answer quick questions about your specific needs, add photos for more accurate quotes (optional but recommended), and click submit - your job goes live instantly!</p>
-              <h3>What Makes Gaupro's Job Posting Special:</h3>
+              <h3>What Makes Gaupro&apos;s Job Posting Special:</h3>
               <FeatureComparisonTable />
             </section>
 
             <section id="step-2" className="scroll-mt-20 pt-8">
               <h2>Step 2: Receive & Compare Multiple Quotes on Gaupro Platform</h2>
-              <p>Within hours of posting on Gaupro.co.za, you'll receive up to 3 competitive quotes from interested professionals. We limit responses to 3 pros to keep the process manageable and avoid overwhelming you. You get detailed professional profiles including verification badges, experience, job history, reviews, and portfolios.</p>
+              <p>Within hours of posting on Gaupro.co.za, you&apos;ll receive up to 3 competitive quotes from interested professionals. We limit responses to 3 pros to keep the process manageable and avoid overwhelming you. You get detailed professional profiles including verification badges, experience, job history, reviews, and portfolios.</p>
               <div className="my-6">
                   <Image 
                       src="https://firebasestorage.googleapis.com/v0/b/studio-5618869838-18486.firebasestorage.app/o/Receive%20%26%20Compare.jpg?alt=media&token=0e9a16e3-521d-486d-ad30-d0a9e6616637"
@@ -122,13 +122,13 @@ export default function HowGauproWorksPostPage() {
                       data-ai-hint="dashboard quotes"
                   />
               </div>
-              <h3>Gaupro's Advanced Comparison Tools:</h3>
+              <h3>Gaupro&apos;s Advanced Comparison Tools:</h3>
               <p>Our platform offers a side-by-side quote comparison dashboard, smart filtering options, and secure communication features to help you make the best choice.</p>
             </section>
 
             <section id="step-3" className="scroll-mt-20 pt-8">
-              <h2>Step 3: Hire with Confidence Through Gaupro's Secure Platform</h2>
-              <p>Once you've chosen your pro, click "Accept Quote" on the platform. Your information is exchanged securely, and you can arrange service details directly. After the job, you can rate and review your experience to help others in the community.</p>
+              <h2>Step 3: Hire with Confidence Through Gaupro&apos;s Secure Platform</h2>
+              <p>Once you&apos;ve chosen your pro, click &quot;Accept Quote&quot; on the platform. Your information is exchanged securely, and you can arrange service details directly. After the job, you can rate and review your experience to help others in the community.</p>
               <div className="my-6">
                   <Image 
                       src="https://firebasestorage.googleapis.com/v0/b/studio-5618869838-18486.firebasestorage.app/o/Hire%20with%20Confidence%20Through%20Gaupro.jpg?alt=media&token=011295c6-b91f-4962-8ba9-02a34b285ced"
@@ -139,7 +139,7 @@ export default function HowGauproWorksPostPage() {
                       data-ai-hint="security shield handshake"
                   />
               </div>
-                <p className="text-sm p-4 bg-yellow-100 border border-yellow-200 rounded-md">⚠️ Important: Gaupro never requests payment upfront. We're a free connection platform. You pay your chosen professional directly.</p>
+                <p className="text-sm p-4 bg-yellow-100 border border-yellow-200 rounded-md">⚠️ Important: Gaupro never requests payment upfront. We&apos;re a free connection platform. You pay your chosen professional directly.</p>
             </section>
 
             <section id="faq" className="scroll-mt-20 pt-8">
@@ -153,7 +153,7 @@ export default function HowGauproWorksPostPage() {
             </section>
 
             <section id="cta" className="scroll-mt-20 pt-12 text-center">
-              <h2>Start Using Gaupro Today - It's Free!</h2>
+              <h2>Start Using Gaupro Today - It&apos;s Free!</h2>
               <p>Ready to find your perfect service provider?</p>
               <div className="my-6">
                   <Image 

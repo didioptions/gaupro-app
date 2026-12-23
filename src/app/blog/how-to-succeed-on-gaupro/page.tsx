@@ -95,7 +95,7 @@ export default function HowToSucceedPage() {
               
               <section>
                   <h2 className="text-2xl font-normal">The Gaupro Success Formula: What Top Earners Do Differently</h2>
-                  <p className="text-muted-foreground">We analyzed over 500 of our most successful professionals—those consistently earning over R50,000 per month. The secret isn't magic; it's a repeatable formula. Here are the four pillars of their success on Gaupro.</p>
+                  <p className="text-muted-foreground">We analyzed over 500 of our most successful professionals—those consistently earning over R50,000 per month. The secret isn&apos;t magic; it&apos;s a repeatable formula. Here are the four pillars of their success on Gaupro.</p>
                     <div className="grid md:grid-cols-2 gap-8 my-8 not-prose">
                       {successStrategies.map((strategy, index) => (
                           <Card key={index} className="flex flex-col">
