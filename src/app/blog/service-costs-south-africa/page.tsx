@@ -16,7 +16,7 @@ export default function ServiceCostsPage() {
         <div className="container mx-auto px-4 py-12 md:py-16">
           <div className="max-w-3xl mx-auto prose lg:prose-lg prose-headings:font-normal prose-headings:text-foreground prose-a:text-primary hover:prose-a:underline">
             
-            <p>Wondering how much you should pay for a plumber, electrician, painter, or any other service provider in South Africa? You&apos;re not alone.</p>
+            <p>Wondering how much you&apos;ll pay for a plumber, electrician, painter, or any other service provider in South Africa? You&apos;re not alone.</p>
             <p>Every day, thousands of South Africans search for pricing information before hiring professionals. The challenge? Costs vary dramatically based on location, complexity, provider experience, and dozens of other factors.</p>
             <p><strong>That&apos;s why we created this comprehensive guide.</strong></p>
             <p>Whether you&apos;re planning a home renovation, dealing with an emergency repair, or simply budgeting for regular maintenance, this guide gives you realistic pricing expectations for the most common services in South Africa.</p>
@@ -147,7 +147,7 @@ export default function ServiceCostsPage() {
               </Table>
               <h3>Exterior Painting Costs</h3>
               <Table>
-                  <TableHeader><TableRow><TableHead>Property Size</TableHead><TableHead>Low</TableHead><TableHead>Average</TableHead><TableHead>High</TableHead></TableRow></TableHeader>
+                  <TableHeader><TableRow><TableHead>Property Size</TableHead><TableHead>Low</TableHead><TableHead>Average</TableHead><TableHead>High</TableHead></TableHeader>
                   <TableBody>
                       <TableRow><TableCell><strong>Small house (under 150m²)</strong></TableCell><TableCell>R15,000</TableCell><TableCell>R28,000</TableCell><TableCell>R45,000</TableCell></TableRow>
                       <TableRow><TableCell><strong>Medium house (150-250m²)</strong></TableCell><TableCell>R25,000</TableCell><TableCell>R45,000</TableCell><TableCell>R75,000</TableCell></TableRow>
