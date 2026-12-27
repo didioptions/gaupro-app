@@ -147,7 +147,7 @@ export default function ServiceCostsPage() {
               </Table>
               <h3>Exterior Painting Costs</h3>
               <Table>
-                  <TableHeader><TableRow><TableHead>Property Size</TableHead><TableHead>Low</TableHead><TableHead>Average</TableHead><TableHead>High</TableHead></TableHeader>
+                  <TableHeader><TableRow><TableHead>Property Size</TableHead><TableHead>Low</TableHead><TableHead>Average</TableHead><TableHead>High</TableHead></TableRow></TableHeader>
                   <TableBody>
                       <TableRow><TableCell><strong>Small house (under 150m²)</strong></TableCell><TableCell>R15,000</TableCell><TableCell>R28,000</TableCell><TableCell>R45,000</TableCell></TableRow>
                       <TableRow><TableCell><strong>Medium house (150-250m²)</strong></TableCell><TableCell>R25,000</TableCell><TableCell>R45,000</TableCell><TableCell>R75,000</TableCell></TableRow>
