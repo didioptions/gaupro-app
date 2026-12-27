@@ -117,7 +117,7 @@ export default function ProSuccessStoriesPage() {
                   Discover how local professionals across South Africa are growing their businesses through Gaupro. From electricians and plumbers to designers and consultants, Gaupro helps experts reach more clients, build credibility, and manage their reputation online.
               </p>
               <p>
-                  Whether you’re a small business owner or an independent professional, Gaupro gives you the tools to showcase your skills, connect with real clients, and grow your brand — all in one powerful platform.
+                  Whether you&apos;re a small business owner or an independent professional, Gaupro gives you the tools to showcase your skills, connect with real clients, and grow your brand — all in one powerful platform.
               </p>
           </div>
         </header>
@@ -201,7 +201,7 @@ export default function ProSuccessStoriesPage() {
                   Gaupro is the platform for South African professionals who want steady work, reliable clients, and growth opportunities.
               </p>
               <p className="mt-4 max-w-2xl mx-auto text-primary-foreground/80">
-                  Don’t wait — showcase your skills, attract clients, and build your business now.
+                  Don&apos;t wait — showcase your skills, attract clients, and build your business now.
               </p>
               <Button asChild size="lg" className="mt-8 bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-6 text-lg">
                   <Link href="/pro/register">Join Now</Link>

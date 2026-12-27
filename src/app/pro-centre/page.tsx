@@ -342,7 +342,6 @@ export default function ProCentrePage() {
                             <p className="text-sm opacity-80 italic">🔒 No credit card required. No monthly fees. Start for free.</p>
                         </div>
                     </div>
-                    {/* Decorative background element */}
                     <div className="absolute top-0 right-0 -mr-20 -mt-20 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
                     <div className="absolute bottom-0 left-0 -ml-20 -mb-20 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
                 </section>

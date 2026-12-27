@@ -96,7 +96,7 @@ function WriteReviewContent() {
         });
         router.push(`/pro/${proId}`);
     } catch (error: any) {
-        console.error("Submission failed:", error);
+        console.error("Review submission failed:", error);
         setFirebaseError({
           code: error.code || 'unknown',
           message: error.message || 'An unexpected error occurred.'
