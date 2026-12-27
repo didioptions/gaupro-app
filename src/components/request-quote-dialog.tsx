@@ -498,7 +498,7 @@ export function RequestQuoteDialog({ children, service, initialStep = 0, initial
               <AlertDialogHeader>
                   <AlertDialogTitle>Are you sure you want to cancel the request?</AlertDialogTitle>
                   <AlertDialogDescription>
-                      Don't stop now. You're {Math.round(progress)}% done with your request.
+                      Don&apos;t stop now. You&apos;re {Math.round(progress)}% done with your request.
                   </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
