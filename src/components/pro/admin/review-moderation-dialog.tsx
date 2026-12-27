@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -155,7 +154,7 @@ export function ReviewModerationDialog({ review, children }: ReviewModerationDia
                     ))}
                   </div>
               </div>
-              <p className="italic text-foreground text-sm">"{review.comment}"</p>
+              <p className="italic text-foreground text-sm">&quot;{review.comment}&quot;</p>
               <div className="mt-4 flex flex-wrap gap-2">
                  <Badge variant="outline" className="text-[10px]">PRO ID: {review.proUid.substring(0,8)}...</Badge>
                  {review.fraudScore > 50 && (

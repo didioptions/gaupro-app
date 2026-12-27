@@ -193,7 +193,7 @@ export default function VerificationPage() {
                 </div>
                 <div>
                     <h4 className="font-semibold">How is this badge displayed to customers?</h4>
-                    <p className="text-muted-foreground">The "Pro Verified" badge will appear as a checkmark next to your company name. It will also appear in emails that are sent to your customers.</p>
+                    <p className="text-muted-foreground">The &quot;Pro Verified&quot; badge will appear as a checkmark next to your company name. It will also appear in emails that are sent to your customers.</p>
                 </div>
                 <Card className="bg-secondary/50">
                     <CardHeader>

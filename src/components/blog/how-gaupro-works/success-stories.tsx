@@ -1,4 +1,3 @@
-
 'use client';
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
@@ -19,7 +18,7 @@ export default function SuccessStories() {
               className="rounded-full mx-auto mb-3"
               data-ai-hint="person photo"
             />
-            <blockquote className="text-sm italic text-muted-foreground">"{story.quote}"</blockquote>
+            <blockquote className="text-sm italic text-muted-foreground">&quot;{story.quote}&quot;</blockquote>
             <div className="flex justify-center mt-2">
                 {[...Array(5)].map((_,i) => <Star key={i} className="h-4 w-4 text-yellow-400 fill-yellow-400" />)}
             </div>

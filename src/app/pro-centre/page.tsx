@@ -282,7 +282,7 @@ export default function ProCentrePage() {
                         <Card className="shadow-xl">
                             <CardHeader className="bg-primary text-primary-foreground">
                                 <CardTitle>Professional Support Centre</CardTitle>
-                                <p className="text-xs opacity-90">We're here to help your business succeed.</p>
+                                <p className="text-xs opacity-90">We&apos;re here to help your business succeed.</p>
                             </CardHeader>
                             <CardContent className="p-6 space-y-4">
                                 {[
@@ -333,7 +333,7 @@ export default function ProCentrePage() {
                     <div className="relative z-10">
                         <h2 className="text-3xl md:text-5xl font-bold mb-6">Ready to Scale Your Business?</h2>
                         <p className="text-lg md:text-xl opacity-90 max-w-2xl mx-auto mb-10 leading-relaxed">
-                            Join professionals across South Africa winning work through Gaupro. Whether you're in Johannesburg or Cape Town, we connect you with the customers you need.
+                            Join professionals across South Africa winning work through Gaupro. Whether you&apos;re in Johannesburg or Cape Town, we connect you with the customers you need.
                         </p>
                         <div className="flex flex-col items-center gap-4">
                             <Button asChild size="lg" className="h-16 px-12 text-2xl font-bold bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg transform hover:scale-105 transition-all">

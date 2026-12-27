@@ -115,7 +115,7 @@ function WriteReviewContent() {
                 <CardTitle className="text-2xl font-bold">Professional Not Found</CardTitle>
             </CardHeader>
             <CardContent className="text-center space-y-4">
-                <p className="text-muted-foreground">We couldn't find the professional you're trying to review.</p>
+                <p className="text-muted-foreground">We couldn&apos;t find the professional you&apos;re trying to review.</p>
                 <Button onClick={() => router.push('/')} className="mt-4">Return Home</Button>
             </CardContent>
         </Card>

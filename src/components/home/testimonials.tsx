@@ -1,4 +1,3 @@
-
 'use client';
 import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
@@ -60,7 +59,7 @@ export default function Testimonials() {
                         <div className="flex gap-1 mb-4">
                           {[...Array(5)].map((_, i) => <Star key={i} className="h-5 w-5 text-accent fill-accent" />)}
                         </div>
-                        <blockquote className="text-muted-foreground italic mb-6">"{testimonial.quote}"</blockquote>
+                        <blockquote className="text-muted-foreground italic mb-6">&quot;{testimonial.quote}&quot;</blockquote>
                       </div>
                       <div className="flex items-center gap-4">
                         <Image

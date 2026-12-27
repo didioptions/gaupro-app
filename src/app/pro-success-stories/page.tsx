@@ -174,7 +174,7 @@ export default function ProSuccessStoriesPage() {
                                   className="rounded-full mb-4"
                                   data-ai-hint="professional portrait"
                               />
-                              <blockquote className="italic text-foreground mb-4 flex-grow">"{testimonial.quote}"</blockquote>
+                              <blockquote className="italic text-foreground mb-4 flex-grow">&quot;{testimonial.quote}&quot;</blockquote>
                               <p className="font-semibold text-sm">{testimonial.author}</p>
                           </CardContent>
                       </Card>

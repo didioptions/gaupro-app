@@ -29,7 +29,7 @@ export default function CookieConsentBanner() {
   return (
     <div className="fixed bottom-0 left-0 right-0 bg-gray-900 text-white p-4 flex items-center justify-center gap-4 z-[100]">
       <p className="text-sm text-white">
-        By using this site you agree to Gaupro's use of cookies to give you a personalised experience. Please read the{' '}
+        By using this site you agree to Gaupro&apos;s use of cookies to give you a personalised experience. Please read the{' '}
         <Link href="/cookie-policy" className="underline text-primary hover:text-primary/80">
           cookie policy
         </Link>{' '}
