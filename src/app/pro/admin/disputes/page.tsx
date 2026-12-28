@@ -168,7 +168,7 @@ export default function LeadDisputeAdminPage() {
                   placeholder="Filter disputes..." 
                   className="pl-9 h-9"
                   value={searchTerm}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
             </div>
