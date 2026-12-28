@@ -59,7 +59,13 @@ export default function FindProPage() {
 
     try {
       const result = await matchServiceRequestsWithProfessionals(input);
-      setMatchedPros(result);
+      // Filter for high-quality matches (Score >= 70) and ensure scores are valid numbers
+      const qualityMatches = (result || []).filter(m => 
+        typeof m.matchScore === 'number' && 
+        isFinite(m.matchScore) && 
+        m.matchScore >= 70
+      );
+      setMatchedPros(qualityMatches);
     } catch (err) {
       console.error('AI matching failed:', err);
       setError('Sorry, something went wrong while finding matches. Please try again.');
@@ -158,11 +164,11 @@ export default function FindProPage() {
                   })
                 ) : (
                   <Card>
-                    <CardContent className="p-6 text-center">
+                    <CardContent className="p-10 text-center">
                       <p className="text-lg text-muted-foreground">
                         Our AI couldn&apos;t find a strong match based on your request.
                       </p>
-                      <p className="mt-2">Try adding more details to your job description for better results.</p>
+                      <p className="mt-2 text-sm">Try adding more details to your job description or widening your search area for better results.</p>
                     </CardContent>
                   </Card>
                 )}
