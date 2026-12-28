@@ -66,7 +66,7 @@ export default function ServicePageClient({ params, searchParams }: ServicePageC
 
         let filtered = allProsFromFirestore.filter((pro) => {
           const proCategory = (pro.serviceCategory || '').toLowerCase();
-          const proTags = (pro.tags || []).map(t => t.toLowerCase());
+          const proTags = (pro.tags || []).map((t: string) => t.toLowerCase());
 
           // 2. Perform strict equality matching against approved labels only
           const isPrimaryMatch = proCategory !== '' && (
@@ -75,7 +75,7 @@ export default function ServicePageClient({ params, searchParams }: ServicePageC
               proCategory === targetSingular
           );
           
-          const isTagMatch = proTags.some(t => 
+          const isTagMatch = proTags.some((t: string) => 
               t === targetLabel || 
               t === targetPlural || 
               t === targetSingular
