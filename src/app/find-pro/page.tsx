@@ -160,7 +160,7 @@ export default function FindProPage() {
                   <Card>
                     <CardContent className="p-6 text-center">
                       <p className="text-lg text-muted-foreground">
-                        Our AI couldn't find a strong match based on your request.
+                        Our AI couldn&apos;t find a strong match based on your request.
                       </p>
                       <p className="mt-2">Try adding more details to your job description for better results.</p>
                     </CardContent>

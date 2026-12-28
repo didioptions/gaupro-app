@@ -17,10 +17,10 @@ export default function ProPartnershipPage() {
         <div className="container mx-auto px-4">
           <BadgeCheck className="h-16 w-16 mx-auto mb-6 text-accent animate-pulse" />
           <h1 className="text-4xl md:text-6xl font-bold mb-6 max-w-4xl mx-auto leading-tight">
-            You’re Invited: Join Gaupro as a Verified Pro
+            You&apos;re Invited: Join Gaupro as a Verified Pro
           </h1>
           <p className="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto mb-10 leading-relaxed">
-            We’re expanding our network and inviting top-rated businesses in your area to partner with South Africa’s fastest-growing service marketplace.
+            We&apos;re expanding our network and inviting top-rated businesses in your area to partner with South Africa&apos;s fastest-growing service marketplace.
           </p>
         </div>
       </section>
@@ -33,7 +33,7 @@ export default function ProPartnershipPage() {
               <div>
                 <h2 className="text-3xl font-bold mb-6">A Trusted Partnership</h2>
                 <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                  Gaupro is a dedicated South African platform designed to connect high-quality local professionals with customers who are ready to hire. We’ve identified your business as a top performer, and we’d love to have you on board.
+                  Gaupro is a dedicated South African platform designed to connect high-quality local professionals with customers who are ready to hire. We&apos;ve identified your business as a top performer, and we&apos;d love to have you on board.
                 </p>
               </div>
               
@@ -82,7 +82,7 @@ export default function ProPartnershipPage() {
                     <span>Premium Partner Spotlight</span>
                   </div>
                   <p className="text-sm text-gray-700 italic leading-relaxed">
-                    "Gaupro has streamlined our lead acquisition. The Verified Pro status immediately set us apart from competitors, and we've seen a significant increase in inquiries since joining."
+                    &quot;Gaupro has streamlined our lead acquisition. The Verified Pro status immediately set us apart from competitors, and we&apos;ve seen a significant increase in inquiries since joining.&quot;
                   </p>
                   <p className="text-xs font-bold mt-3 uppercase tracking-wider text-muted-foreground">— Service Partner, Sandton</p>
                 </div>

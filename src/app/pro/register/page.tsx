@@ -240,7 +240,7 @@ export default function ProRegisterPage() {
           <Card className="grid md:grid-cols-2 overflow-hidden shadow-lg border-0">
             <div className="hidden md:flex flex-col items-center justify-center bg-card p-10 text-center border-r">
               <div className="mb-6"><Logo /></div>
-              <p className="text-muted-foreground text-lg mb-8">You want new customers fast. So we made it easy and it's free.</p>
+              <p className="text-muted-foreground text-lg mb-8">You want new customers fast. So we made it easy and it&apos;s free.</p>
               
               <div className="w-full space-y-4">
                   <div className="bg-[#25D366]/5 border border-[#25D366]/20 p-6 rounded-2xl text-left">
@@ -317,7 +317,7 @@ export default function ProRegisterPage() {
                     render={({ field }) => (
                       <FormItem>
                         <FormControl><Input placeholder="Your Cell Phone Number" {...field} className="h-12"/></FormControl>
-                        <FormDescription className="text-xs">We'll use this to send you lead notifications.</FormDescription>
+                        <FormDescription className="text-xs">We&apos;ll use this to send you lead notifications.</FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}

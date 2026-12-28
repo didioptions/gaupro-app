@@ -39,7 +39,7 @@ export default function SeedDataViewerPage() {
     }
 
     if (!profiles || profiles.length === 0) {
-      return <p className="text-center text-muted-foreground">No data found in the 'professionalProfiles' collection.</p>;
+      return <p className="text-center text-muted-foreground">No data found in the &apos;professionalProfiles&apos; collection.</p>;
     }
 
     return (
@@ -71,7 +71,7 @@ export default function SeedDataViewerPage() {
       <div className="container mx-auto px-4 max-w-6xl">
         <h1 className="text-3xl md:text-4xl font-normal mb-8 text-center">Firestore Data Viewer</h1>
         <p className="text-center text-muted-foreground mb-8">
-          This page displays the current data from your 'professionalProfiles' collection in Firestore. This is a read-only view to help you verify your data.
+          This page displays the current data from your &apos;professionalProfiles&apos; collection in Firestore. This is a read-only view to help you verify your data.
         </p>
         <Card>
           <CardHeader>

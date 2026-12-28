@@ -488,7 +488,7 @@ export default function WhatsAppNotificationsPage() {
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground space-y-3 leading-relaxed">
                     <p>• <strong>3-Pro Limit:</strong> Once a lead has 3 professional responses, it is automatically closed to additional unlocks.</p>
-                    <p>• <strong>Status Receipt:</strong> Use the "Confirm Sent" button to track outreach success. Note that real-time "Read" receipts are only available on the paid Business API.</p>
+                    <p>• <strong>Status Receipt:</strong> Use the &quot;Confirm Sent&quot; button to track outreach success. Note that real-time &quot;Read&quot; receipts are only available on the paid Business API.</p>
                 </CardContent>
             </Card>
         </section>

@@ -168,7 +168,7 @@ export default function LeadDisputeAdminPage() {
                   placeholder="Filter disputes..." 
                   className="pl-9 h-9"
                   value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
             </div>
@@ -198,7 +198,7 @@ export default function LeadDisputeAdminPage() {
                       </TableCell>
                       <TableCell>
                         <p className="text-sm font-medium">{dispute.reason}</p>
-                        <p className="text-xs text-muted-foreground italic mt-1">"{dispute.details}"</p>
+                        <p className="text-xs text-muted-foreground italic mt-1">&quot;{dispute.details}&quot;</p>
                       </TableCell>
                       <TableCell>
                         <p className="text-xs font-mono">{dispute.proUid.substring(0,8)}...</p>

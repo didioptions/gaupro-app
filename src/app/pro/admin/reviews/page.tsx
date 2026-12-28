@@ -214,7 +214,7 @@ export default function ReviewModerationPage() {
                             </div>
                           </TableCell>
                           <TableCell>
-                            <p className="text-sm line-clamp-2 italic">"{review.comment}"</p>
+                            <p className="text-sm line-clamp-2 italic">&quot;{review.comment}&quot;</p>
                           </TableCell>
                           <TableCell>
                              <p className="text-xs font-semibold">{review.proName || 'Unknown Pro'}</p>

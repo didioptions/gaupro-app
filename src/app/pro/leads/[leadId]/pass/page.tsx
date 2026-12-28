@@ -67,12 +67,12 @@ export default function PassLeadPage() {
            </div>
            <CardTitle>Preference Saved</CardTitle>
            <CardDescription>
-             You've passed on lead <strong>#{leadId.substring(0,6)}</strong>. No credits were used.
+             You&apos;ve passed on lead <strong>#{leadId.substring(0,6)}</strong>. No credits were used.
            </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
            <p className="text-sm text-muted-foreground">
-             Passing on leads helps us better understand what kind of work you're looking for.
+             Passing on leads helps us better understand what kind of work you&apos;re looking for.
            </p>
            <Button onClick={() => router.push('/browse-quotes')} className="w-full">
              Browse Other Leads

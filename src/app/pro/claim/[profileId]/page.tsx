@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -85,7 +84,7 @@ export default function ClaimBusinessPage() {
               <div className="mt-10 p-6 bg-blue-50 border border-blue-100 rounded-2xl flex gap-4">
                 <ShieldCheck className="h-6 w-6 text-blue-600 shrink-0" />
                 <div className="text-sm text-blue-900 font-medium leading-relaxed">
-                  Once claimed, you will be able to update your contact details, respond to customer reviews, and see detailed lead analytics. <strong>This business will also receive a "Claimed & Verified" trust badge.</strong>
+                  Once claimed, you will be able to update your contact details, respond to customer reviews, and see detailed lead analytics. <strong>This business will also receive a &quot;Claimed &amp; Verified&quot; trust badge.</strong>
                 </div>
               </div>
             </CardContent>
@@ -93,7 +92,7 @@ export default function ClaimBusinessPage() {
 
           <section className="text-center space-y-4">
              <Button asChild size="lg" className="w-full h-14 text-lg font-bold shadow-lg">
-                <Link href="/pro/register">I'm the owner - Create my account</Link>
+                <Link href="/pro/register">I&apos;m the owner - Create my account</Link>
              </Button>
              <p className="text-sm text-muted-foreground italic">Already have an account? <Link href="/pro/login" className="text-primary font-bold hover:underline">Log in here</Link></p>
           </section>

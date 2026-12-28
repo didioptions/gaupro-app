@@ -157,7 +157,7 @@ export default function DebugPage() {
                 <div className="p-3 bg-secondary/20 rounded border space-y-1">
                   <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Detected Role</p>
                   <p className="text-2xl font-black capitalize text-primary">{profile.role}</p>
-                  <p className="text-[10px] text-muted-foreground italic">Role read from live 'users' collection.</p>
+                  <p className="text-[10px] text-muted-foreground italic">Role read from live &apos;users&apos; collection.</p>
                 </div>
               ) : (
                 <div className="p-3 border rounded border-dashed text-center py-6 text-muted-foreground">
@@ -207,7 +207,7 @@ export default function DebugPage() {
               </div>
             ) : (
               <div className="text-center py-12 text-muted-foreground italic">
-                Click "Run Diagnostics" to verify project security.
+                Click &quot;Run Diagnostics&quot; to verify project security.
               </div>
             )}
           </CardContent>

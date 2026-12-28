@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -79,7 +78,7 @@ export default function ForgotPasswordPage() {
                 </div>
                 <CardTitle className="text-2xl">Reset Password</CardTitle>
                 <CardDescription>
-                  Enter your email and we'll send you a link to reset your password.
+                  Enter your email and we&apos;ll send you a link to reset your password.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -120,7 +119,7 @@ export default function ForgotPasswordPage() {
               </div>
               <h2 className="text-2xl font-bold">Check your email</h2>
               <p className="text-muted-foreground">
-                We've sent a password reset link to <span className="font-bold text-foreground">{form.getValues().email}</span>. Please check your inbox and follow the instructions.
+                We&apos;ve sent a password reset link to <span className="font-bold text-foreground">{form.getValues().email}</span>. Please check your inbox and follow the instructions.
               </p>
               <Button asChild className="w-full h-12">
                  <Link href="/pro/login">Return to Login</Link>
@@ -129,7 +128,7 @@ export default function ForgotPasswordPage() {
                 onClick={() => setIsSent(false)} 
                 className="text-sm text-primary hover:underline"
               >
-                Didn't receive the email? Try again
+                Didn&apos;t receive the email? Try again
               </button>
             </CardContent>
           )}

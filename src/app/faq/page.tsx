@@ -174,7 +174,7 @@ export default function FAQPage() {
             Frequently Asked Questions
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Find answers to common questions about using Gaupro, whether you're
+            Find answers to common questions about using Gaupro, whether you&apos;re
             a customer or a service professional.
           </p>
         </header>
