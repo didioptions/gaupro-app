@@ -182,7 +182,7 @@ export default function VerifyEmailPage() {
           <CardDescription className="text-base mt-2">
             {!isChangingEmail ? (
               <>
-                We've sent a verification link to:
+                We&apos;ve sent a verification link to:
                 <br />
                 <span className="font-bold text-foreground">{user?.email}</span>
               </>
@@ -208,7 +208,7 @@ export default function VerifyEmailPage() {
                     disabled={isPolled}
                 >
                   {isPolled ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                  I've verified my email
+                  I&apos;ve verified my email
                 </Button>
                 
                 <Button 
@@ -277,10 +277,10 @@ export default function VerifyEmailPage() {
                       </div>
                       <div className="flex gap-2">
                           <AlertCircle className="h-3 w-3 mt-0.5 shrink-0" />
-                          <p><strong>Check the spelling:</strong> Ensure your email <em>{user?.email}</em> is typed exactly right. Use the "Change Email" button above if needed.</p>
+                          <p><strong>Check the spelling:</strong> Ensure your email <em>{user?.email}</em> is typed exactly right. Use the &quot;Change Email&quot; button above if needed.</p>
                       </div>
                       <div className="flex gap-2 border-t pt-2 mt-2">
-                          <p>Still stuck? Email us at <a href="mailto:support@gaupro.co.za" className="text-primary hover:underline font-bold">support@gaupro.co.za</a> and we'll help you manually verify.</p>
+                          <p>Still stuck? Email us at <a href="mailto:support@gaupro.co.za" className="text-primary hover:underline font-bold">support@gaupro.co.za</a> and we&apos;ll help you manually verify.</p>
                       </div>
                   </AccordionContent>
               </AccordionItem>

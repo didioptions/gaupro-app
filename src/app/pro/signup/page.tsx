@@ -133,7 +133,7 @@ export default function ProSignupPage() {
             Join Gaupro as a Service Professional and Get More Customers
           </h1>
           <p className="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto mb-10">
-             “Gaupro helps service providers across South Africa grow their business by connecting them with up to 3 competitive quotes worth of leads.”
+             &ldquo;Gaupro helps service providers across South Africa grow their business by connecting them with up to 3 competitive quotes worth of leads.&rdquo;
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button asChild size="lg" variant="secondary" className="px-10 py-7 text-xl font-bold">
@@ -150,7 +150,7 @@ export default function ProSignupPage() {
           <div className="container mx-auto px-4 text-center">
               <h2 className="text-3xl font-normal mb-6">Empowering South African Small Businesses</h2>
               <p className="max-w-4xl mx-auto text-lg text-muted-foreground leading-relaxed">
-                  Whether you're a plumber, electrician, builder, cleaner, tutor, photographer, web designer, landscaper, or contractor, Gaupro helps you find new clients, receive quote requests, and build your reputation online. We bridge the gap between skilled experts and customers who are ready to hire.
+                  Whether you&apos;re a plumber, electrician, builder, cleaner, tutor, photographer, web designer, landscaper, or contractor, Gaupro helps you find new clients, receive quote requests, and build your reputation online. We bridge the gap between skilled experts and customers who are ready to hire.
               </p>
           </div>
       </section>
@@ -247,7 +247,7 @@ export default function ProSignupPage() {
                           data-ai-hint="south african workers"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
-                          <p className="text-white text-xl font-semibold italic">"Gaupro changed the way I find clients. I now focus on my work while the leads come to me."</p>
+                          <p className="text-white text-xl font-semibold italic">&quot;Gaupro changed the way I find clients. I now focus on my work while the leads come to me.&quot;</p>
                       </div>
                   </div>
               )}
@@ -260,16 +260,16 @@ export default function ProSignupPage() {
               <h2 className="text-3xl font-bold mb-8 text-center">How Gaupro Helps Local Trades & Services Thrive</h2>
               <div className="prose prose-blue max-w-none text-muted-foreground leading-relaxed space-y-6">
                   <p>
-                      In the competitive South African market, visibility is everything. For <strong>plumbers and electricians</strong>, Gaupro provides a stream of maintenance leads that bypass the need for broad traditional advertising. Our platform filters customers specifically in your service area, allowing you to respond to "geyser repair in Sandton" or "electrical compliance certificates in Cape Town" efficiently.
+                      In the competitive South African market, visibility is everything. For <strong>plumbers and electricians</strong>, Gaupro provides a stream of maintenance leads that bypass the need for broad traditional advertising. Our platform filters customers specifically in your service area, allowing you to respond to &quot;geyser repair in Sandton&quot; or &quot;electrical compliance certificates in Cape Town&quot; efficiently.
                   </p>
                   <p>
                       For <strong>builders and renovation contractors</strong>, Gaupro acts as a digital portfolio and lead engine. Large-scale projects like kitchen remodels or home extensions require a high degree of trust. By showcasing your business and accumulating authentic reviews, you build a digital reputation. Our system connects you with homeowners who are already at the decision-making stage.
                   </p>
                   <p>
-                      <strong>Cleaning companies and rubble removal services</strong> benefit from our request system. These services often rely on local density. Gaupro allows you to set specific working zones, ensuring your teams spend less time traveling. Whether you specialize in "deep cleaning" or "waste removal," our category-specific filters ensure you see relevant leads.
+                      <strong>Cleaning companies and rubble removal services</strong> benefit from our request system. These services often rely on local density. Gaupro allows you to set specific working zones, ensuring your teams spend less time traveling. Whether you specialize in &quot;deep cleaning&quot; or &quot;waste removal,&quot; our category-specific filters ensure you see relevant leads.
                   </p>
                   <p>
-                      Creative professionals like <strong>photographers, tutors, and web designers</strong> use Gaupro to reach clients outside their immediate personal networks. The platform's ability to handle specific project requirements means a photographer can find a "wedding shoot" while a tutor can connect with a student needing help in their area. By removing the friction of finding new business, Gaupro empowers South African professionals to grow.
+                      Creative professionals like <strong>photographers, tutors, and web designers</strong> use Gaupro to reach clients outside their immediate personal networks. The platform&apos;s ability to handle specific project requirements means a photographer can find a &quot;wedding shoot&quot; while a tutor can connect with a student needing help in their area. By removing the friction of finding new business, Gaupro empowers South African professionals to grow.
                   </p>
               </div>
           </div>
@@ -305,7 +305,7 @@ export default function ProSignupPage() {
               <div className="space-y-4">
                   <Button asChild size="lg" variant="secondary" className="px-12 py-8 text-2xl font-bold shadow-2xl hover:scale-105 transition-transform">
                       <Link href={user ? "/pro/dashboard" : "/pro/register"}>
-                        {user ? "Go to Dashboard" : "Join Now - It's Free"}
+                        {user ? "Go to Dashboard" : "Join Now - It&apos;s Free"}
                       </Link>
                   </Button>
                   <p className="text-sm opacity-70">🔒 No credit card required. No monthly fees.</p>

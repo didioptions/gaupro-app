@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -165,7 +164,7 @@ export default function VerificationPage() {
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="drivers-licence" id="drivers-licence" />
                       <Label htmlFor="drivers-licence" className="font-normal">
-                        Driver's Licence
+                        Driver&apos;s Licence
                       </Label>
                     </div>
                     <div className="flex items-center space-x-2">
@@ -205,15 +204,15 @@ export default function VerificationPage() {
                   </div>
                   <div>
                       <h4 className="font-semibold">How is this badge displayed to customers?</h4>
-                      <p className="text-muted-foreground">The "Pro Verified" badge will appear as a checkmark next to your company name. It will also appear in emails that are sent to your customers.</p>
+                      <p className="text-muted-foreground">The &quot;Pro Verified&quot; badge will appear as a checkmark next to your company name. It will also appear in emails that are sent to your customers.</p>
                   </div>
               </div>
             </aside>
              <aside className="space-y-6">
                 <div className="text-sm text-muted-foreground space-y-4">
-                    <p>Acceptable ID types include your government issued ID, passport, national ID card or driver's license. Your confidential information is protected by our <Link href="#" className="text-primary hover:underline">privacy policy</Link>.</p>
+                    <p>Acceptable ID types include your government issued ID, passport, national ID card or driver&apos;s license. Your confidential information is protected by our <Link href="#" className="text-primary hover:underline">privacy policy</Link>.</p>
                     <p>No scanner? Take a photo of your ID with your mobile phone.</p>
-                    <p>Need our help? Email us your documents and we'll do the rest! <a href="mailto:verify@gaupro.co.za" className="text-primary hover:underline">verify@gaupro.co.za</a></p>
+                    <p>Need our help? Email us your documents and we&apos;ll do the rest! <a href="mailto:verify@gaupro.co.za" className="text-primary hover:underline">verify@gaupro.co.za</a></p>
                 </div>
              </aside>
           </div>
