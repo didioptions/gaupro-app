@@ -1,11 +1,11 @@
 'use server';
 
-import { adminMessaging, adminDb } from '@/firebase/admin-config';
-import { FieldValue } from 'firebase-admin/firestore';
+import { getAdminMessaging, getAdminDb } from '@/firebase/admin-config';
+import admin from 'firebase-admin';
 
 /**
- * @fileOverview Hardened server action to broadcast push notifications to admins.
- * Uses atomic transactions, event verification, and token cleanup.
+ * @fileOverview Server action to broadcast push notifications to admins.
+ * Uses lazy-loaded admin services and handles internal serialization.
  */
 
 type NotificationEvent = 
@@ -16,31 +16,27 @@ type NotificationEvent =
 
 interface NotificationInput {
   event: NotificationEvent;
-  eventId: string; // The ID of the document that triggered this
+  eventId: string;
 }
 
-/**
- * Broadcasts a notification to authorized administrators.
- * Implements atomic idempotency and database-backed verification.
- */
 export async function notifyAdmins(input: NotificationInput) {
   const { event, eventId } = input;
+  const adminDb = getAdminDb();
+  const adminMessaging = getAdminMessaging();
+  const FieldValue = admin.firestore.FieldValue;
 
   try {
     const lockRef = adminDb.collection('admin_notification_locks').doc(eventId);
     const now = Date.now();
     const fiveMinutesAgo = now - (5 * 60 * 1000);
 
-    // Perform verification and dispatch inside a single transaction flow
     const result = await adminDb.runTransaction(async (transaction) => {
       const lockSnap = await transaction.get(lockRef);
       
-      // 1. Idempotency Check
       if (lockSnap.exists && lockSnap.data()?.status === 'SUCCESS') {
         return { success: true, message: 'Already notified' };
       }
 
-      // 2. Event Verification (Fetch actual record using Admin SDK)
       let verified = false;
       let title = '';
       let body = '';
@@ -107,7 +103,6 @@ export async function notifyAdmins(input: NotificationInput) {
 
       if (!verified) throw new Error('Event verification failed or expired');
 
-      // 3. Fetch Admin Tokens
       const adminsSnap = await adminDb
         .collection('users')
         .where('role', 'in', ['admin', 'super_admin'])
@@ -115,7 +110,6 @@ export async function notifyAdmins(input: NotificationInput) {
 
       if (adminsSnap.empty) return { success: true, sentCount: 0 };
 
-      // Map tokens to their owner's path for easy cleanup
       const tokenMap: Record<string, string> = {}; 
       for (const adminDoc of adminsSnap.docs) {
         const tokensSnap = await adminDoc.ref.collection('fcm_tokens').get();
@@ -127,7 +121,6 @@ export async function notifyAdmins(input: NotificationInput) {
       const tokens = Object.keys(tokenMap);
       if (tokens.length === 0) return { success: true, sentCount: 0 };
 
-      // 4. Dispatch FCM Multicast
       const message = {
         notification: { title, body },
         webpush: {
@@ -142,7 +135,6 @@ export async function notifyAdmins(input: NotificationInput) {
 
       const response = await adminMessaging.sendEachForMulticast(message);
 
-      // 5. Cleanup Invalid Tokens
       const cleanupPromises: Promise<any>[] = [];
       response.responses.forEach((resp, idx) => {
         if (!resp.success) {
@@ -158,7 +150,6 @@ export async function notifyAdmins(input: NotificationInput) {
       });
       await Promise.all(cleanupPromises);
 
-      // 6. Finalize Lock if at least one attempt was successful
       if (response.successCount > 0) {
         transaction.set(lockRef, {
           status: 'SUCCESS',

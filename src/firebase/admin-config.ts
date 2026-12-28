@@ -1,27 +1,39 @@
 import admin from 'firebase-admin';
 
 /**
- * @fileOverview Initializes the Firebase Admin SDK on the server.
- * Uses environment variables for security.
+ * @fileOverview Manages the initialization of the Firebase Admin SDK.
+ * Uses a lazy initialization pattern to prevent top-level execution errors.
  */
 
-if (!admin.apps.length) {
-  try {
-    admin.initializeApp({
-      credential: admin.credential.cert({
-        projectId: process.env.FIREBASE_PROJECT_ID,
-        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-        // Replace literal \n in environment variable with actual newlines if needed,
-        // though Vercel handles quoted strings well.
-        privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-      }),
-    });
-    console.log('Firebase Admin SDK Initialized');
-  } catch (error: any) {
-    console.error('Firebase Admin SDK Initialization Error:', error.message);
+function getAdminApp() {
+  if (!admin.apps.length) {
+    try {
+      admin.initializeApp({
+        credential: admin.credential.cert({
+          projectId: process.env.FIREBASE_PROJECT_ID,
+          clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+          privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+        }),
+      });
+    } catch (error: any) {
+      console.error('Firebase Admin SDK Initialization Error:', error.message);
+      throw error;
+    }
   }
+  return admin.app();
 }
 
-export const adminDb = admin.firestore();
-export const adminMessaging = admin.messaging();
-export const adminAuth = admin.auth();
+export const getAdminDb = () => {
+  getAdminApp();
+  return admin.firestore();
+};
+
+export const getAdminMessaging = () => {
+  getAdminApp();
+  return admin.messaging();
+};
+
+export const getAdminAuth = () => {
+  getAdminApp();
+  return admin.auth();
+};

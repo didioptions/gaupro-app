@@ -2,10 +2,6 @@
 
 /**
  * @fileOverview Matches user service requests with relevant professionals.
- *
- * - matchServiceRequestsWithProfessionals - A function that matches service requests with professionals.
- * - MatchServiceRequestsInput - The input type for the matchServiceRequestsWithProfessionals function.
- * - MatchServiceRequestsOutput - The return type for the matchServiceRequestsWithProfessionals function.
  */
 
 import {ai} from '@/ai/genkit';
@@ -37,12 +33,6 @@ const MatchServiceRequestsOutputSchema = z.array(
 );
 export type MatchServiceRequestsOutput = z.infer<typeof MatchServiceRequestsOutputSchema>;
 
-export async function matchServiceRequestsWithProfessionals(
-  input: MatchServiceRequestsInput
-): Promise<MatchServiceRequestsOutput> {
-  return matchServiceRequestsWithProfessionalsFlow(input);
-}
-
 const matchServiceRequestsPrompt = ai.definePrompt({
   name: 'matchServiceRequestsPrompt',
   input: {schema: MatchServiceRequestsInputSchema},
@@ -62,11 +52,7 @@ Availability: {{{availability}}}
 Response: {{{response}}}
 {{/each}}
 
-Determine which professionals are the best match for the service request based on their skills, location, and availability.
-
-For each professional, provide a match score (0-100) and a reason for the match, highlighting relevant skills, location and whether their response answers the users needs.. Return an array of matched professionals. Only include professionals with a match score higher than 50.
-
-Output in JSON format.
+Determine which professionals are the best match for the service request based on their skills, location, and availability. Output in JSON format.
 `,
 });
 
@@ -81,3 +67,9 @@ const matchServiceRequestsWithProfessionalsFlow = ai.defineFlow(
     return output!;
   }
 );
+
+export async function matchServiceRequestsWithProfessionals(
+  input: MatchServiceRequestsInput
+): Promise<MatchServiceRequestsOutput> {
+  return matchServiceRequestsWithProfessionalsFlow(input);
+}

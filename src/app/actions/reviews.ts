@@ -2,14 +2,10 @@
 
 /**
  * @fileOverview Secure server action for company review submissions.
- * 
- * - submitReview: Validates and records a review from any visitor (public).
- * - Enforces 'pending' status for moderation.
- * - Performs basic fraud/spam scoring.
  */
 
-import { adminDb } from '@/firebase/admin-config';
-import { FieldValue } from 'firebase-admin/firestore';
+import { getAdminDb } from '@/firebase/admin-config';
+import admin from 'firebase-admin';
 import { z } from 'zod';
 
 const ReviewSubmissionSchema = z.object({
@@ -21,11 +17,12 @@ const ReviewSubmissionSchema = z.object({
 });
 
 export async function submitReview(data: any) {
+  const adminDb = getAdminDb();
+  const FieldValue = admin.firestore.FieldValue;
+
   try {
-    // 1. Validate malformed or empty submissions
     const validated = ReviewSubmissionSchema.parse(data);
     
-    // 2. Verify professional exists
     const proRef = adminDb.collection('professionalProfiles').doc(validated.proId);
     const proSnap = await proRef.get();
     
@@ -35,19 +32,16 @@ export async function submitReview(data: any) {
 
     const proData = proSnap.data();
 
-    // 3. Spam / Abuse Protection (Basic)
     const spamKeywords = ['crypto', 'invest', 'bitcoin', 'scam', 'fake', 'porn', 'earn money', 'whatsapp me'];
     const lowerComment = validated.comment.toLowerCase();
     
     let fraudScore = 0;
-    // Short reviews with many keywords are suspicious
     if (validated.comment.length < 20) fraudScore += 20;
     
     spamKeywords.forEach(keyword => {
       if (lowerComment.includes(keyword)) fraudScore += 30;
     });
 
-    // 4. Create Review Document in subcollection
     const reviewId = Math.random().toString(36).substring(2, 15);
     const reviewRef = proRef.collection('reviews').doc(reviewId);
 
@@ -59,7 +53,7 @@ export async function submitReview(data: any) {
       comment: validated.comment,
       proUid: validated.proId,
       proName: proData?.name || 'Professional',
-      status: fraudScore > 60 ? 'flagged' : 'pending', // Automatic moderation queue
+      status: fraudScore > 60 ? 'flagged' : 'pending',
       fraudScore,
       dateCreated: new Date().toISOString(),
       createdAt: FieldValue.serverTimestamp(),
