@@ -75,7 +75,7 @@ export default function ServicePageClient({ params, searchParams }: ServicePageC
               proCategory === targetSingular
           );
           
-          const isTagMatch = proTags.some((t: string) => 
+          const isTagMatch = proTags.some((t: string) =>
               t === targetLabel || 
               t === targetPlural || 
               t === targetSingular
