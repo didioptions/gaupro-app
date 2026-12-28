@@ -1,4 +1,4 @@
-import { allServices } from '@/lib/service-questions';
+import { allServices } from '@/lib/services-list';
 import { allLocations } from '@/lib/locations';
 import ServicePageClient from '@/components/services/service-page-client';
 import { getPluralServiceLabel, getLocationLabel, getMetaDescription } from '@/lib/seo-utils';
@@ -11,8 +11,16 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return allServices.map((service) => ({
-    service: service.value,
+  // Generate only a subset of popular services statically to prevent build worker crashes.
+  // Other pages will be generated on-demand.
+  const popularServices = [
+    'plumber', 'electrician', 'builders', 'painter', 
+    'cleaning-service', 'movers', 'handyman', 
+    'solar-systems', 'rubble-removal', 'tree-felling'
+  ];
+  
+  return popularServices.map((service) => ({
+    service,
   }));
 }
 

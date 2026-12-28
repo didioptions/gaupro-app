@@ -1,4 +1,4 @@
-import { allServices } from './service-questions';
+import { allServices } from './services-list';
 import { allLocations } from './locations';
 
 /**

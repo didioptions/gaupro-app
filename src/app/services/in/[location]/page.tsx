@@ -1,4 +1,4 @@
-import { allServices } from '@/lib/service-questions';
+import { allServices } from '@/lib/services-list';
 import Link from 'next/link';
 import { allLocations } from '@/lib/locations';
 import { Metadata } from 'next';
@@ -9,8 +9,14 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return allLocations.map((location) => ({
-    location: location.value,
+  // Generate only major cities statically to reduce build resource usage.
+  const majorCities = [
+    'johannesburg', 'pretoria', 'cape-town', 'durban', 
+    'sandton', 'randburg', 'centurion', 'midrand', 'port-elizabeth'
+  ];
+
+  return majorCities.map((location) => ({
+    location,
   }));
 }
 
