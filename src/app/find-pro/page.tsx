@@ -62,7 +62,7 @@ export default function FindProPage() {
       // Filter for high-quality matches (Score >= 70) and ensure scores are valid numbers
       const qualityMatches = (result || []).filter(m => 
         typeof m.matchScore === 'number' && 
-        isFinite(m.matchScore) && 
+        Number.isFinite(m.matchScore) && 
         m.matchScore >= 70
       );
       setMatchedPros(qualityMatches);
