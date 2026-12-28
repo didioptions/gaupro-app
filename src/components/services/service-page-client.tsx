@@ -16,6 +16,7 @@ import { collection } from 'firebase/firestore';
 import { cityExpansionMap } from '@/lib/location-data';
 import { 
     getPluralServiceLabel, 
+    getServiceLabel,
     getLocationLabel, 
     generateAboutContent, 
     generateFAQs, 
@@ -56,11 +57,31 @@ export default function ServicePageClient({ params, searchParams }: ServicePageC
 
     const filteredProfessionals = useMemo(() => {
         if (!allProsFromFirestore) return [];
-        const labelLower = getPluralServiceLabel(params.service).toLowerCase();
         
+        // 1. Identify official targets for the current service slug
+        const serviceInfo = allServices.find(s => s.value === params.service);
+        const targetLabel = (serviceInfo?.label || '').toLowerCase();
+        const targetPlural = getPluralServiceLabel(params.service).toLowerCase();
+        const targetSingular = getServiceLabel(params.service).toLowerCase();
+
         let filtered = allProsFromFirestore.filter((pro) => {
-          const tags = [...(pro.tags || []), pro.serviceCategory || ''].map(t => t.toLowerCase());
-          return tags.some(t => t.includes(labelLower) || labelLower.includes(t));
+          const proCategory = (pro.serviceCategory || '').toLowerCase();
+          const proTags = (pro.tags || []).map(t => t.toLowerCase());
+
+          // 2. Perform strict equality matching against approved labels only
+          const isPrimaryMatch = proCategory !== '' && (
+              proCategory === targetLabel || 
+              proCategory === targetPlural || 
+              proCategory === targetSingular
+          );
+          
+          const isTagMatch = proTags.some(t => 
+              t === targetLabel || 
+              t === targetPlural || 
+              t === targetSingular
+          );
+
+          return isPrimaryMatch || isTagMatch;
         });
 
         if (locationQuery) {
