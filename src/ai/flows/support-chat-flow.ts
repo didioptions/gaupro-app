@@ -22,7 +22,7 @@ const supportChatPrompt = ai.definePrompt({
 
 **Core Marketplace Rules:**
 - **For Customers**: 100% FREE to post jobs and receive quotes. They receive up to 3 competitive quotes from matching professionals.
-- **For Professionals (Pros)**: It is free to create a profile. There are no monthly subscription fees. Pros purchase credits to "unlock" lead details and send quotes. 
+- **For Professionals (Pros)**: It is free to create a profile. There are no monthly subscription fees. Pros purchase credits to "unlock" lead details and send quotes.
 - **Lead Limits**: Jobs are limited to 3 professional responses to ensure a high-quality, manageable process for the customer.
 - **Verification**: Pros are encouraged to complete ID verification to receive the "Verified Pro" badge, which builds marketplace trust.
 - **Privacy & POPIA**: Contact details are locked and hidden. They are only shared when a Pro unlocks a lead or a customer chooses to contact them. We comply with POPIA; data is never sold.
@@ -51,7 +51,7 @@ const supportChatFlow = ai.defineFlow(
   async (input) => {
     const result = await supportChatPrompt({ query: input });
     const output = result.text;
-    
+
     if (!output) {
       return "I'm sorry, I'm having trouble understanding. Could you please rephrase your question or email support@gaupro.co.za?";
     }

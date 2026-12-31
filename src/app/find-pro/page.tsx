@@ -60,9 +60,9 @@ export default function FindProPage() {
     try {
       const result = await matchServiceRequestsWithProfessionals(input);
       // Filter for high-quality matches (Score >= 70) and ensure scores are valid numbers
-      const qualityMatches = (result || []).filter(m => 
-        typeof m.matchScore === 'number' && 
-        Number.isFinite(m.matchScore) && 
+      const qualityMatches = (result || []).filter(m =>
+        typeof m.matchScore === 'number' &&
+        Number.isFinite(m.matchScore) &&
         m.matchScore >= 70
       );
       setMatchedPros(qualityMatches);
@@ -79,7 +79,7 @@ export default function FindProPage() {
     (allProsFromFirestore || []).forEach(pro => map.set(pro.name, pro));
     return map;
   }, [allProsFromFirestore]);
-  
+
   const isDataLoading = isLoading || isLoadingPros || isUserLoading;
 
   return (
